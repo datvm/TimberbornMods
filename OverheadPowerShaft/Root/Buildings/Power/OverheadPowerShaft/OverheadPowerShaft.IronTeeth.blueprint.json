@@ -1,0 +1,194 @@
+﻿{
+    "BuildingSpec": {
+        "SelectionSoundName": "Shaft",
+        "LoopingSoundName": "",
+        "BuildingCost": [
+            {
+                "Id": "MetalBlock",
+                "Amount": 1
+            },
+            {
+                "Id": "Gear",
+                "Amount": 2
+            }
+        ],
+        "ScienceCost": 300,
+        "PlaceFinished": false,
+        "FinishableWithBeaversOnSite": true,
+        "DrawRangeBoundsOnIt": false
+    },
+    "BuildingModelSpec": {
+        "FinishedModelName": "#Finished",
+        "UnfinishedModelName": "#Unfinished",
+        "FinishedUncoveredModelName": "",
+        "UndergroundModelName": "",
+        "ConstructionModeModel": "Finished",
+        "UndergroundModelDepth": 0
+    },
+    "TemplateSpec": {
+        "TemplateName": "OverheadPowerShaft.IronTeeth",
+        "BackwardCompatibleTemplateNames": [],
+        "RequiredFeatureToggle": "",
+        "DisablingFeatureToggle": ""
+    },
+    "BlockObjectNavMeshSettingsSpec": {
+        "NoAutoWalls": false,
+        "GenerateFloorsOnStackable": false,
+        "EdgeGroups": [],
+        "UnblockedCoordinates": [],
+        "BlockedEdges": []
+    },
+    "BlockObjectSpec": {
+        "Size": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+        },
+        "Blocks": [
+            {
+                "MatterBelow": "GroundOrStackable",
+                "Occupations": "Middle",
+                "Stackable": "None",
+                "OccupyAllBelow": false,
+                "Underground": false
+            }
+        ],
+        "Entrance": {
+            "HasEntrance": false,
+            "Coordinates": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0
+            }
+        },
+        "BaseZ": 0,
+        "Overridable": false,
+        "Flippable": false
+    },
+    "MechanicalNodeSpec": {
+        "PowerOutput": 0,
+        "PowerInput": 0,
+        "IsShaft": true
+    },
+    "TransputProviderSpec": {
+        "Transputs": [
+            {
+                "Coordinates": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0
+                },
+                "Directions": "Down, Left, Up, Right",
+                "ReverseRotation": true
+            }
+        ],
+        "IgnoreRotation": false
+    },
+    "PlaceableBlockObjectSpec": {
+        "ToolGroupId": "Power",
+        "ToolOrder": 32,
+        "ToolShape": "Square",
+        "Layout": "TwoSegmentLine",
+        "CustomPivot": {
+            "HasCustomPivot": false,
+            "Coordinates": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+            }
+        },
+        "CanBeAttachedToTerrainSide": false,
+        "DevModeTool": false
+    },
+    "LabeledEntitySpec": {
+        "DisplayNameLocKey": "LV.OPS.BuildingName",
+        "DescriptionLocKey": "LV.OPS.BuildingDesc",
+        "FlavorDescriptionLocKey": "LV.OPS.BuildingFlavor",
+        "Icon": "Buildings/Power/OverheadPowerShaft/OverheadPowerShaftIcon"
+    },
+    "ConstructionSiteProgressVisualizerSpec": {
+        "ProgressThresholds": [
+            0.0
+        ]
+    },
+    "OverheadShaftSpec": {},
+    "Children": {
+        "#Finished": {
+            "TimbermeshSpec": {
+                "Model": "Buildings/Power/OverheadPowerShaft/Models/OverheadPowerShaft.IronTeeth.Model"
+            },
+            "CollidersSpec": {
+                "BoxColliders": [
+                    {
+                        "Center": {
+                            "X": 0.5,
+                            "Y": 0.69,
+                            "Z": 0.5
+                        },
+                        "Size": {
+                            "X": 0.2,
+                            "Y": 0.18,
+                            "Z": 0.2
+                        }
+                    },
+                    {
+                        "Center": {
+                            "X": 0.5,
+                            "Y": 0.685,
+                            "Z": 0.5
+                        },
+                        "Size": {
+                            "X": 1.0,
+                            "Y": 0.2,
+                            "Z": 0.22
+                        }
+                    },
+                    {
+                        "Center": {
+                            "X": 0.5,
+                            "Y": 0.685,
+                            "Z": 0.5
+                        },
+                        "Size": {
+                            "X": 0.22,
+                            "Y": 0.2,
+                            "Z": 1.0
+                        }
+                    }
+                ],
+                "SphereColliders": [],
+                "CapsuleColliders": []
+            }
+        },
+        "#Unfinished": {
+            "Children": {
+                "ConstructionBase1x1Top#nested": {
+                    "BlueprintPath": "ConstructionBases/ConstructionBase1x1Top/ConstructionBase1x1Top.blueprint"
+                },
+                "ConstructionStage0": {
+                    "TimbermeshSpec": {
+                        "Model": "Buildings/Power/OverheadPowerShaft/Models/OverheadPowerShaft.IronTeeth.ConstructionStage0.Model"
+                    },
+                    "CollidersSpec": {
+                        "BoxColliders": [
+                            {
+                                "Center": {
+                                    "X": 0.5,
+                                    "Y": 0.69,
+                                    "Z": 0.5
+                                },
+                                "Size": {
+                                    "X": 0.2,
+                                    "Y": 0.18,
+                                    "Z": 0.2
+                                }
+                            }
+                        ],
+                        "SphereColliders": [],
+                        "CapsuleColliders": []
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,4 +1,4 @@
-﻿This mod makes a [b]Mechanized[/b] copy of every Manufactory buildings that need workers in the game that no longer employ workers. The Mechanized buildings use power to operate instead of workers. Every beaver to the Wheel of Shame!
+﻿This mod makes a [b]Mechanized[/b] copy of every Manufactory buildings that need workers in the game. The Mechanized buildings use power to operate instead of workers. Every beaver to the Wheel of Shame!
 [img]https://images.steamusercontent.com/ugc/13473880806544299108/027EFB7C470F28C7F581E3873284398B60265C3E/?imw=5000&imh=5000[/img]
 
 You should see a new "Mechanized Manufactory" group right next to the Power group on the toolbar. Inside, all the buildings are organized in groups just like they appear in your toolbar. Since there is no worker to move the stuff around, Haulers are typically required. The building always works at 100% efficiency and is only affected by power availability.

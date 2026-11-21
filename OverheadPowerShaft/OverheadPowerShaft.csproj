@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputModFolderName>OverheadPowerShaft</OutputModFolderName>
+  </PropertyGroup>
+  <Import Project="../Targets/Common.targets" />
+  <ItemGroup>
+    <Using Include="OverheadPowerShaft.Components" />
+    <Using Include="OverheadPowerShaft.Specs" />
+  </ItemGroup>
+</Project>

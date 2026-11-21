@@ -1,0 +1,14 @@
+﻿This mod adds [b]Overhead Power Shaft[/b], a more expensive metal Power Shaft that takes up less space thanks to the stronger materials. Paths can be built under it, and Platforms can be built over it. Its footprint is similar to the Pipes in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3801726769]Timber Pipes[/url]. No more headache with building Stairs around Shafts!
+[img]https://images.steamusercontent.com/ugc/10453424257650206908/F2571FCEE6E7B8954DA181EEBAABD0FB47AC2602/?imw=5000&imh=5000[/img]
+
+You should see the new building in the [b]Power[/b] group. It otherwise acts just like the normal Power Shaft.
+- Unlock: 300 Science.
+- Cost: 1 Metal Block, 2 Gears.
+
+Visually, it works well with all existing connections and power shafts. The arms follow whatever is connected. A connection to another Overhead Power Shaft stays high. A connection to a normal shaft or building drops down to meet it, and the axle spins while the network is powered.
+[img]https://images.steamusercontent.com/ugc/17795046417332137341/17A69B0ACB1FBE369224754DC59F28DF48670F43/?imw=5000&imh=5000[/img]
+
+It can be added to modded factions by subscribing to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3815025887]Modded Factions Building Support[/url].
+
+===
+Mod source code and donation: https://github.com/datvm/TimberbornMods (feel free to use the code for anything).

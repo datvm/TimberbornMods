@@ -1,0 +1,10 @@
+{
+    "Name": "Overhead Power Shaft",
+    "Version": "11.0.0",
+    "Id": "OverheadPowerShaft",
+    "MinimumGameVersion": "1.1.1",
+    "Description": "A power shaft that hangs in the middle of the block.",
+    "OptionalMods": [
+        { "Id": "ModdedFactionsBuildingSupport" }
+    ]
+}
