@@ -1,0 +1,56 @@
+{
+  "Version": 1,
+  "Providers": [
+    {
+      "Id": "ConveyorBelt",
+      "Targets": [
+        {
+          "Assembly": "ConveyorBelt",
+          "Type": "ConveyorBelt.Components.BeltInventory",
+          "Scope": "Building",
+          "Signals": [
+            {
+              "Id": "HasItem",
+              "NameLocKey": "LV.CBlt.HookHasItem",
+              "Read": "HasItem",
+              "Watch": ["ItemCount"]
+            },
+            {
+              "Id": "ItemCount",
+              "NameLocKey": "LV.CBlt.HookItemCount",
+              "Read": "ItemCount",
+              "Value": { "Min": 0 }
+            },
+            {
+              "Id": "Capacity",
+              "NameLocKey": "LV.CBlt.HookCapacity",
+              "Read": "Capacity",
+              "Value": { "Min": 0 }
+            },
+            {
+              "Id": "Stuck",
+              "NameLocKey": "LV.CBlt.HookStuck",
+              "Read": "Stuck"
+            },
+            {
+              "Id": "Running",
+              "NameLocKey": "LV.CBlt.HookRunning",
+              "Read": "Running"
+            },
+            {
+              "Id": "Flooded",
+              "NameLocKey": "LV.CBlt.HookFlooded",
+              "Read": "Flooded"
+            },
+            {
+              "Id": "ItemsPerHour",
+              "NameLocKey": "LV.CBlt.HookItemsPerHour",
+              "Read": "ItemsPerHour",
+              "Value": { "Min": 0 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

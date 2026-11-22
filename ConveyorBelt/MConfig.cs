@@ -4,6 +4,9 @@ public class MConfig : BaseModdableTimberbornAttributeConfiguration
 {
     public override ConfigurationContext AvailableContexts => ConfigurationContext.Game | ConfigurationContext.MainMenu;
 
+    protected override void ConfigureRegistry(ModdableTimberbornRegistry registry)
+        => registry.UseBuildingSettings();
+
     public override void Configure(Configurator configurator, ConfigurationContext context)
     {
         base.Configure(configurator, context);

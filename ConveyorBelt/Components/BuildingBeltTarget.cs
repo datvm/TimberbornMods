@@ -1,7 +1,7 @@
 ﻿namespace ConveyorBelt.Components;
 
 [AddTemplateModule2(typeof(BuildingSpec))]
-public class BuildingBeltTarget(BeltGoodService goods) : BaseComponent, IBeltConnectionProvider, IAwakableComponent
+public class BuildingBeltTarget(BeltGoodService goods, IBlockService blocks) : BaseComponent, IBeltConnectionProvider, IAwakableComponent
 {
     BlockObject block = null!;
 
@@ -27,7 +27,44 @@ public class BuildingBeltTarget(BeltGoodService goods) : BaseComponent, IBeltCon
             return false;
         }
 
-        link = new InventoryConnection(block, inventories, goods);
+        var extract = upstream is null;
+        if (TryGetComponent<BuildingBeltTargetPortsSpec>(out var ports)
+            && !BeltTargetPorts.Accepts(
+                ports,
+                extract,
+                approach.To,
+                approach.From,
+                cell => block.TransformCoordinates(cell),
+                direction => block.TransformDirection(direction)))
+        {
+            return false;
+        }
+
+        ConveyorBeltExtractFilter? filter = null;
+        if (extract)
+        {
+            filter = FilterAt(approach.From);
+        }
+
+        link = new InventoryConnection(block, inventories, goods, filter);
         return true;
+    }
+
+    ConveyorBeltExtractFilter? FilterAt(Vector3Int cell)
+    {
+        foreach (var obj in blocks.GetObjectsAt(cell))
+        {
+            if (!obj || obj.IsPreview)
+            {
+                continue;
+            }
+
+            if (obj.GetComponent<ConveyorBeltExtractFilter>() is { } filter)
+            {
+                return filter;
+            }
+        }
+
+        return null;
     }
 }

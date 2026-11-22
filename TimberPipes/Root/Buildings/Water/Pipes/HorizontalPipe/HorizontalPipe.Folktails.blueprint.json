@@ -97,6 +97,9 @@
         ]
     },
     "TransportPipeSpec": {},
+    "ExtractionPipeSpec": {
+        "BuildingModel": true
+    },
     "ConstructionSiteProgressVisualizerSpec": {
         "ProgressThresholds": [
             0.0
@@ -104,9 +107,6 @@
     },
     "Children": {
         "#Finished": {
-            "TimbermeshSpec": {
-                "Model": "Buildings/Water/Pipes/HorizontalPipe/Models/HorizontalPipe.Folktails.Model"
-            },
             "CollidersSpec": {
                 "BoxColliders": [
                     {
@@ -136,6 +136,18 @@
                 ],
                 "SphereColliders": [],
                 "CapsuleColliders": []
+            },
+            "Children": {
+                "#Straight": {
+                    "TimbermeshSpec": {
+                        "Model": "Buildings/Water/Pipes/HorizontalPipe/Models/HorizontalPipe.Folktails.Model"
+                    }
+                },
+                "#Building": {
+                    "TimbermeshSpec": {
+                        "Model": "Buildings/Water/Pipes/HorizontalPipe/Models/HorizontalPipe.Folktails.Building.Model"
+                    }
+                }
             }
         },
         "#Unfinished": {

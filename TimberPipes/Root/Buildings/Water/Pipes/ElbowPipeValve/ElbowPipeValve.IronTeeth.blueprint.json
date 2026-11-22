@@ -67,7 +67,7 @@
     },
     "PlaceableBlockObjectSpec": {
         "ToolGroupId": "Pipes",
-        "ToolOrder": 12,
+        "ToolOrder": 49,
         "ToolShape": "Square",
         "Layout": "Single",
         "CustomPivot": {

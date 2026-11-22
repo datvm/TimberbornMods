@@ -11,6 +11,10 @@
     <Project Path="BetterWeatherStation/BetterWeatherStation.csproj" Id="2a54e76c-8815-4bf0-9312-78be9bcb629b" />
     <Project Path="PausableSensors/PausableSensors.csproj" Id="c881a04b-23ee-4d5b-9675-0cf98f128b91" />
   </Folder>
+  <Folder Name="/AutonomousFactories/">
+    <Project Path="AutonomousFactories/AutonomousFactories.csproj" Id="07f05e6c-6c2f-495d-8636-1f9ea37b7c45" />
+    <Project Path="AutonomousFactoriesBlueprintScript/AutonomousFactoriesBlueprintScript.csproj" Id="df5ad9f9-aac6-4033-bd85-7ef655bbae88" />
+  </Folder>
   <Folder Name="/BChronicles/">
     <Project Path="BeaverChronicles/BeaverChronicles.csproj" Id="c21248d9-cac1-4194-b0f9-aae8a889e8ad" />
     <Project Path="BeaverChroniclesCampfire/BeaverChroniclesCampfire.csproj" Id="8cf1e96a-1dae-40b6-9c7d-410f406bea43" />

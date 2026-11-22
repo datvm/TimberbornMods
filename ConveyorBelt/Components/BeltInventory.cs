@@ -2,7 +2,7 @@
 
 [AddTemplateModule2(typeof(BeltSystemSpec))]
 public class BeltInventory(BeltInventoryService service)
-    : BaseComponent, IAwakableComponent, IInitializableEntity, IFinishedStateListener, IPersistentEntity
+    : BaseComponent, IAwakableComponent, IInitializableEntity, IFinishedStateListener, IPersistentEntity, IDuplicable<BeltInventory>
 {
     static readonly ComponentKey SaveKey = new(nameof(BeltInventory));
     static readonly ListKey<string> ItemsKey = new("Items");
@@ -15,10 +15,19 @@ public class BeltInventory(BeltInventoryService service)
     public IReadOnlyList<BeltGood> Items => Lane.Items;
     public bool IsStuck => Lane.IsStuck;
     public bool WarnWhenStuck { get; set; }
+    public int ItemCount { get; private set; }
+    public bool HasItem => ItemCount > 0;
+    public int Capacity { get; private set; }
+    public bool Stuck { get; private set; }
+    public bool Running { get; private set; }
+    public bool Flooded { get; private set; }
+    public float ItemsPerHour { get; private set; }
 
     SimBelt Lane => lane ??= FindLane();
 
     public void Awake() => block = GetComponent<BlockObject>();
+
+    public void DuplicateFrom(BeltInventory source) => WarnWhenStuck = source.WarnWhenStuck;
 
     public void InitializeEntity()
     {
@@ -91,12 +100,49 @@ public class BeltInventory(BeltInventoryService service)
 
     public void ApplyStuck()
     {
+        var lane = Lane;
+        var count = lane.Items.Count;
+        if (ItemCount != count)
+        {
+            ItemCount = count;
+        }
+
+        var capacity = BeltRates.Capacity;
+        if (Capacity != capacity)
+        {
+            Capacity = capacity;
+        }
+
+        var stuck = lane.IsStuck;
+        if (Stuck != stuck)
+        {
+            Stuck = stuck;
+        }
+
+        var running = lane.Running;
+        if (Running != running)
+        {
+            Running = running;
+        }
+
+        var flooded = lane.Flooded;
+        if (Flooded != flooded)
+        {
+            Flooded = flooded;
+        }
+
+        var rate = lane.ItemsPerHour;
+        if (ItemsPerHour != rate)
+        {
+            ItemsPerHour = rate;
+        }
+
         if (stuckStatus is null)
         {
             return;
         }
 
-        if (WarnWhenStuck && Lane.IsStuck)
+        if (WarnWhenStuck && stuck)
         {
             stuckStatus.Activate();
         }

@@ -25,6 +25,6 @@ public class ValvePipe : BaseComponent, IFinishedPausable, IAwakableComponent, I
             return;
         }
 
-        dest.CopySettings(from.InletEnabled, from.OutletEnabled, from.OutletGoodId);
+        dest.CopySettings(from.CopyOfChoices());
     }
 }

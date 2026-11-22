@@ -1,4 +1,4 @@
-namespace ConveyorBelt.UI;
+﻿namespace ConveyorBelt.UI;
 
 [BindFragment]
 public class BeltArrowFragment(ILoc t, BeltArrowRepository arrows) : BaseEntityPanelFragment<BeltArrows>
@@ -10,10 +10,7 @@ public class BeltArrowFragment(ILoc t, BeltArrowRepository arrows) : BaseEntityP
     public override void ShowFragment(BaseComponent entity)
     {
         base.ShowFragment(entity);
-        if (component is not BeltArrows)
-        {
-            return;
-        }
+        if (!component) { return; }
 
         show.SetValueWithoutNotify(arrows.ShowArrows);
     }

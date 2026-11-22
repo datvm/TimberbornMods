@@ -37,3 +37,23 @@ public record BeltMergerSpec : ComponentSpec;
 public record BeltSplitterSpec : ComponentSpec;
 
 public record SmartSplitterSpec : ComponentSpec;
+
+// Local cell and outward faces. Inputs take a belt. Outputs let a belt extract.
+// No spec means any face. An empty list means none.
+public record BuildingBeltTargetPortsSpec : ComponentSpec
+{
+    [Serialize]
+    public ImmutableArray<BeltTargetPortSpec> Inputs { get; init; } = [];
+
+    [Serialize]
+    public ImmutableArray<BeltTargetPortSpec> Outputs { get; init; } = [];
+}
+
+public record BeltTargetPortSpec
+{
+    [Serialize]
+    public Vector3Int Coordinates { get; init; }
+
+    [Serialize]
+    public Directions3D Directions { get; init; }
+}

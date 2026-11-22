@@ -1,4 +1,9 @@
-﻿v11.4.0:
+﻿v11.5.0:
+- You can now filter items that are being transferred out of buildings.
+- Settings are now copied when duplicating or using Building Blueprints or Power Copy: Warn when stuck, Smart Splitter and Extract filter.
+- Added support for Advanced Automation (untested, code written by AI based on the author's Agents instructions).
+- Some supports for other mods.
+v11.4.0:
 - Added 4 vertical belt pieces for each speed that can transfer goods in and out of buildings.
 - Remodeled Lift in and Lift out.
 [img]https://files.catbox.moe/h7hi49.jpg[/img]

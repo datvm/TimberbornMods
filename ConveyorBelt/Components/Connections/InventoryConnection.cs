@@ -1,6 +1,10 @@
 ﻿namespace ConveyorBelt.Components.Connections;
 
-sealed class InventoryConnection(BlockObject block, Inventories inventories, BeltGoodService goods) : ISimLink, ISimSource, ISimTarget
+sealed class InventoryConnection(
+    BlockObject block,
+    Inventories inventories,
+    BeltGoodService goods,
+    ConveyorBeltExtractFilter? filter) : ISimLink, ISimSource, ISimTarget
 {
     public bool CanTarget(string goodId) => true;
 
@@ -22,5 +26,5 @@ sealed class InventoryConnection(BlockObject block, Inventories inventories, Bel
     {
     }
 
-    public bool TryTake(out string goodId) => goods.TryTake(block, inventories, out goodId);
+    public bool TryTake(out string goodId) => goods.TryTake(block, inventories, out goodId, filter);
 }

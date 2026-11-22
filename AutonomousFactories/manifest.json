@@ -1,0 +1,14 @@
+﻿{
+    "Name": "Autonomous Factories",
+    "Version": "11.0.0",
+    "Id": "AutonomousFactories",
+    "MinimumGameVersion": "1.1.1",
+    "Description": "",
+    "RequiredMods": [
+        { "Id": "ConveyorBelt" },
+        { "Id": "TimberPipes" }
+    ],
+    "OptionalMods": [
+        { "Id": "ModdedFactionsBuildingSupport" }
+    ]
+}

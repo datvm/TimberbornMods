@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputModFolderName>AutonomousFactories</OutputModFolderName>
+  </PropertyGroup>
+  <Import Project="../Targets/Common.targets" />
+  <Import Project="../Targets/CommonModdableTimberborn.targets" />
+  <ItemGroup>
+    <Using Include="AutonomousFactories.Components" />
+    <Using Include="AutonomousFactories.Services" />
+    <Using Include="AutonomousFactories.Specs" />
+  </ItemGroup>
+</Project>

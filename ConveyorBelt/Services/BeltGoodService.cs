@@ -44,7 +44,11 @@ public class BeltGoodService(IGoodService goods, RecoveredGoodStackSpawner spawn
         }
     }
 
-    public bool TryTake(BlockObject block, Inventories inventories, out string goodId)
+    public bool TryTake(
+        BlockObject block,
+        Inventories inventories,
+        out string goodId,
+        ConveyorBeltExtractFilter? filter = null)
     {
         goodId = "";
         if (!inventories)
@@ -62,6 +66,11 @@ public class BeltGoodService(IGoodService goods, RecoveredGoodStackSpawner spawn
             foreach (var stock in inv.UnreservedTakeableStock())
             {
                 if (stock.Amount < 1 || !IsCarryable(stock.GoodId))
+                {
+                    continue;
+                }
+
+                if (filter is not null && !filter.Allows(stock.GoodId))
                 {
                     continue;
                 }

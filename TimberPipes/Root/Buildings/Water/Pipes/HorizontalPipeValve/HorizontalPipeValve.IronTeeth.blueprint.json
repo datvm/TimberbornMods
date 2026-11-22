@@ -67,7 +67,7 @@
     },
     "PlaceableBlockObjectSpec": {
         "ToolGroupId": "Pipes",
-        "ToolOrder": 10,
+        "ToolOrder": 48,
         "ToolShape": "Square",
         "Layout": "Single",
         "CustomPivot": {
@@ -112,7 +112,9 @@
     "TransportPipeSpec": {},
     "DirectedPipeSpec": {},
     "ValvePipeSpec": {},
-    "ExtractionPipeSpec": {},
+    "ExtractionPipeSpec": {
+        "BuildingModel": true
+    },
     "ConstructionSiteProgressVisualizerSpec": {
         "ProgressThresholds": [
             0.0

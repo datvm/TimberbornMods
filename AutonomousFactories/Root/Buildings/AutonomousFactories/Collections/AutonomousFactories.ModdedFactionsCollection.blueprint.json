@@ -1,0 +1,12 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.Support.ModdedFactions",
+    "Blueprints": [
+      "Buildings/AutonomousFactories/Assembler1/Assembler1.Folktails.blueprint",
+      "Buildings/AutonomousFactories/Assembler2/Assembler2.Folktails.blueprint",
+      "Buildings/AutonomousFactories/Assembler3/Assembler3.Folktails.blueprint",
+      "Buildings/AutonomousFactories/Blender1/Blender1.Folktails.blueprint",
+      "Buildings/AutonomousFactories/Blender2/Blender2.Folktails.blueprint"
+    ]
+  }
+}

@@ -97,6 +97,9 @@
         ]
     },
     "TransportPipeSpec": {},
+    "ExtractionPipeSpec": {
+        "BuildingModel": true
+    },
     "ConstructionSiteProgressVisualizerSpec": {
         "ProgressThresholds": [
             0.0

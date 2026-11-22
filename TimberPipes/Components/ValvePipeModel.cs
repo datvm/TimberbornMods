@@ -16,12 +16,21 @@ public class ValvePipeModel(ValvePipeService service)
     GameObject ringOut;
 #nullable enable
 
+    ExtractionPipe? extraction;
+
     public void Awake()
     {
         pipe = GetComponent<BuildingPipe>();
         spec = GetComponent<BuildingPipeSpec>();
         blockObject = GetComponent<BlockObject>();
+        extraction = this.GetComponentOrNull<ExtractionPipe>();
         keepFlowWhenFlipped = TryGetComponent<DirectedPipeSpec>(out var directed) && directed.KeepFlowWhenFlipped;
+        if (GetComponent<ExtractionPipeSpec>() is not { BuildingModel: true })
+        {
+            DisableComponent();
+            return;
+        }
+
         var finished = GameObject.FindChild("#Finished");
         if (!finished || spec is null)
         {
@@ -121,39 +130,40 @@ public class ValvePipeModel(ValvePipeService service)
         foreach (var portSpec in spec.Ports)
         {
             var state = DirectedPipeOrient.State(portSpec, blockObject.FlipMode.IsFlipped, keepFlowWhenFlipped);
-            var give = (state & PipePortState.OpenOut) != 0;
+            if ((state & (PipePortState.OpenIn | PipePortState.OpenOut)) == 0)
+            {
+                continue;
+            }
+
             foreach (var d in portSpec.Directions)
             {
-                if (d == Direction3D.Up)
-                {
-                    upIsOutput = give;
-                }
-                else if (d == Direction3D.Down)
-                {
-                    downIsOutput = give;
-                }
-                else
-                {
-                    continue;
-                }
-
-                if ((state & (PipePortState.OpenIn | PipePortState.OpenOut)) == 0)
+                if (d is not (Direction3D.Up or Direction3D.Down))
                 {
                     continue;
                 }
 
                 var cell = blockObject.TransformCoordinates(portSpec.Coordinates);
                 var outward = blockObject.TransformDirection(d);
-                if (service.FacesVisualBuilding(pipe, cell, outward, give))
+                var canFill = (state & PipePortState.OpenOut) != 0
+                    && service.FacesVisualBuilding(pipe, cell, outward, give: true);
+                var canExtract = (state & PipePortState.OpenIn) != 0
+                    && service.FacesVisualBuilding(pipe, cell, outward, give: false);
+                if (!canFill && !canExtract)
                 {
-                    if (d == Direction3D.Up)
-                    {
-                        buildingOnUp = true;
-                    }
-                    else
-                    {
-                        buildingOnDown = true;
-                    }
+                    continue;
+                }
+
+                var job = extraction?.Job(new(portSpec.Coordinates, d)) ?? ExtractionPortJob.None;
+                var output = ExtractionPortIo.OutputLook(canFill, canExtract, job);
+                if (d == Direction3D.Up)
+                {
+                    buildingOnUp = true;
+                    upIsOutput = output;
+                }
+                else
+                {
+                    buildingOnDown = true;
+                    downIsOutput = output;
                 }
             }
         }

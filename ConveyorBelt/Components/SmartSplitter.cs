@@ -1,7 +1,7 @@
 ﻿namespace ConveyorBelt.Components;
 
 [AddTemplateModule2(typeof(SmartSplitterSpec))]
-public class SmartSplitter : BeltSplitter
+public class SmartSplitter : BeltSplitter, IDuplicable<SmartSplitter>
 {
     static readonly ComponentKey SaveKey = new(nameof(SmartSplitter));
     static readonly PropertyKey<int> CursorKey = new("Cursor");
@@ -20,6 +20,26 @@ public class SmartSplitter : BeltSplitter
     }
 
     public void SetSplitPort(int index, SmartSplitPort port) => Sim.SetPort(index, port);
+
+    public void DuplicateFrom(SmartSplitter source) => CopySettings(source.Cursor, source.SplitPorts);
+
+    public void CopySettings(int cursor, IReadOnlyList<SmartSplitPort> ports)
+    {
+        Cursor = cursor;
+        for (var i = 0; i < ports.Count && i < Sim.Ports.Count; i++)
+        {
+            Sim.SetPort(i, ports[i].DropMissing(goods.HasGood));
+        }
+    }
+
+    public void CopySettings(int cursor, IReadOnlyList<string> ports)
+    {
+        Cursor = cursor;
+        for (var i = 0; i < ports.Count && i < Sim.Ports.Count; i++)
+        {
+            Sim.SetPort(i, SmartSplitPort.Deserialize(ports[i]).DropMissing(goods.HasGood));
+        }
+    }
 
     public override void Save(IEntitySaver saver)
     {
