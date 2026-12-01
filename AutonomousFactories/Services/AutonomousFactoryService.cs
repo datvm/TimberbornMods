@@ -46,10 +46,10 @@ public class AutonomousFactoryService(
         }
     }
 
-    public void Advance(AutonomousFactoryComponent factory, ref string? recipeId, ref float elapsed)
+    public void Advance(AutonomousFactoryComponent factory, ref string? recipeId, ref float elapsed, ref float craftHours)
     {
-        // The mechanical node does not stop this tick. ActiveAndPowered is false when the
-        // shaft is unpowered or the building is paused, so the craft waits without scaling time.
+        // ActiveAndPowered is false when the shaft is unpowered or the building is paused.
+        // The craft waits. Its length was fixed when it started and does not change here.
         if (!factory.Mechanical.ActiveAndPowered) { return; }
         if (factory.Input is not { Enabled: true } input) { return; }
         if (factory.Output is not { Enabled: true } output) { return; }
@@ -62,36 +62,69 @@ public class AutonomousFactoryService(
             {
                 recipeId = null;
                 elapsed = 0f;
+                craftHours = 0f;
                 return;
             }
 
+            if (craftHours <= 0f)
+            {
+                craftHours = ScaledHours(factory, current);
+            }
+
             elapsed += dayNight.FixedDeltaTimeInHours;
-            if (elapsed < Duration(current)) { return; }
+            if (elapsed < craftHours) { return; }
 
             Emit(output, current.RecipeSpec);
             recipeId = null;
             elapsed = 0f;
+            craftHours = 0f;
             return;
         }
 
-        // First hit in GetRecipeForBuildings order: product display name, then recipe id.
-        foreach (var recipe in fitting)
+        var selected = SelectedId(factory);
+        if (selected is null)
         {
-            if (!CanRun(input, output, recipe.RecipeSpec)) { continue; }
-
-            Consume(input, recipe.RecipeSpec);
-            recipeId = recipe.RecipeSpec.Id;
-            elapsed = 0f;
             return;
         }
+
+        var recipe = Find(fitting, selected);
+        if (recipe is null || !CanRun(input, output, recipe.RecipeSpec))
+        {
+            return;
+        }
+
+        Consume(input, recipe.RecipeSpec);
+        recipeId = recipe.RecipeSpec.Id;
+        elapsed = 0f;
+        craftHours = ScaledHours(factory, recipe);
     }
 
-    static float Duration(AutonomousFactoryRecipe recipe)
+    public float DurationOf(AutonomousFactoryComponent factory, string id)
     {
-        // Later: divide CycleDurationInHours by this building's mechanical power.
-        // recipe.Power is the source recipe's power (machine plus one worker lump).
-        // MechanicalNode.Actuals.PowerInput is this factory. Leave the base duration until then.
-        return recipe.RecipeSpec.CycleDurationInHours;
+        foreach (var recipe in RecipesFor(factory.Spec))
+        {
+            if (recipe.RecipeSpec.Id != id)
+            {
+                continue;
+            }
+
+            return ScaledHours(factory, recipe);
+        }
+
+        return 0f;
+    }
+
+    float ScaledHours(AutonomousFactoryComponent factory, AutonomousFactoryRecipe recipe)
+        => recipes.CraftHours(recipe, factory.PowerInput);
+
+    static string? SelectedId(AutonomousFactoryComponent factory)
+    {
+        if (!factory.TryGetComponent<AutonomousFactoryRecipeComponent>(out var recipes) || !recipes.Ready)
+        {
+            return null;
+        }
+
+        return recipes.CurrentRecipeId;
     }
 
     static AutonomousFactoryRecipe? Find(ImmutableArray<AutonomousFactoryRecipe> fitting, string id)

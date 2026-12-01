@@ -1,7 +1,10 @@
 namespace AutonomousFactories.Components;
 
 [AddTemplateModule2(typeof(AutonomousFactorySpec))]
-public class AutonomousFactoryPortMarkerDrawer(MarkerDrawerFactory markerDrawerFactory)
+public class AutonomousFactoryPortMarkerDrawer(
+    AutonomousFactoryMarkerVisibility visibility,
+    MarkerDrawerFactory markers
+)
     : BaseComponent,
         IAwakableComponent,
         IInitializablePreview,
@@ -9,40 +12,42 @@ public class AutonomousFactoryPortMarkerDrawer(MarkerDrawerFactory markerDrawerF
         ILateUpdatableComponent,
         ISelectionListener,
         IPreviewSelectionListener,
-        IPostPlacementChangeListener
+        IDeletableEntity
 {
-    static readonly float MarkerYOffset = 0.2f;
+    const float ArrowY = 0.2f;
 
     BlockObject block = null!;
     BlockObjectModelController? modelController;
     AutonomousFactoryMarkerPortsSpec? ports;
-    MeshDrawer? entranceMarker;
+    MeshDrawer? entrance;
+    bool listening;
+    bool focused;
 
     public void Awake()
     {
         block = GetComponent<BlockObject>();
-        modelController = GetComponent<BlockObjectModelController>();
-        if (TryGetComponent<AutonomousFactoryMarkerPortsSpec>(out var markers))
+        if (TryGetComponent<BlockObjectModelController>(out var controller))
         {
-            ports = markers;
+            modelController = controller;
+        }
+
+        if (TryGetComponent<AutonomousFactoryMarkerPortsSpec>(out var markersSpec))
+        {
+            ports = markersSpec;
         }
 
         DisableComponent();
+        visibility.Changed += OnVisibility;
+        listening = true;
     }
 
-    public void InitializePreview()
-    {
-        entranceMarker = markerDrawerFactory.CreateEntranceMarkerDrawer();
-    }
+    public void InitializePreview() => Prepare();
 
-    public void InitializeEntity()
-    {
-        entranceMarker = markerDrawerFactory.CreateEntranceMarkerDrawer();
-    }
+    public void InitializeEntity() => Prepare();
 
     public void LateUpdate()
     {
-        if (entranceMarker is null)
+        if (entrance is not { } marker)
         {
             return;
         }
@@ -52,45 +57,79 @@ public class AutonomousFactoryPortMarkerDrawer(MarkerDrawerFactory markerDrawerF
             return;
         }
 
-        DrawMarkerPorts();
+        DrawArrows(marker);
     }
 
-    public void OnSelect()
+    public void OnSelect() => SetFocused(true);
+
+    public void OnUnselect() => SetFocused(false);
+
+    public void OnPreviewSelect() => SetFocused(true);
+
+    public void OnPreviewUnselect() => SetFocused(false);
+
+    public void DeleteEntity()
     {
-        EnableComponent();
+        SetFocused(false);
+        if (!listening)
+        {
+            return;
+        }
+
+        listening = false;
+        visibility.Changed -= OnVisibility;
     }
 
-    public void OnUnselect()
+    void Prepare()
     {
+        entrance ??= markers.CreateEntranceMarkerDrawer();
+        Apply();
+    }
+
+    void SetFocused(bool value)
+    {
+        if (focused == value)
+        {
+            return;
+        }
+
+        focused = value;
+        visibility.Focus(value);
+    }
+
+    void OnVisibility()
+    {
+        if (!this)
+        {
+            return;
+        }
+
+        Apply();
+    }
+
+    void Apply()
+    {
+        if (visibility.Visible)
+        {
+            EnableComponent();
+            return;
+        }
+
         DisableComponent();
     }
 
-    public void OnPreviewSelect()
-    {
-        EnableComponent();
-    }
-
-    public void OnPreviewUnselect()
-    {
-        DisableComponent();
-    }
-
-    public void OnPostPlacementChanged()
-    {
-    }
-
-    void DrawMarkerPorts()
+    void DrawArrows(MeshDrawer marker)
     {
         if (ports is null)
         {
             return;
         }
 
-        DrawList(ports.Belts);
-        DrawList(ports.Pipes);
+        DrawArrows(marker, ports.Belts);
+        DrawArrows(marker, ports.Pipes);
     }
 
-    void DrawList(ImmutableArray<AutonomousFactoryMarkerPortSpec> listed)
+    void DrawArrows(MeshDrawer marker, ImmutableArray<AutonomousFactoryMarkerPortSpec> listed)
     {
         if (listed.IsDefaultOrEmpty)
         {
@@ -99,29 +138,24 @@ public class AutonomousFactoryPortMarkerDrawer(MarkerDrawerFactory markerDrawerF
 
         foreach (var port in listed)
         {
-            DrawPort(port.Coordinates, port.Directions, port.Input);
+            var coordinates = block.TransformCoordinates(port.Coordinates);
+            foreach (var direction in port.Directions)
+            {
+                var outward = block.TransformDirection(direction);
+                var approach = coordinates + outward.ToOffset();
+                var facing = port.Input ? outward.Across() : outward;
+                marker.DrawAtCoordinates(approach, ArrowY, MarkerRotation(facing));
+            }
         }
     }
 
-    void DrawPort(Vector3Int localCoordinates, Directions3D directions, bool input)
+    static Quaternion MarkerRotation(Direction3D facing)
     {
-        var coordinates = block.TransformCoordinates(localCoordinates);
-        foreach (var direction in directions)
+        if (facing.IsHorizontal())
         {
-            var outward = block.TransformDirection(direction);
-            var rotation = MarkerRotation(outward, input);
-            entranceMarker!.DrawAtCoordinates(coordinates, MarkerYOffset, rotation);
-        }
-    }
-
-    static Quaternion MarkerRotation(Direction3D outward, bool input)
-    {
-        var arrow = input ? outward.Across() : outward;
-        if (arrow.IsHorizontal())
-        {
-            return Quaternion.AngleAxis(arrow.ToHorizontalAngle(), Vector3.up);
+            return Quaternion.AngleAxis(facing.ToHorizontalAngle(), Vector3.up);
         }
 
-        return arrow.ToRotation();
+        return facing.ToRotation();
     }
 }

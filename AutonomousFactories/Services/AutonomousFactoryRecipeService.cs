@@ -29,15 +29,17 @@ public class AutonomousFactoryRecipeService(
 
             var involvesLiquid = InvolvesLiquid(r.Ingredients, r.Products);
 
+            // Source power is the owning manufactory: shaft PowerInput plus 100 per worker.
+            // A Folktails Lumber Mill is 50 + 1 * 100 = 150.
             var powerCount = 0;
             if (bp.GetSpec<MechanicalNodeSpec>() is { } m)
             {
                 powerCount += m.PowerInput;
             }
 
-            if (bp.GetSpec<WorkplaceSpec>() is { } wp && wp.MaxWorkers > 0)
+            if (bp.GetSpec<WorkplaceSpec>() is { } wp)
             {
-                powerCount += PowerPerWorker;
+                powerCount += wp.MaxWorkers * PowerPerWorker;
             }
 
             slottedRecipes.GetOrAdd(slots, () => []).Add(new(r)
@@ -128,8 +130,21 @@ public class AutonomousFactoryRecipeService(
         }
     }
 
+    // scaledHours = cycle * sourcePower / ourPower. Zero power keeps the raw cycle.
+    public float CraftHours(AutonomousFactoryRecipe recipe, int ourPower)
+    {
+        var raw = recipe.RecipeSpec.CycleDurationInHours;
+        var source = recipe.Power;
+        if (source <= 0 || ourPower <= 0)
+        {
+            return raw;
+        }
+
+        return raw * source / ourPower;
+    }
+
     // Fitting recipes are ordered by the first product's display name, then recipe id.
-    // The processor runs the first one in that order whose ingredients and output space are ready.
+    // The player picks one. The processor runs that recipe only.
     public ImmutableArray<AutonomousFactoryRecipe> GetRecipeForBuildings(AutonomousFactorySpec spec)
     => cachedRecipes.GetOrAdd(spec, () =>
     {

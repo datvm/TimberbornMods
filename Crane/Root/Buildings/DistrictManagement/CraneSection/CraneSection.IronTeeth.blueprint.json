@@ -59,8 +59,8 @@
         "Flippable": false
     },
     "PlaceableBlockObjectSpec": {
-        "ToolGroupId": "DistrictManagement",
-        "ToolOrder": 36,
+        "ToolGroupId": "Cranes",
+        "ToolOrder": 2,
         "ToolShape": "Square",
         "Layout": "Single",
         "CustomPivot": {

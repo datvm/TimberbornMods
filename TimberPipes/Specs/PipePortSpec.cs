@@ -22,11 +22,7 @@ public record DirectedPipeSpec : ComponentSpec
 
 public record ValvePipeSpec : ComponentSpec;
 
-public record ExtractionPipeSpec : ComponentSpec
-{
-    [Serialize]
-    public bool BuildingModel { get; init; }
-}
+public record ExtractionPipeSpec : ComponentSpec;
 
 public record OutflowCounterSpec : ComponentSpec;
 

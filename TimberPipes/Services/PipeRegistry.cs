@@ -205,6 +205,7 @@ public class PipeRegistry(EventBus eventBus) : ILoadableSingleton
             return;
         }
 
+        List<BuildingPipe> linked = [];
         foreach (var port in ports.Values)
         {
             if (port.IsConnected)
@@ -232,6 +233,16 @@ public class PipeRegistry(EventBus eventBus) : ILoadableSingleton
             var connection = new PipePortConnection(port, neighborPort);
             port.Connection = connection;
             neighborPort.Connection = connection;
+            if (!linked.Contains(neighborPipe))
+            {
+                linked.Add(neighborPipe);
+            }
+        }
+
+        RefreshCurves(pipe);
+        foreach (var neighbor in linked)
+        {
+            RefreshCurves(neighbor);
         }
     }
 
@@ -242,6 +253,7 @@ public class PipeRegistry(EventBus eventBus) : ILoadableSingleton
             return;
         }
 
+        List<BuildingPipe> linked = [];
         foreach (var port in ports.Values)
         {
             if (port.Connection is not { } connection)
@@ -249,11 +261,24 @@ public class PipeRegistry(EventBus eventBus) : ILoadableSingleton
                 continue;
             }
 
+            if (TryGetConnectedBuilding(port, out var neighbor) && !linked.Contains(neighbor))
+            {
+                linked.Add(neighbor);
+            }
+
             var other = connection.GetOther(port);
             other.Connection = null;
             port.Connection = null;
         }
+
+        RefreshCurves(pipe);
+        foreach (var neighbor in linked)
+        {
+            RefreshCurves(neighbor);
+        }
     }
+
+    static void RefreshCurves(BuildingPipe pipe) => pipe.Extraction?.RefreshCurves();
 
     void AssignMergedGraph(BuildingPipe pipe)
     {

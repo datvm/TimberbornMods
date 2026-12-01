@@ -102,8 +102,8 @@
         "ForceOneFinalAccess": false
     },
     "PlaceableBlockObjectSpec": {
-        "ToolGroupId": "DistrictManagement",
-        "ToolOrder": 35,
+        "ToolGroupId": "Cranes",
+        "ToolOrder": 1,
         "ToolShape": "Square",
         "Layout": "Single",
         "CustomPivot": {

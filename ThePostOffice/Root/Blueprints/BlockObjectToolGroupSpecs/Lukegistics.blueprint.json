@@ -1,0 +1,9 @@
+﻿{
+    "BlockObjectToolGroupSpec": {
+        "Id": "Lukegistics",
+        "Order": 67,
+        "NameLocKey": "LV.LukegisticsGroup",
+        "Icon": "Blueprints/BlockObjectToolGroupSpecs/LukegisticsIcon",
+        "FallbackGroup": false
+    }
+}

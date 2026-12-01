@@ -1,0 +1,12 @@
+﻿{
+    "BlockObjectToolGroupSpec": {
+        "Id": "Cranes",
+        "Order": 50,
+        "NameLocKey": "LV.Cr.GroupName",
+        "Icon": "Buildings/DistrictManagement/Crane/CraneIcon",
+        "FallbackGroup": false
+    },
+    "ParentToolGroupSpec": {
+        "ParentIds": [ "Lukegistics" ]
+    }
+}

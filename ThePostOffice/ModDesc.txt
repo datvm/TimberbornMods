@@ -1,6 +1,6 @@
 ﻿Welcome to The Post Office, where your goods join globalization!
 
-This mod adds 3 buildings under [b]District Management[/b] → [b]Post Office[/b]:
+This mod adds 3 buildings under [b]Lukegistics[/b] → [b]Post Office[/b]:
 - [b]Dispatch Post[/b]: Sends goods from this district into the global inventory.
 - [b]Parcel Office[/b]: Brings goods out of the global inventory into this building.
 - [b]Holding Lodge[/b]: Greatly increase the Post Office's Global Capacity. It needs no worker.

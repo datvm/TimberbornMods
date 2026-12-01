@@ -1,1 +1,3 @@
-﻿v11.0.1: New toolbar icons thanks to Azzurite.
+﻿v11.0.2: 
+- Moved to a common Lukegistics Group.
+v11.0.1: New toolbar icons thanks to Azzurite.

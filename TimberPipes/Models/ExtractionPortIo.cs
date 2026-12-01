@@ -1,5 +1,6 @@
 namespace TimberPipes.Models;
 
+[Flags]
 public enum ExtractionPortJob
 {
     None = 0,
@@ -17,34 +18,70 @@ public readonly record struct ExtractionOffer(bool Fill, bool Extract);
 
 public readonly record struct ExtractionJobs(bool Fill, bool Extract);
 
+public readonly record struct FaceJobOffer(ExtractionPortId Id, bool CanFill, bool CanExtract);
+
+public readonly record struct FaceJobView(
+    bool ShowFill,
+    bool ShowExtract,
+    bool FillOn,
+    bool ExtractOn,
+    bool FillEnabled,
+    bool ExtractEnabled);
+
 public static class ExtractionPortIo
 {
+    public static bool HasFill(ExtractionPortJob job) => (job & ExtractionPortJob.Fill) != 0;
+
+    public static bool HasExtract(ExtractionPortJob job) => (job & ExtractionPortJob.Extract) != 0;
+
     public static ExtractionOffer Offer(PipePortState pipeState, bool fillConnects, bool extractConnects)
         => new(
             (pipeState & PipePortState.OpenOut) != 0 && fillConnects,
             (pipeState & PipePortState.OpenIn) != 0 && extractConnects);
 
-    public static ExtractionJobs Enabled(ExtractionPortJob job) => job switch
-    {
-        ExtractionPortJob.Fill => new(true, false),
-        ExtractionPortJob.Extract => new(false, true),
-        _ => new(false, false),
-    };
+    public static ExtractionJobs Enabled(ExtractionPortJob job)
+        => new(HasFill(job), HasExtract(job));
 
     public static ExtractionPortChoice Choose(ExtractionPortChoice current, ExtractionPortJob job, string? goodId)
     {
-        if (job == ExtractionPortJob.None)
+        if (job == ExtractionPortJob.None || (HasFill(job) && HasExtract(job)))
         {
             return current with { Job = ExtractionPortJob.None };
         }
 
-        if (job == ExtractionPortJob.Fill)
+        var good = current.GoodId;
+        if (HasExtract(job))
+        {
+            good = goodId is { Length: > 0 } ? goodId : current.GoodId;
+        }
+
+        return current with { Job = job, GoodId = good };
+    }
+
+    public static ExtractionPortChoice WithFill(ExtractionPortChoice current, bool fill)
+    {
+        if (fill)
         {
             return current with { Job = ExtractionPortJob.Fill };
         }
 
-        var nextGood = goodId is { Length: > 0 } ? goodId : current.GoodId;
-        return current with { Job = ExtractionPortJob.Extract, GoodId = nextGood };
+        return current with { Job = current.Job & ~ExtractionPortJob.Fill };
+    }
+
+    public static ExtractionPortChoice WithExtract(ExtractionPortChoice current, bool extract, string? goodId)
+    {
+        if (!extract)
+        {
+            return current with { Job = current.Job & ~ExtractionPortJob.Extract };
+        }
+
+        var good = current.GoodId;
+        if (goodId is { Length: > 0 })
+        {
+            good = goodId;
+        }
+
+        return current with { Job = ExtractionPortJob.Extract, GoodId = good };
     }
 
     public static bool AllowsFillAndExtractTogether(IReadOnlyList<ExtractionPortChoice> choices)
@@ -72,6 +109,170 @@ public static class ExtractionPortIo
         return fill && extract;
     }
 
+    public static ExtractionPortJob SingleJob(bool fill, bool extract, bool canFill, bool canExtract)
+    {
+        var fillOn = fill && canFill;
+        var extractOn = extract && canExtract;
+        if (fillOn && extractOn)
+        {
+            return ExtractionPortJob.None;
+        }
+
+        if (fillOn)
+        {
+            return ExtractionPortJob.Fill;
+        }
+
+        if (extractOn)
+        {
+            return ExtractionPortJob.Extract;
+        }
+
+        return ExtractionPortJob.None;
+    }
+
+    public static ExtractionPortJob LegalJob(ExtractionPortJob job, bool canFill, bool canExtract)
+        => SingleJob(HasFill(job), HasExtract(job), canFill, canExtract);
+
+    public static List<FaceJobView> Views(
+        IReadOnlyList<FaceJobOffer> offers,
+        IReadOnlyList<ExtractionPortChoice> choices)
+    {
+        Dictionary<ExtractionPortId, ExtractionPortJob> jobs = [];
+        foreach (var choice in choices)
+        {
+            jobs[choice.Id] = choice.Job;
+        }
+
+        var fillOwner = -1;
+        var extractOwner = -1;
+        for (var i = 0; i < offers.Count; i++)
+        {
+            var offer = offers[i];
+            jobs.TryGetValue(offer.Id, out var job);
+            var legal = LegalJob(job, offer.CanFill, offer.CanExtract);
+            if (fillOwner < 0 && HasFill(legal))
+            {
+                fillOwner = i;
+            }
+
+            if (extractOwner < 0 && HasExtract(legal))
+            {
+                extractOwner = i;
+            }
+        }
+
+        List<FaceJobView> views = [];
+        for (var i = 0; i < offers.Count; i++)
+        {
+            var offer = offers[i];
+            views.Add(new(
+                offer.CanFill,
+                offer.CanExtract,
+                i == fillOwner,
+                i == extractOwner,
+                offer.CanFill && (fillOwner < 0 || fillOwner == i),
+                offer.CanExtract && (extractOwner < 0 || extractOwner == i)));
+        }
+
+        return views;
+    }
+
+    public static string? ShownGood(string? stored, IReadOnlyList<string> available)
+    {
+        if (stored is { Length: > 0 })
+        {
+            for (var i = 0; i < available.Count; i++)
+            {
+                if (available[i] == stored)
+                {
+                    return stored;
+                }
+            }
+        }
+
+        return available.Count > 0 ? available[0] : null;
+    }
+
+    public static List<ExtractionPortChoice> Collapse(IReadOnlyList<ExtractionPortChoice> choices)
+        => Collapse(choices, null);
+
+    public static List<ExtractionPortChoice> Collapse(
+        IReadOnlyList<ExtractionPortChoice> choices,
+        IReadOnlyList<FaceJobOffer>? faces)
+    {
+        List<ExtractionPortId> order = [];
+        Dictionary<ExtractionPortId, ExtractionPortChoice> merged = [];
+        foreach (var choice in choices)
+        {
+            if (choice.Job == ExtractionPortJob.None && choice.GoodId is null)
+            {
+                continue;
+            }
+
+            if (!merged.TryGetValue(choice.Id, out var existing))
+            {
+                order.Add(choice.Id);
+                merged[choice.Id] = choice;
+                continue;
+            }
+
+            var good = choice.GoodId is { Length: > 0 } ? choice.GoodId : existing.GoodId;
+            merged[choice.Id] = existing with { Job = existing.Job | choice.Job, GoodId = good };
+        }
+
+        foreach (var id in order)
+        {
+            var choice = merged[id];
+            merged[id] = choice with { Job = ResolveSavedJob(choice.Job, faces, id) };
+        }
+
+        var fillTaken = false;
+        var extractTaken = false;
+        List<ExtractionPortChoice> result = [];
+        foreach (var id in order)
+        {
+            var choice = merged[id];
+            if (HasFill(choice.Job) && HasExtract(choice.Job))
+            {
+                result.Add(choice);
+                continue;
+            }
+
+            var fill = HasFill(choice.Job) && !fillTaken;
+            var extract = HasExtract(choice.Job) && !extractTaken;
+            if (fill)
+            {
+                fillTaken = true;
+            }
+
+            if (extract)
+            {
+                extractTaken = true;
+            }
+
+            var job = ExtractionPortJob.None;
+            if (fill)
+            {
+                job |= ExtractionPortJob.Fill;
+            }
+
+            if (extract)
+            {
+                job |= ExtractionPortJob.Extract;
+            }
+
+            if (job == ExtractionPortJob.None && choice.GoodId is null)
+            {
+                continue;
+            }
+
+            result.Add(choice with { Job = job });
+        }
+
+        return result;
+    }
+
     public static List<ExtractionPortChoice> Migrate(
         IReadOnlyList<ExtractionPortFace> faces,
         bool inletEnabled,
@@ -82,41 +283,20 @@ public static class ExtractionPortIo
         var good = outletGoodId is { Length: > 0 } ? outletGoodId : null;
         foreach (var face in faces)
         {
-            var fill = inletEnabled && (face.State & PipePortState.OpenOut) != 0;
-            var extract = outletEnabled && (face.State & PipePortState.OpenIn) != 0;
-            if (fill && extract)
+            var job = SingleJob(
+                inletEnabled,
+                outletEnabled,
+                (face.State & PipePortState.OpenOut) != 0,
+                (face.State & PipePortState.OpenIn) != 0);
+            if (job == ExtractionPortJob.None)
             {
                 continue;
             }
 
-            if (fill)
-            {
-                result.Add(new(face.Id, ExtractionPortJob.Fill, null));
-                continue;
-            }
-
-            if (extract)
-            {
-                result.Add(new(face.Id, ExtractionPortJob.Extract, good));
-            }
+            result.Add(new(face.Id, job, HasExtract(job) ? good : null));
         }
 
-        return result;
-    }
-
-    public static bool OutputLook(bool canFill, bool canExtract, ExtractionPortJob job)
-    {
-        if (job == ExtractionPortJob.Fill && canFill)
-        {
-            return true;
-        }
-
-        if (job == ExtractionPortJob.Extract && canExtract)
-        {
-            return false;
-        }
-
-        return canFill && !canExtract;
+        return Collapse(result);
     }
 
     public static string Encode(ExtractionPortChoice choice)
@@ -179,5 +359,36 @@ public static class ExtractionPortIo
 
         id = default;
         return false;
+    }
+
+    static ExtractionPortJob ResolveSavedJob(
+        ExtractionPortJob job,
+        IReadOnlyList<FaceJobOffer>? faces,
+        ExtractionPortId id)
+    {
+        if (!HasFill(job) || !HasExtract(job))
+        {
+            return job;
+        }
+
+        if (faces is not null)
+        {
+            for (var i = 0; i < faces.Count; i++)
+            {
+                if (faces[i].Id != id)
+                {
+                    continue;
+                }
+
+                if (faces[i].CanFill && faces[i].CanExtract)
+                {
+                    return job;
+                }
+
+                return SingleJob(true, true, faces[i].CanFill, faces[i].CanExtract);
+            }
+        }
+
+        return ExtractionPortJob.None;
     }
 }

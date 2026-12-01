@@ -2,7 +2,7 @@
 [img]https://images.steamusercontent.com/ugc/13577121769914140971/9EF368903D3115C11C5ECD52B5C9A5AE2932B4B5/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false[/img]
 
 [h1]Crane[/h1]
-A 1×1 workplace in the [b]District Management[/b] group.
+A 1×1 workplace in the [b]Lukegistics -> Cranes[/b] group.
 [i]Apparently the hoomans used a giant bird for this job. Ours doesn't need feeding.[/i]
 
 - Unlock: 300 Science (bots: +500 Science).

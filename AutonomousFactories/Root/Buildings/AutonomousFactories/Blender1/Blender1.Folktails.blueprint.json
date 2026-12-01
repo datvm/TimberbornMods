@@ -241,7 +241,7 @@
     "Flippable": true
   },
   "PlaceableBlockObjectSpec": {
-    "ToolGroupId": "MechanizedManufactory",
+    "ToolGroupId": "AutonomousFactories",
     "ToolOrder": 30,
     "ToolShape": "Square",
     "Layout": "Single",

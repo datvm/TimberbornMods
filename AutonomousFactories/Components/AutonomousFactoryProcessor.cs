@@ -7,10 +7,12 @@ public class AutonomousFactoryProcessor(AutonomousFactoryService service)
     static readonly ComponentKey SaveKey = new(nameof(AutonomousFactoryProcessor));
     static readonly PropertyKey<string> RecipeIdKey = new("RecipeId");
     static readonly PropertyKey<float> ElapsedKey = new("ElapsedHours");
+    static readonly PropertyKey<float> CraftHoursKey = new("CraftHours");
 
     AutonomousFactoryComponent factory = null!;
     string? recipeId;
     float elapsed;
+    float craftHours;
     bool started;
 
     public string? ActiveRecipeId => recipeId;
@@ -18,6 +20,8 @@ public class AutonomousFactoryProcessor(AutonomousFactoryService service)
     public bool IsCrafting => recipeId is not null;
 
     public float ElapsedHours => elapsed;
+
+    public float CraftHours => craftHours;
 
     public void Awake()
     {
@@ -31,6 +35,11 @@ public class AutonomousFactoryProcessor(AutonomousFactoryService service)
         {
             recipeId = null;
             elapsed = 0f;
+            craftHours = 0f;
+        }
+        else if (recipeId is not null && craftHours <= 0f)
+        {
+            craftHours = service.DurationOf(factory, recipeId);
         }
 
         started = true;
@@ -49,7 +58,7 @@ public class AutonomousFactoryProcessor(AutonomousFactoryService service)
 
     public void OnExitFinishedState() => DisableComponent();
 
-    public override void Tick() => service.Advance(factory, ref recipeId, ref elapsed);
+    public override void Tick() => service.Advance(factory, ref recipeId, ref elapsed, ref craftHours);
 
     public void Save(IEntitySaver saver)
     {
@@ -58,6 +67,7 @@ public class AutonomousFactoryProcessor(AutonomousFactoryService service)
         var store = saver.GetComponent(SaveKey);
         store.Set(RecipeIdKey, recipeId);
         store.Set(ElapsedKey, elapsed);
+        store.Set(CraftHoursKey, craftHours);
     }
 
     public void Load(IEntityLoader loader)
@@ -70,6 +80,11 @@ public class AutonomousFactoryProcessor(AutonomousFactoryService service)
         if (store.Has(ElapsedKey))
         {
             elapsed = store.Get(ElapsedKey);
+        }
+
+        if (store.Has(CraftHoursKey))
+        {
+            craftHours = store.Get(CraftHoursKey);
         }
     }
 }

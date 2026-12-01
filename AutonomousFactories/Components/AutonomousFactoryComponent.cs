@@ -10,6 +10,7 @@ public class AutonomousFactoryComponent(AutonomousFactoryService service)
 
     public AutonomousFactorySpec Spec => spec;
     public MechanicalNode Mechanical { get; private set; } = null!;
+    public int PowerInput { get; private set; }
     public bool IsFinished => block.IsFinished;
     public ImmutableArray<AutonomousFactoryRecipe> Recipes { get; private set; } = [];
     public Inventory? Input { get; private set; }
@@ -24,6 +25,8 @@ public class AutonomousFactoryComponent(AutonomousFactoryService service)
         spec = GetComponent<AutonomousFactorySpec>();
         block = GetComponent<BlockObject>();
         Mechanical = GetComponent<MechanicalNode>();
+        var node = GetComponent<MechanicalNodeSpec>();
+        PowerInput = node is null ? 0 : node.PowerInput;
     }
 
     public void InitializeEntity()

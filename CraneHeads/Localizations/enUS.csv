@@ -1,5 +1,6 @@
 ﻿ID,Text,Comment
-LV.CrH.GroupName,"Crane Heads",
+LV.LukegisticsGroup,"Lukegistics",
+LV.Cr.GroupName,"Cranes",
 LV.CrH.JibName,"Jib",
 LV.CrH.JibDesc,"A Crane Head that extends a Crane's working area from 3×3 to 5×5. Place it on top of a Crane Section.",
 LV.CrH.JibFlavor,"Whoever designed this insisted the extra reach was for efficiency. The extra spinning was the real fun.",

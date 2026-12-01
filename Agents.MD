@@ -120,28 +120,38 @@ Timberborn grid coordinates use **X/Y for the horizontal plane and Z for vertica
 
 ## Timbermesh models (read / edit)
 
-When you need to **read or edit** a `.timbermesh` model (node hierarchy, materials, meshes, doors/props, etc.), use the `tmesh2glb` tool from `Timbermesh2Blender` — do **not** try to parse the binary by hand.
+Two flows. Use **Flow 1 (Blender)** unless **Flow 2 (JSON)** is actually needed.
 
-Working directory for dumps/packs: **`D:\Temp\TimbermeshModel`**.
+**Folktails first.** Unless the user explicitly asks for Iron Teeth (or both factions), only edit Folktails models. Do the Iron Teeth pass later, after the Folktails model is approved.
+
+Game Resources path: `D:\Personal\Mods\Timberborn\V1Data\ExportedProject\Assets\Resources`.
+
+### Flow 1: Blender (default)
+
+Follow `.cursor/skills/blender/SKILL.md`. Drive the open Blender through the `user-blender` MCP. Do not click the Blender window. Do not parse the `.timbermesh` binary.
+
+Use this flow for reading or editing mesh shape, placement, gaps, roofs, doors, and anything you need to see.
+
+Judge the texture with `look` and `shading: material` (Material Preview). Do not unwrap. A clipped face is still a wrong uv rectangle. The fix is to copy the UV from a face that already looks right.
+
+### Flow 2: JSON dump / pack (only when needed)
+
+Use this flow only when Blender is not connected, or the edit is a small structural change that does not need a viewport (rename, reparent, swap a material name). Starting here for shape, gaps, or placement is the slow path.
+
+Working directory: **`D:\Temp\TimbermeshModel`**. Use the installed `tmesh2glb`. It does not have the Debug override. `dotnet run` on `Timbermesh2Blender` is only for when that tool is missing, and then `-c Release` is required: the Debug build replaces the arguments with a hardcoded Forester path.
 
 ```powershell
-# From repo root. -c Release is required: the Debug build replaces args with a hardcoded Forester path.
-dotnet run -c Release --project Timbermesh2Blender -- dump -i <model-or-folder> -o D:\Temp\TimbermeshModel -f
+tmesh2glb dump -i <model-or-folder> -o D:\Temp\TimbermeshModel -f
 # Edit the produced *.timbermesh.json
-dotnet run -c Release --project Timbermesh2Blender -- pack -i D:\Temp\TimbermeshModel\<name>.timbermesh.json -o D:\Temp\TimbermeshModel -f
+tmesh2glb pack -i D:\Temp\TimbermeshModel\<name>.timbermesh.json -o D:\Temp\TimbermeshModel -f
 ```
 
-The installed `tmesh2glb` tool is fine too. It does not have that Debug override.
+- Default dump keeps vertex attributes as **base64** (lossless). Use `--decode-vertices` only when you need numeric position, normal, or uv arrays.
+- Preview with `tmesh2glb glb -i ... -r <Resources> -o D:\Temp\TimbermeshModel -f`.
 
-Notes:
+#### UV mapping (this flow only)
 
-- Default dump keeps vertex attributes as **base64** (lossless). Use `--decode-vertices` only when you need numeric position/normal/uv arrays.
-- Prefer structural edits in JSON (delete/rename/reparent nodes, swap material names). Use **glb** export + Blender for real mesh sculpting.
-- After packing, you can preview with `tmesh2glb glb -i ... -r <Resources> -o D:\Temp\TimbermeshModel -f`.
-- Game Resources path: `D:\Personal\Mods\Timberborn\V1Data\ExportedProject\Assets\Resources`.
-- **Folktails first.** Unless the user explicitly asks for Iron Teeth (or both factions), only dump / edit / pack **Folktails** models. Do the Iron Teeth pass later, after the Folktails model is approved.
-
-### UV mapping
+This recipe is for the JSON flow, where you cannot see the packed texture. Flow 1 judges the face in Blender instead.
 
 A generated building that looks clipped has a bad `uv0` rectangle. The face shows a chopped mix: part of a board, a blank pale patch, a hole, a metal trim cut in half. A pale or white face is the same bug. It is the empty corner of the picture, or another material left on a made-up rectangle. Fix every material on the model, not only the one that looked worst.
 
@@ -154,7 +164,7 @@ Two fixes that still look clipped:
 
 What works is one vanilla face's rectangle, copied unchanged, per face:
 
-- Dump a vanilla mesh that uses the same material, with `--decode-vertices`. Read one face's `uv0` and use that exact box.
+- Dump a vanilla mesh that uses the same material with `--decode-vertices`. Read one face's `uv0` and use that exact box.
 - Wood (`BaseWood_*`, both factions): `Platform.Full.Folktails` on `BaseWood_Brown.Folktails`. One board is `u 0.7504–0.8128`, `v 0.5001–0.8753`. The next boards on that platform are the same height, stepped across in `u` (`0.8129–0.8753`, `0.8754–0.9378`, `0.9379–0.998`).
 - Metal (`BaseMetal.Folktails`): `MetalPlatform3x3.Full.Folktails`. The repeated small plate is `u 0.595–0.656`, `v 0.008–0.242`.
 - One face, one rectangle. A wider surface is several faces, each with the next vanilla rectangle. The platform top is a row of boards, not one face covering many boards.

@@ -70,7 +70,7 @@
         "Flippable": false
     },
     "PlaceableBlockObjectSpec": {
-        "ToolGroupId": "CraneHeads",
+        "ToolGroupId": "Cranes",
         "ToolOrder": 30,
         "ToolShape": "Square",
         "Layout": "Single",

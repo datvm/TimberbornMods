@@ -7,43 +7,79 @@ public class AutonomousFactoryRecipeComponent(AutonomousFactoryRecipeService ser
     static readonly PropertyKey<string> RecipeIdKey = new("RecipeId");
 
     AutonomousFactorySpec spec = null!;
-    MechanicalNode mechanicalNode = null!;
 
     public ImmutableArray<AutonomousFactoryRecipe> Recipes { get; private set; } = [];
     public string? CurrentRecipeId { get; private set; }
-    public AutonomousFactoryRecipe? CurrentRecipe { get; private set; } // Make sure we sync this with ID.
+    public AutonomousFactoryRecipe? CurrentRecipe { get; private set; }
+    public bool Ready { get; private set; }
 
-    public float CurrentRecipeCycleDurationInHours => CurrentRecipe is null ? 0
-        : CurrentRecipe.RecipeSpec.CycleDurationInHours * CurrentRecipe.Power / PowerInput;
+    public float CurrentRecipeCycleDurationInHours
+    {
+        get
+        {
+            if (CurrentRecipe is null)
+            {
+                return 0f;
+            }
 
-    public int PowerInput => mechanicalNode.Actuals.PowerInput;
+            var factory = GetComponent<AutonomousFactoryComponent>();
+            var ourPower = factory is null ? 0 : factory.PowerInput;
+            return service.CraftHours(CurrentRecipe, ourPower);
+        }
+    }
 
     public void Awake()
     {
         spec = GetComponent<AutonomousFactorySpec>();
-        mechanicalNode = GetComponent<MechanicalNode>();
     }
 
     public void InitializeEntity()
     {
         Recipes = service.GetRecipeForBuildings(spec);
-
-        // If a recipe id was saved, it would be here, fail gracefully if the recipe is no longer there
-        if (CurrentRecipeId is not null && Recipes.Any(r => r.RecipeSpec.Id == CurrentRecipeId))
+        var saved = CurrentRecipeId;
+        CurrentRecipeId = null;
+        CurrentRecipe = null;
+        if (saved is not null)
         {
-            SetCurrentRecipe(CurrentRecipeId);
+            Select(saved);
         }
-        else
+
+        Ready = true;
+    }
+
+    public void Select(string? id)
+    {
+        if (id is null || id.Length == 0)
         {
             CurrentRecipeId = null;
             CurrentRecipe = null;
+            return;
+        }
+
+        foreach (var recipe in Recipes)
+        {
+            if (recipe.RecipeSpec.Id != id)
+            {
+                continue;
+            }
+
+            CurrentRecipeId = id;
+            CurrentRecipe = recipe;
+            return;
         }
     }
 
     public void Load(IEntityLoader entityLoader)
     {
-        if (!entityLoader.TryGetComponent(SaveKey, out var saver)) { return; }
-        if (!saver.Has(RecipeIdKey)) { return; }
+        if (!entityLoader.TryGetComponent(SaveKey, out var saver))
+        {
+            return;
+        }
+
+        if (!saver.Has(RecipeIdKey))
+        {
+            return;
+        }
 
         var id = saver.Get(RecipeIdKey);
         CurrentRecipeId = id is null || id.Length == 0 ? null : id;
@@ -51,15 +87,6 @@ public class AutonomousFactoryRecipeComponent(AutonomousFactoryRecipeService ser
 
     public void Save(IEntitySaver entitySaver)
     {
-        if (CurrentRecipeId is null) { return; }
-
-        entitySaver.GetComponent(SaveKey).Set(RecipeIdKey, CurrentRecipeId);
+        entitySaver.GetComponent(SaveKey).Set(RecipeIdKey, CurrentRecipeId ?? "");
     }
-
-    void SetCurrentRecipe(string id)
-    {
-        CurrentRecipeId = id;
-        CurrentRecipe = Recipes.First(r => r.RecipeSpec.Id == id);
-    }
-
 }

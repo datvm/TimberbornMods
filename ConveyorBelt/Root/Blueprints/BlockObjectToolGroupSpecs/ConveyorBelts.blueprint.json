@@ -1,9 +1,12 @@
 ﻿{
     "BlockObjectToolGroupSpec": {
         "Id": "ConveyorBelts",
-        "Order": 25,
+        "Order": 10,
         "NameLocKey": "LV.CBlt.GroupName",
         "Icon": "Sprites/BottomBar/ConveyorBeltGroupIcon",
         "FallbackGroup": false
+    },
+    "ParentToolGroupSpec": {
+        "ParentIds": [ "Lukegistics" ]
     }
 }

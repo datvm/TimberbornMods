@@ -1,6 +1,7 @@
 ﻿v11.5.0:
 - [b]Important:[/b] All pipes can now be used to fill or extract liquid from buildings. You must select the pipe and opt in Fill or Extract. Please see the mod description on how to connect them now.
 - Now that One-way Valve is no longer that important, it is moved a little down the toolbar.
+- Moved to a common Lukegistics Group.
 
 v11.4.0: Added One-way Elbow. Note that it does not change visual when extracting or filling due to not enough space.
 [img]https://images.steamusercontent.com/ugc/9948234682736755890/F3A7F2F67F5F85D2550DCD5C3161E6C44CBC4E38/?imw=5000&imh=5000[/img]

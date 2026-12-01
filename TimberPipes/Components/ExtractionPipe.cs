@@ -1,7 +1,7 @@
 namespace TimberPipes.Components;
 
 [AddTemplateModule2(typeof(ExtractionPipeSpec))]
-public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakableComponent, IInitializableEntity, IDeletableEntity, IPersistentEntity, IDuplicable<ExtractionPipe>
+public class ExtractionPipe(ValvePipeService service, PipeRegistry pipes) : BaseComponent, IAwakableComponent, IInitializableEntity, IDeletableEntity, IPersistentEntity, IDuplicable<ExtractionPipe>
 {
     static readonly ComponentKey SaveKey = new(nameof(ValvePipe));
     static readonly PropertyKey<bool> InletEnabledKey = new("InletEnabled");
@@ -18,11 +18,16 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
     readonly Dictionary<ExtractionPortId, ExtractionPortChoice> choices = new();
 
     BlockableObject? blockable;
+    BlockObject? blockObject;
+    BuildingPipeSpec? pipeSpec;
+    GameObject? curveTemplate;
+    readonly List<GameObject> curveCopies = [];
     List<PipeBuildingFace>? faceCache;
     bool legacyPending;
     bool legacyInlet;
     bool legacyOutlet;
     string? legacyGood;
+    List<ExtractionPortChoice>? pendingExclusive;
 
     float extractBuffer;
     string? extractBufferGoodId;
@@ -33,16 +38,41 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
     {
         pipe = GetComponent<BuildingPipe>();
         blockable = this.GetComponentOrNull<BlockableObject>();
+        blockObject = GetComponent<BlockObject>();
+        pipeSpec = GetComponent<BuildingPipeSpec>();
+        var curve = Transform.Find("#Finished/#BuildingCurve");
+        if (!curve)
+        {
+            return;
+        }
+
+        // Plain #Straight stays active. A preview with no job and no tank shows no drop.
+        curveTemplate = curve.gameObject;
+        curveTemplate.SetActive(false);
     }
 
-    public void InitializeEntity() => service.Track(this);
+    public void InitializeEntity()
+    {
+        service.Track(this);
+        RefreshCurves();
+    }
 
     public void DeleteEntity() => service.Untrack(this);
 
     public ExtractionPortJob Job(ExtractionPortId id)
     {
         EnsureMigrated();
-        return choices.TryGetValue(id, out var choice) ? choice.Job : ExtractionPortJob.None;
+        if (!choices.TryGetValue(id, out var choice))
+        {
+            return ExtractionPortJob.None;
+        }
+
+        if (ExtractionPortIo.HasFill(choice.Job) && ExtractionPortIo.HasExtract(choice.Job))
+        {
+            return ExtractionPortJob.None;
+        }
+
+        return choice.Job;
     }
 
     public string? GoodId(ExtractionPortId id)
@@ -59,23 +89,98 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
             current = new(id, ExtractionPortJob.None, null);
         }
 
-        var next = ExtractionPortIo.Choose(current, job, goodId);
-        if (next.Job == ExtractionPortJob.None && next.GoodId is null)
+        if (ExtractionPortIo.HasFill(job))
         {
-            choices.Remove(id);
-        }
-        else
-        {
-            choices[id] = next;
+            ClearJob(id, ExtractionPortJob.Fill);
         }
 
-        if (current.GoodId != next.GoodId)
+        if (ExtractionPortIo.HasExtract(job))
         {
-            extractBuffer = 0f;
-            extractBufferGoodId = null;
+            ClearJob(id, ExtractionPortJob.Extract);
         }
 
-        this.GetComponentOrNull<ValvePipeModel>()?.Refresh();
+        Store(id, ExtractionPortIo.Choose(current, job, goodId));
+    }
+
+    public void SetFill(ExtractionPortId id, bool on)
+    {
+        EnsureMigrated();
+        if (on)
+        {
+            ClearJob(id, ExtractionPortJob.Fill);
+        }
+
+        if (!choices.TryGetValue(id, out var current))
+        {
+            current = new(id, ExtractionPortJob.None, null);
+        }
+
+        Store(id, ExtractionPortIo.WithFill(current, on));
+    }
+
+    public void SetExtract(ExtractionPortId id, bool on, string? goodId)
+    {
+        EnsureMigrated();
+        if (on)
+        {
+            ClearJob(id, ExtractionPortJob.Extract);
+        }
+
+        if (!choices.TryGetValue(id, out var current))
+        {
+            current = new(id, ExtractionPortJob.None, null);
+        }
+
+        Store(id, ExtractionPortIo.WithExtract(current, on, goodId));
+    }
+
+    public void SetGood(ExtractionPortId id, string goodId)
+    {
+        EnsureMigrated();
+        if (!choices.TryGetValue(id, out var current) || !ExtractionPortIo.HasExtract(current.Job))
+        {
+            return;
+        }
+
+        Store(id, current with { GoodId = goodId });
+    }
+
+    public void NormalizeStored(ExtractionPortId id, bool canFill, bool canExtract)
+    {
+        EnsureMigrated();
+        if (!choices.TryGetValue(id, out var current))
+        {
+            return;
+        }
+
+        if (!ExtractionPortIo.HasFill(current.Job) || !ExtractionPortIo.HasExtract(current.Job))
+        {
+            return;
+        }
+
+        var legal = ExtractionPortIo.LegalJob(current.Job, canFill, canExtract);
+        if (legal == current.Job)
+        {
+            return;
+        }
+
+        if (ExtractionPortIo.HasFill(legal))
+        {
+            SetFill(id, true);
+            return;
+        }
+
+        if (ExtractionPortIo.HasExtract(legal))
+        {
+            SetExtract(id, true, current.GoodId);
+            return;
+        }
+
+        SetFill(id, false);
+        if (choices.TryGetValue(id, out var left) && ExtractionPortIo.HasExtract(left.Job))
+        {
+            SetExtract(id, false, left.GoodId);
+        }
     }
 
     public IReadOnlyList<PipeBuildingFace> BuildingFaces()
@@ -123,7 +228,6 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
     public void InvalidateIoTargets()
     {
         faceCache = null;
-        this.GetComponentOrNull<ValvePipeModel>()?.Refresh();
     }
 
     public void TryTransfer(int maxPackets)
@@ -136,8 +240,13 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
         var faces = BuildingFaces();
         for (var i = 0; i < faces.Count; i++)
         {
+            NormalizeStored(faces[i].Id, faces[i].CanFill, faces[i].CanExtract);
+        }
+
+        for (var i = 0; i < faces.Count; i++)
+        {
             var face = faces[i];
-            if (face.Fill is null || Job(face.Id) != ExtractionPortJob.Fill)
+            if (face.Fill is null || !ExtractionPortIo.HasFill(Job(face.Id)))
             {
                 continue;
             }
@@ -149,7 +258,7 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
         for (var i = 0; i < faces.Count; i++)
         {
             var face = faces[i];
-            if (face.Extract is null || Job(face.Id) != ExtractionPortJob.Extract)
+            if (face.Extract is null || !ExtractionPortIo.HasExtract(Job(face.Id)))
             {
                 continue;
             }
@@ -213,7 +322,7 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
 
         if (s.Has(PortsKey))
         {
-            choices.Clear();
+            List<ExtractionPortChoice> decoded = [];
             foreach (var row in s.Get(PortsKey))
             {
                 if (!ExtractionPortIo.TryDecode(row, out var choice))
@@ -221,11 +330,14 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
                     continue;
                 }
 
-                if (choice.Job == ExtractionPortJob.None && choice.GoodId is null)
-                {
-                    continue;
-                }
+                decoded.Add(choice);
+            }
 
+            var offers = CurrentOffers();
+            pendingExclusive = offers is null && HasBothJobs(decoded) ? decoded : null;
+            choices.Clear();
+            foreach (var choice in ExtractionPortIo.Collapse(decoded, offers))
+            {
                 choices[choice.Id] = choice;
             }
 
@@ -326,7 +438,7 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
     {
         foreach (var choice in choices.Values)
         {
-            if (choice.Job == ExtractionPortJob.Extract && choice.GoodId is { Length: > 0 } id)
+            if (ExtractionPortIo.HasExtract(choice.Job) && choice.GoodId is { Length: > 0 } id)
             {
                 return id;
             }
@@ -337,7 +449,17 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
 
     void EnsureMigrated()
     {
-        if (!legacyPending || pipe.Ports is null)
+        if (legacyPending && pipe is not null && pipe.Ports is not null)
+        {
+            ApplyLegacy();
+        }
+
+        ReplayExclusive();
+    }
+
+    void ApplyLegacy()
+    {
+        if (!legacyPending || pipe is null || pipe.Ports is null)
         {
             return;
         }
@@ -350,6 +472,55 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
         }
 
         legacyPending = false;
+        pendingExclusive = null;
+    }
+
+    void ReplayExclusive()
+    {
+        if (pendingExclusive is not { } source || CurrentOffers() is not { } offers)
+        {
+            return;
+        }
+
+        pendingExclusive = null;
+        choices.Clear();
+        foreach (var choice in ExtractionPortIo.Collapse(source, offers))
+        {
+            choices[choice.Id] = choice;
+        }
+    }
+
+    List<FaceJobOffer>? CurrentOffers()
+    {
+        if (pipe is not { } ready || ready.Ports is null)
+        {
+            return null;
+        }
+
+        var faces = LocalFaces();
+        List<FaceJobOffer> offers = [];
+        foreach (var face in faces)
+        {
+            offers.Add(new(
+                face.Id,
+                (face.State & PipePortState.OpenOut) != 0,
+                (face.State & PipePortState.OpenIn) != 0));
+        }
+
+        return offers;
+    }
+
+    static bool HasBothJobs(IReadOnlyList<ExtractionPortChoice> decoded)
+    {
+        foreach (var choice in decoded)
+        {
+            if (ExtractionPortIo.HasFill(choice.Job) && ExtractionPortIo.HasExtract(choice.Job))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public void DuplicateFrom(ExtractionPipe source)
@@ -361,20 +532,132 @@ public class ExtractionPipe(ValvePipeService service) : BaseComponent, IAwakable
     {
         choices.Clear();
         legacyPending = false;
-        foreach (var choice in source)
+        pendingExclusive = null;
+        foreach (var choice in ExtractionPortIo.Collapse(source, CurrentOffers()))
         {
-            if (choice.Job == ExtractionPortJob.None && choice.GoodId is null)
-            {
-                continue;
-            }
-
             choices[choice.Id] = choice;
         }
 
         extractBuffer = 0f;
         extractBufferGoodId = null;
         faceCache = null;
-        this.GetComponentOrNull<ValvePipeModel>()?.Refresh();
+        RefreshCurves();
+    }
+
+    void ClearJob(ExtractionPortId keep, ExtractionPortJob job)
+    {
+        List<ExtractionPortId> ids = [.. choices.Keys];
+        foreach (var id in ids)
+        {
+            if (id == keep || (choices[id].Job & job) == 0)
+            {
+                continue;
+            }
+
+            var cleared = job == ExtractionPortJob.Fill
+                ? ExtractionPortIo.WithFill(choices[id], false)
+                : ExtractionPortIo.WithExtract(choices[id], false, null);
+            if (cleared.Job == ExtractionPortJob.None && cleared.GoodId is null)
+            {
+                choices.Remove(id);
+            }
+            else
+            {
+                choices[id] = cleared;
+            }
+        }
+    }
+
+    void Store(ExtractionPortId id, ExtractionPortChoice next)
+    {
+        choices.TryGetValue(id, out var current);
+        if (next.Job == ExtractionPortJob.None && next.GoodId is null)
+        {
+            choices.Remove(id);
+        }
+        else
+        {
+            choices[id] = next;
+        }
+
+        if (current.GoodId != next.GoodId)
+        {
+            extractBuffer = 0f;
+            extractBufferGoodId = null;
+        }
+
+        RefreshCurves();
+    }
+
+    bool FacesTank(Vector3Int coordinates, Direction3D direction)
+    {
+        if (blockObject is null || pipe.Ports is not { } ports)
+        {
+            return false;
+        }
+
+        var definition = new PipePortDefinition(
+            blockObject.TransformCoordinates(coordinates),
+            blockObject.TransformDirection(direction));
+        if (!ports.TryGetValue(definition, out var port))
+        {
+            return false;
+        }
+
+        return pipes.TryGetConnectedBuilding(port, out var other) && other.Tank is not null;
+    }
+
+    internal void RefreshCurves()
+    {
+        if (!curveTemplate || pipeSpec is null)
+        {
+            return;
+        }
+
+        List<Direction3D> ends = [];
+        foreach (var port in pipeSpec.Ports)
+        {
+            foreach (var direction in port.Directions)
+            {
+                if (direction is not (Direction3D.Up or Direction3D.Down))
+                {
+                    continue;
+                }
+
+                if (ends.Contains(direction))
+                {
+                    continue;
+                }
+
+                if (Job(new(port.Coordinates, direction)) == ExtractionPortJob.None
+                    && !FacesTank(port.Coordinates, direction))
+                {
+                    continue;
+                }
+
+                ends.Add(direction);
+            }
+        }
+
+        while (curveCopies.Count < ends.Count)
+        {
+            var copy = UnityEngine.Object.Instantiate(curveTemplate, curveTemplate.transform.parent);
+            copy.name = "#BuildingCurve";
+            curveCopies.Add(copy);
+        }
+
+        for (var i = 0; i < curveCopies.Count; i++)
+        {
+            if (i >= ends.Count)
+            {
+                curveCopies[i].SetActive(false);
+                continue;
+            }
+
+            var pose = PipeBuildingCurve.Pose(ends[i]);
+            curveCopies[i].transform.SetLocalPositionAndRotation(pose.Position, pose.Rotation);
+            curveCopies[i].SetActive(true);
+        }
     }
 
     bool PipeContaminated => pipe.IsContaminated || pipe.Graph is { Contaminated: true };

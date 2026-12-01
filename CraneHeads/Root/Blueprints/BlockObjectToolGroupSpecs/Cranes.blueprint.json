@@ -1,12 +1,12 @@
-﻿{
+{
     "BlockObjectToolGroupSpec": {
-        "Id": "CraneHeads",
-        "Order": 10,
-        "NameLocKey": "LV.CrH.GroupName",
+        "Id": "Cranes",
+        "Order": 50,
+        "NameLocKey": "LV.Cr.GroupName",
         "Icon": "Sprites/BottomBar/BuildingGroups/CraneHeads",
         "FallbackGroup": false
     },
     "ParentToolGroupSpec": {
-        "ParentIds": [ "DistrictManagement" ]
+        "ParentIds": [ "Lukegistics" ]
     }
 }

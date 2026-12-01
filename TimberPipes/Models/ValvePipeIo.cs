@@ -1,7 +1,5 @@
 namespace TimberPipes.Models;
 
-public readonly record struct ValveBuildingVisual(float Yaw, bool RingNearBend);
-
 public readonly record struct InventoryLiquidSource(
     bool IsConstructionSite,
     IReadOnlyList<string> InputGoods,
@@ -158,9 +156,18 @@ public static class ValvePipeIo
         string? storedGoodId = null)
     {
         List<string> ids = known.Count > 0 ? [.. known] : [.. allLiquids];
-        if (storedGoodId is { Length: > 0 } && !ids.Contains(storedGoodId))
+        if (storedGoodId is { Length: > 0 } stored && !ids.Contains(stored))
         {
-            ids.Add(storedGoodId);
+            foreach (var liquid in allLiquids)
+            {
+                if (liquid != stored)
+                {
+                    continue;
+                }
+
+                ids.Add(stored);
+                break;
+            }
         }
 
         return ids;
@@ -174,37 +181,6 @@ public static class ValvePipeIo
         }
 
         return available.Count > 0 ? available[0] : null;
-    }
-
-    public static float? BuildingModelYaw(bool buildingOnLocalUp, bool buildingOnLocalDown)
-    {
-        if (!buildingOnLocalUp && !buildingOnLocalDown)
-        {
-            return null;
-        }
-
-        if (buildingOnLocalDown && !buildingOnLocalUp)
-        {
-            return 180f;
-        }
-
-        return 0f;
-    }
-
-    public static ValveBuildingVisual? BuildingVisual(
-        bool buildingOnLocalUp,
-        bool buildingOnLocalDown,
-        bool upIsOutput,
-        bool downIsOutput)
-    {
-        var yaw = BuildingModelYaw(buildingOnLocalUp, buildingOnLocalDown);
-        if (yaw is null)
-        {
-            return null;
-        }
-
-        var ringNearBend = yaw == 180f ? downIsOutput : upIsOutput;
-        return new(yaw.Value, ringNearBend);
     }
 
     public static bool ShouldInlet(

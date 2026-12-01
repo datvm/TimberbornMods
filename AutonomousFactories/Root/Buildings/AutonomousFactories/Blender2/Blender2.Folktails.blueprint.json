@@ -308,7 +308,7 @@
     "Flippable": true
   },
   "PlaceableBlockObjectSpec": {
-    "ToolGroupId": "MechanizedManufactory",
+    "ToolGroupId": "AutonomousFactories",
     "ToolOrder": 40,
     "ToolShape": "Square",
     "Layout": "Single",
@@ -545,6 +545,28 @@
     },
     "#Unfinished": {
       "Children": {
+        "ConstructionBase3x4#nested": {
+          "BlueprintPath": "ConstructionBases/ConstructionBase3x4/ConstructionBase3x4.blueprint",
+          "Modification": {
+            "TransformSpec": {
+              "Position": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 3.0
+              },
+              "Rotation": {
+                "X": 0.0,
+                "Y": 90.0,
+                "Z": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              }
+            }
+          }
+        },
         "ConstructionStage0": {
           "TimbermeshSpec": {
             "Model": "Buildings/AutonomousFactories/Blender2/Blender2.Folktails.ConstructionStage0.Model"

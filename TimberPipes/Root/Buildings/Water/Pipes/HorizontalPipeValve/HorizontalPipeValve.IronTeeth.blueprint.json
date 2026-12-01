@@ -112,9 +112,7 @@
     "TransportPipeSpec": {},
     "DirectedPipeSpec": {},
     "ValvePipeSpec": {},
-    "ExtractionPipeSpec": {
-        "BuildingModel": true
-    },
+    "ExtractionPipeSpec": {},
     "ConstructionSiteProgressVisualizerSpec": {
         "ProgressThresholds": [
             0.0
@@ -168,11 +166,6 @@
                 "#Straight": {
                     "TimbermeshSpec": {
                         "Model": "Buildings/Water/Pipes/HorizontalPipeValve/Models/HorizontalPipeValve.IronTeeth.Model"
-                    }
-                },
-                "#Building": {
-                    "TimbermeshSpec": {
-                        "Model": "Buildings/Water/Pipes/HorizontalPipeValve/Models/HorizontalPipeValve.IronTeeth.Building.Model"
                     }
                 }
             }

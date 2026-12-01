@@ -1,4 +1,6 @@
 ﻿ID,Text,Comment
+LV.LukegisticsGroup,"Lukegistics",
+LV.Cr.GroupName,"Cranes",
 LV.Cr.CraneName,"Crane",
 LV.Cr.CraneDesc,"A stationary builder. The builder works from inside and reaches surrounding construction sites. It can build, demolish and gather rubble. Can be expanded upwards with more Crane Sections.",
 LV.Cr.CraneFlavor,"Apparently the hoomans used a giant bird for this job. Ours doesn't need feeding.",

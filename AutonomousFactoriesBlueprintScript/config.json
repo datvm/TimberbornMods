@@ -1,198 +1,483 @@
 ﻿{
-  "Buildings": {
-    "Assembler1": {
-      "BuildingSpec": {
-        "BuildingCost": [
-          { "Id": "Log", "Amount": 20 },
-          { "Id": "Gear", "Amount": 10 }
-        ],
-        "ScienceCost": 100
-      },
-      "MechanicalNodeSpec": {
-        "PowerInput": 500
-      },
-      "PlaceableBlockObjectSpec": {
-        "ToolGroupId": "MechanizedManufactory",
-        "ToolOrder": 10
-      },
-      "AutonomousFactorySpec": {
-        "Ports": {
-          "Inputs": { "Belt": 1, "Pipe": 0 },
-          "Outputs": { "Belt": 2, "Pipe": 0 }
+    "Buildings": {
+        "Assembler1": {
+            "BuildingSpec": {
+                "BuildingCost": [
+                    {
+                        "Id": "Log",
+                        "Amount": 20
+                    },
+                    {
+                        "Id": "Gear",
+                        "Amount": 10
+                    }
+                ],
+                "ScienceCost": 100
+            },
+            "MechanicalNodeSpec": {
+                "PowerInput": 500
+            },
+            "PlaceableBlockObjectSpec": {
+                "ToolGroupId": "AutonomousFactories",
+                "ToolOrder": 10
+            },
+            "AutonomousFactorySpec": {
+                "Ports": {
+                    "Inputs": {
+                        "Belt": 1,
+                        "Pipe": 0
+                    },
+                    "Outputs": {
+                        "Belt": 2,
+                        "Pipe": 0
+                    }
+                },
+                "RequiresLiquidInRecipe": false
+            },
+            "BuildingBeltTargetPortsSpec": {
+                "Inputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    }
+                ],
+                "Outputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    }
+                ]
+            },
+            "BuildingPipeTargetPortsSpec": {
+                "Ports": []
+            }
         },
-        "RequiresLiquidInRecipe": false
-      },
-      "BuildingBeltTargetPortsSpec": {
-        "Inputs": [
-          { "Coordinates": { "X": 0, "Y": 0, "Z": 0 }, "Directions": "Down" },
-          { "Coordinates": { "X": 1, "Y": 0, "Z": 0 }, "Directions": "Down" }
-        ],
-        "Outputs": [
-          { "Coordinates": { "X": 0, "Y": 2, "Z": 0 }, "Directions": "Up" },
-          { "Coordinates": { "X": 1, "Y": 2, "Z": 0 }, "Directions": "Up" }
-        ]
-      },
-      "BuildingPipeTargetPortsSpec": {
-        "Ports": []
-      }
-    },
-    "Assembler2": {
-      "BuildingSpec": {
-        "BuildingCost": [
-          { "Id": "Log", "Amount": 30 },
-          { "Id": "Gear", "Amount": 20 }
-        ],
-        "ScienceCost": 200
-      },
-      "MechanicalNodeSpec": {
-        "PowerInput": 500
-      },
-      "PlaceableBlockObjectSpec": {
-        "ToolGroupId": "MechanizedManufactory",
-        "ToolOrder": 20
-      },
-      "AutonomousFactorySpec": {
-        "Ports": {
-          "Inputs": { "Belt": 2, "Pipe": 0 },
-          "Outputs": { "Belt": 2, "Pipe": 0 }
+        "Assembler2": {
+            "BuildingSpec": {
+                "BuildingCost": [
+                    {
+                        "Id": "Log",
+                        "Amount": 30
+                    },
+                    {
+                        "Id": "Gear",
+                        "Amount": 20
+                    }
+                ],
+                "ScienceCost": 200
+            },
+            "MechanicalNodeSpec": {
+                "PowerInput": 500
+            },
+            "PlaceableBlockObjectSpec": {
+                "ToolGroupId": "AutonomousFactories",
+                "ToolOrder": 20
+            },
+            "AutonomousFactorySpec": {
+                "Ports": {
+                    "Inputs": {
+                        "Belt": 2,
+                        "Pipe": 0
+                    },
+                    "Outputs": {
+                        "Belt": 2,
+                        "Pipe": 0
+                    }
+                },
+                "RequiresLiquidInRecipe": false
+            },
+            "BuildingBeltTargetPortsSpec": {
+                "Inputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    }
+                ],
+                "Outputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    }
+                ]
+            },
+            "BuildingPipeTargetPortsSpec": {
+                "Ports": []
+            }
         },
-        "RequiresLiquidInRecipe": false
-      },
-      "BuildingBeltTargetPortsSpec": {
-        "Inputs": [
-          { "Coordinates": { "X": 0, "Y": 0, "Z": 0 }, "Directions": "Down" },
-          { "Coordinates": { "X": 1, "Y": 0, "Z": 0 }, "Directions": "Down" }
-        ],
-        "Outputs": [
-          { "Coordinates": { "X": 0, "Y": 2, "Z": 0 }, "Directions": "Up" },
-          { "Coordinates": { "X": 1, "Y": 2, "Z": 0 }, "Directions": "Up" }
-        ]
-      },
-      "BuildingPipeTargetPortsSpec": {
-        "Ports": []
-      }
-    },
-    "Assembler3": {
-      "BuildingSpec": {
-        "BuildingCost": [
-          { "Id": "Log", "Amount": 50 },
-          { "Id": "Gear", "Amount": 35 },
-          { "Id": "MetalBlock", "Amount": 10 }
-        ],
-        "ScienceCost": 350
-      },
-      "MechanicalNodeSpec": {
-        "PowerInput": 500
-      },
-      "PlaceableBlockObjectSpec": {
-        "ToolGroupId": "MechanizedManufactory",
-        "ToolOrder": 25
-      },
-      "AutonomousFactorySpec": {
-        "Ports": {
-          "Inputs": { "Belt": 4, "Pipe": 0 },
-          "Outputs": { "Belt": 4, "Pipe": 0 }
+        "Assembler3": {
+            "BuildingSpec": {
+                "BuildingCost": [
+                    {
+                        "Id": "Log",
+                        "Amount": 50
+                    },
+                    {
+                        "Id": "Gear",
+                        "Amount": 35
+                    },
+                    {
+                        "Id": "MetalBlock",
+                        "Amount": 10
+                    }
+                ],
+                "ScienceCost": 350
+            },
+            "MechanicalNodeSpec": {
+                "PowerInput": 500
+            },
+            "PlaceableBlockObjectSpec": {
+                "ToolGroupId": "AutonomousFactories",
+                "ToolOrder": 25
+            },
+            "AutonomousFactorySpec": {
+                "Ports": {
+                    "Inputs": {
+                        "Belt": 4,
+                        "Pipe": 0
+                    },
+                    "Outputs": {
+                        "Belt": 4,
+                        "Pipe": 0
+                    }
+                },
+                "RequiresLiquidInRecipe": false
+            },
+            "BuildingBeltTargetPortsSpec": {
+                "Inputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 2,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 3,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    }
+                ],
+                "Outputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 3,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 3,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 2,
+                            "Y": 3,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 3,
+                            "Y": 3,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    }
+                ]
+            },
+            "BuildingPipeTargetPortsSpec": {
+                "Ports": []
+            }
         },
-        "RequiresLiquidInRecipe": false
-      },
-      "BuildingBeltTargetPortsSpec": {
-        "Inputs": [
-          { "Coordinates": { "X": 0, "Y": 0, "Z": 0 }, "Directions": "Down" },
-          { "Coordinates": { "X": 1, "Y": 0, "Z": 0 }, "Directions": "Down" },
-          { "Coordinates": { "X": 2, "Y": 0, "Z": 0 }, "Directions": "Down" },
-          { "Coordinates": { "X": 3, "Y": 0, "Z": 0 }, "Directions": "Down" }
-        ],
-        "Outputs": [
-          { "Coordinates": { "X": 0, "Y": 3, "Z": 0 }, "Directions": "Up" },
-          { "Coordinates": { "X": 1, "Y": 3, "Z": 0 }, "Directions": "Up" },
-          { "Coordinates": { "X": 2, "Y": 3, "Z": 0 }, "Directions": "Up" },
-          { "Coordinates": { "X": 3, "Y": 3, "Z": 0 }, "Directions": "Up" }
-        ]
-      },
-      "BuildingPipeTargetPortsSpec": {
-        "Ports": []
-      }
-    },
-    "Blender1": {
-      "BuildingSpec": {
-        "BuildingCost": [
-          { "Id": "Plank", "Amount": 20 },
-          { "Id": "Gear", "Amount": 15 }
-        ],
-        "ScienceCost": 200
-      },
-      "MechanicalNodeSpec": {
-        "PowerInput": 500
-      },
-      "PlaceableBlockObjectSpec": {
-        "ToolGroupId": "MechanizedManufactory",
-        "ToolOrder": 30
-      },
-      "AutonomousFactorySpec": {
-        "Ports": {
-          "Inputs": { "Belt": 1, "Pipe": 2 },
-          "Outputs": { "Belt": 1, "Pipe": 2 }
+        "Blender1": {
+            "BuildingSpec": {
+                "BuildingCost": [
+                    {
+                        "Id": "Plank",
+                        "Amount": 20
+                    },
+                    {
+                        "Id": "Gear",
+                        "Amount": 15
+                    }
+                ],
+                "ScienceCost": 200
+            },
+            "MechanicalNodeSpec": {
+                "PowerInput": 500
+            },
+            "PlaceableBlockObjectSpec": {
+                "ToolGroupId": "AutonomousFactories",
+                "ToolOrder": 30
+            },
+            "AutonomousFactorySpec": {
+                "Ports": {
+                    "Inputs": {
+                        "Belt": 1,
+                        "Pipe": 2
+                    },
+                    "Outputs": {
+                        "Belt": 1,
+                        "Pipe": 2
+                    }
+                },
+                "RequiresLiquidInRecipe": true
+            },
+            "BuildingBeltTargetPortsSpec": {
+                "Inputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    }
+                ],
+                "Outputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    }
+                ]
+            },
+            "BuildingPipeTargetPortsSpec": {
+                "Ports": [
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down",
+                        "State": "OpenIn"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 2,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down",
+                        "State": "OpenIn"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up",
+                        "State": "OpenOut"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 2,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up",
+                        "State": "OpenOut"
+                    }
+                ]
+            }
         },
-        "RequiresLiquidInRecipe": true
-      },
-      "BuildingBeltTargetPortsSpec": {
-        "Inputs": [
-          { "Coordinates": { "X": 0, "Y": 0, "Z": 0 }, "Directions": "Down" }
-        ],
-        "Outputs": [
-          { "Coordinates": { "X": 0, "Y": 2, "Z": 0 }, "Directions": "Up" }
-        ]
-      },
-      "BuildingPipeTargetPortsSpec": {
-        "Ports": [
-          { "Coordinates": { "X": 1, "Y": 0, "Z": 0 }, "Directions": "Down", "State": "OpenIn" },
-          { "Coordinates": { "X": 2, "Y": 0, "Z": 0 }, "Directions": "Down", "State": "OpenIn" },
-          { "Coordinates": { "X": 1, "Y": 2, "Z": 0 }, "Directions": "Up", "State": "OpenOut" },
-          { "Coordinates": { "X": 2, "Y": 2, "Z": 0 }, "Directions": "Up", "State": "OpenOut" }
-        ]
-      }
-    },
-    "Blender2": {
-      "BuildingSpec": {
-        "BuildingCost": [
-          { "Id": "Plank", "Amount": 40 },
-          { "Id": "Gear", "Amount": 30 },
-          { "Id": "MetalBlock", "Amount": 10 }
-        ],
-        "ScienceCost": 400
-      },
-      "MechanicalNodeSpec": {
-        "PowerInput": 500
-      },
-      "PlaceableBlockObjectSpec": {
-        "ToolGroupId": "MechanizedManufactory",
-        "ToolOrder": 40
-      },
-      "AutonomousFactorySpec": {
-        "Ports": {
-          "Inputs": { "Belt": 2, "Pipe": 2 },
-          "Outputs": { "Belt": 1, "Pipe": 3 }
-        },
-        "RequiresLiquidInRecipe": false
-      },
-      "BuildingBeltTargetPortsSpec": {
-        "Inputs": [
-          { "Coordinates": { "X": 0, "Y": 0, "Z": 0 }, "Directions": "Down" },
-          { "Coordinates": { "X": 1, "Y": 0, "Z": 0 }, "Directions": "Down" }
-        ],
-        "Outputs": [
-          { "Coordinates": { "X": 1, "Y": 2, "Z": 0 }, "Directions": "Up" }
-        ]
-      },
-      "BuildingPipeTargetPortsSpec": {
-        "Ports": [
-          { "Coordinates": { "X": 2, "Y": 0, "Z": 0 }, "Directions": "Down", "State": "OpenIn" },
-          { "Coordinates": { "X": 3, "Y": 0, "Z": 0 }, "Directions": "Down", "State": "OpenIn" },
-          { "Coordinates": { "X": 0, "Y": 2, "Z": 0 }, "Directions": "Up", "State": "OpenOut" },
-          { "Coordinates": { "X": 2, "Y": 2, "Z": 0 }, "Directions": "Up", "State": "OpenOut" },
-          { "Coordinates": { "X": 3, "Y": 2, "Z": 0 }, "Directions": "Up", "State": "OpenOut" }
-        ]
-      }
+        "Blender2": {
+            "BuildingSpec": {
+                "BuildingCost": [
+                    {
+                        "Id": "Plank",
+                        "Amount": 40
+                    },
+                    {
+                        "Id": "Gear",
+                        "Amount": 30
+                    },
+                    {
+                        "Id": "MetalBlock",
+                        "Amount": 10
+                    }
+                ],
+                "ScienceCost": 400
+            },
+            "MechanicalNodeSpec": {
+                "PowerInput": 500
+            },
+            "PlaceableBlockObjectSpec": {
+                "ToolGroupId": "AutonomousFactories",
+                "ToolOrder": 40
+            },
+            "AutonomousFactorySpec": {
+                "Ports": {
+                    "Inputs": {
+                        "Belt": 2,
+                        "Pipe": 2
+                    },
+                    "Outputs": {
+                        "Belt": 1,
+                        "Pipe": 3
+                    }
+                },
+                "RequiresLiquidInRecipe": false
+            },
+            "BuildingBeltTargetPortsSpec": {
+                "Inputs": [
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    }
+                ],
+                "Outputs": [
+                    {
+                        "Coordinates": {
+                            "X": 1,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    }
+                ]
+            },
+            "BuildingPipeTargetPortsSpec": {
+                "Ports": [
+                    {
+                        "Coordinates": {
+                            "X": 2,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down",
+                        "State": "OpenIn"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 3,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down",
+                        "State": "OpenIn"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 0,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up",
+                        "State": "OpenOut"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 2,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up",
+                        "State": "OpenOut"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 3,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up",
+                        "State": "OpenOut"
+                    }
+                ]
+            }
+        }
     }
-  }
 }

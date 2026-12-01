@@ -1,4 +1,5 @@
 ﻿ID,Text,Comment
+LV.LukegisticsGroup,"Lukegistics",
 LV.TPi.EqualizeK,"Flow equalization rate (EqualizeK)",
 LV.TPi.EqualizeKDesc,"How quickly connected pipes even out. Higher values move liquid faster. Default 0.8.",
 LV.TPi.GroupName,"Pipes",
@@ -57,6 +58,7 @@ LV.MT.BldSet.ValvePipe,"One-way Valve",
 LV.TPi.BldSet.Desc,"Fill: {0}, Extract: {1}",
 LV.TPi.ValveInlet,"Fill",
 LV.TPi.ValveOutlet,"Extract",
+LV.TPi.ValveOff,"Off",
 LV.TPi.ValveInletBuilding,"Fill: {0}",
 LV.TPi.ValveOutletBuilding,"Extract from: {0}",
 LV.TPi.OutflowTick,"Current: {0:0.00} m³",

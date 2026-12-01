@@ -1,9 +1,12 @@
 ﻿{
     "BlockObjectToolGroupSpec": {
         "Id": "MechanizedManufactory",
-        "Order": 71,
+        "Order": 30,
         "NameLocKey": "LV.MM.GroupName",
         "Icon": "Blueprints/BlockObjectToolGroupSpecs/MechanizedManufactoryIcon",
         "FallbackGroup": false
+    },
+    "ParentToolGroupSpec": {
+        "ParentIds": [ "Lukegistics" ]
     }
 }

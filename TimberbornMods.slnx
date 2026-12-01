@@ -11,10 +11,6 @@
     <Project Path="BetterWeatherStation/BetterWeatherStation.csproj" Id="2a54e76c-8815-4bf0-9312-78be9bcb629b" />
     <Project Path="PausableSensors/PausableSensors.csproj" Id="c881a04b-23ee-4d5b-9675-0cf98f128b91" />
   </Folder>
-  <Folder Name="/AutonomousFactories/">
-    <Project Path="AutonomousFactories/AutonomousFactories.csproj" Id="07f05e6c-6c2f-495d-8636-1f9ea37b7c45" />
-    <Project Path="AutonomousFactoriesBlueprintScript/AutonomousFactoriesBlueprintScript.csproj" Id="df5ad9f9-aac6-4033-bd85-7ef655bbae88" />
-  </Folder>
   <Folder Name="/BChronicles/">
     <Project Path="BeaverChronicles/BeaverChronicles.csproj" Id="c21248d9-cac1-4194-b0f9-aae8a889e8ad" />
     <Project Path="BeaverChroniclesCampfire/BeaverChroniclesCampfire.csproj" Id="8cf1e96a-1dae-40b6-9c7d-410f406bea43" />
@@ -69,14 +65,14 @@
   </Folder>
   <Folder Name="/Logistics/">
     <Project Path="BuildingRenovations/BuildingRenovations.csproj" Id="ff96ec85-376f-48ac-9d54-5ef2cdd1e7c6" />
-    <Project Path="Crane/Crane.csproj" Id="c15696de-b080-4f84-a112-81c2827ec7b5" />
-    <Project Path="CraneHeads/CraneHeads.csproj" Id="bf44072f-2936-4e12-9a7c-22c01f4702b1" />
     <Project Path="DistroStorage/DistroStorage.csproj" Id="e403d0a7-4b71-4fd1-961d-59e6c15b129e" />
     <Project Path="MoreBuildingRenovations/MoreBuildingRenovations.csproj" Id="4e33da4c-7cee-4bb9-88ca-a157added875" />
     <Project Path="StockpileBalancer/StockpileBalancer.csproj" Id="cdf8588f-efdd-40b8-83bb-534a56c44b9a" />
-    <Project Path="ThePostOffice.Tests/ThePostOffice.Tests.csproj" />
-    <Project Path="ThePostOffice/ThePostOffice.csproj" Id="149a4ea5-4e9c-46d5-83aa-3a25d8733b79" />
     <Project Path="UnstableCoreChallenge/UnstableCoreChallenge.csproj" />
+  </Folder>
+  <Folder Name="/Logistics/AutonomousFactories/">
+    <Project Path="AutonomousFactories/AutonomousFactories.csproj" Id="07f05e6c-6c2f-495d-8636-1f9ea37b7c45" />
+    <Project Path="AutonomousFactoriesBlueprintScript/AutonomousFactoriesBlueprintScript.csproj" Id="df5ad9f9-aac6-4033-bd85-7ef655bbae88" />
   </Folder>
   <Folder Name="/Logistics/ConveyorBelts/">
     <Project Path="ConveyorBelt.Algorithm/ConveyorBelt.Algorithm.csproj" Id="ef24bd9a-4d4a-4fc2-a0d9-bd6ea89fe787" />
@@ -84,9 +80,17 @@
     <Project Path="ConveyorBelt/ConveyorBelt.csproj" />
     <Project Path="ConveyorBeltBlueprintScript/ConveyorBeltBlueprintScript.csproj" />
   </Folder>
+  <Folder Name="/Logistics/Crane/">
+    <Project Path="Crane/Crane.csproj" Id="c15696de-b080-4f84-a112-81c2827ec7b5" />
+    <Project Path="CraneHeads/CraneHeads.csproj" Id="bf44072f-2936-4e12-9a7c-22c01f4702b1" />
+  </Folder>
   <Folder Name="/Logistics/Pipes/">
     <Project Path="TimberPipes.Tests/TimberPipes.Tests.csproj" />
     <Project Path="TimberPipes/TimberPipes.csproj" Id="f407af6b-4802-470c-99e6-882ad4b1b9fa" />
+  </Folder>
+  <Folder Name="/Logistics/ThePostOffice/">
+    <Project Path="ThePostOffice.Tests/ThePostOffice.Tests.csproj" />
+    <Project Path="ThePostOffice/ThePostOffice.csproj" Id="149a4ea5-4e9c-46d5-83aa-3a25d8733b79" />
   </Folder>
   <Folder Name="/Moddable/">
     <Project Path="ExtendedOptionalModSupport/ExtendedOptionalModSupport.csproj" Id="b2b9ec26-90c8-4059-bd4d-af07b21fae7d" />

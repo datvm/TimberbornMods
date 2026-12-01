@@ -8,5 +8,6 @@
     <Using Include="AutonomousFactories.Components" />
     <Using Include="AutonomousFactories.Services" />
     <Using Include="AutonomousFactories.Specs" />
+    <Using Include="AutonomousFactories.UI" />
   </ItemGroup>
 </Project>

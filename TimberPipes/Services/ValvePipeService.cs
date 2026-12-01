@@ -129,12 +129,6 @@ public class ValvePipeService(IBlockService blockService, IGoodService goods, Ev
         return faces;
     }
 
-    public bool FacesVisualBuilding(BuildingPipe pipe, Vector3Int coordinates, Direction3D outward, bool give)
-    {
-        var approach = new PipePortDefinition(coordinates + outward.ToOffset(), outward.Across());
-        return ConnectionAt(pipe, approach, give) is not null;
-    }
-
     IBuildingPipeConnection? ConnectionAt(BuildingPipe pipe, PipePortDefinition approach, bool give)
     {
         foreach (var obj in blockService.GetObjectsAt(approach.Coordinates))

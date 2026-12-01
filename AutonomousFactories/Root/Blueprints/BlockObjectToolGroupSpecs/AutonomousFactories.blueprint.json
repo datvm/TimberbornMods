@@ -1,0 +1,12 @@
+﻿{
+    "BlockObjectToolGroupSpec": {
+        "Id": "AutonomousFactories",
+        "Order": 40,
+        "NameLocKey": "LV.AF.GroupName",
+        "Icon": "Blueprints/BlockObjectToolGroupSpecs/AutonomousFactoriesIcon",
+        "FallbackGroup": false
+    },
+    "ParentToolGroupSpec": {
+        "ParentIds": [ "Lukegistics" ]
+    }
+}

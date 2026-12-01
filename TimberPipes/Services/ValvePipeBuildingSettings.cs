@@ -80,8 +80,8 @@ public class ValvePipeBuildingSettings(ILoc t, IGoodService goods)
                 continue;
             }
 
-            fill |= choice.Job == ExtractionPortJob.Fill;
-            if (choice.Job == ExtractionPortJob.Extract)
+            fill |= ExtractionPortIo.HasFill(choice.Job);
+            if (ExtractionPortIo.HasExtract(choice.Job))
             {
                 extract = true;
                 goodId ??= choice.GoodId;
@@ -112,12 +112,12 @@ public class ValvePipeBuildingSettings(ILoc t, IGoodService goods)
                 continue;
             }
 
-            if (job == ExtractionPortJob.Fill)
+            if (ExtractionPortIo.HasFill(job))
             {
                 fill = true;
             }
 
-            if (job != ExtractionPortJob.Extract)
+            if (!ExtractionPortIo.HasExtract(job))
             {
                 continue;
             }
