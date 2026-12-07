@@ -47,6 +47,7 @@ public class AutonomousFactoryService(
 
         var initializer = inventoryFactory.Create(inventory, capacity, InventoryComponentName);
         initializer.AddAllowedGoods(goods);
+        initializer.HasPublicOutput();
         AutonomousFactoryGoodDisallower disallower = new();
         initializer.AddGoodDisallower(disallower);
         initializer.Initialize();
@@ -239,41 +240,24 @@ public class AutonomousFactoryService(
 
         HashSet<string> nextIn = [];
         HashSet<string> nextOut = [];
-        foreach (var allowed in inventory.AllowedGoods)
+        foreach (var product in products)
         {
-            var id = allowed.StorableGood.GoodId;
-            if (ingredients.Contains(id))
-            {
-                nextIn.Add(id);
-                continue;
-            }
+            nextOut.Add(product);
+        }
 
-            if (products.Contains(id))
-            {
-                nextOut.Add(id);
-                continue;
-            }
-
-            if (inventory.AmountInStock(id) > 0)
-            {
-                nextOut.Add(id);
-                continue;
-            }
-
-            if (allowed.StorableGood.Givable)
-            {
-                nextIn.Add(id);
-            }
-
-            if (allowed.StorableGood.Takeable)
-            {
-                nextOut.Add(id);
-            }
+        foreach (var ingredient in ingredients)
+        {
+            nextIn.Add(ingredient);
         }
 
         foreach (var stock in inventory.Stock)
         {
-            if (stock.Amount <= 0 || ingredients.Contains(stock.GoodId) || products.Contains(stock.GoodId))
+            if (stock.Amount <= 0)
+            {
+                continue;
+            }
+
+            if (ingredients.Contains(stock.GoodId) || products.Contains(stock.GoodId))
             {
                 continue;
             }

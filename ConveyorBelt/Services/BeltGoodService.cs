@@ -58,25 +58,19 @@ public class BeltGoodService(IGoodService goods, RecoveredGoodStackSpawner spawn
 
         foreach (var inv in inventories.EnabledInventories)
         {
-            if (!inv || !inv.IsOutput || IsIgnored(block, inv))
+            if (!inv || IsIgnored(block, inv))
             {
                 continue;
             }
 
-            foreach (var stock in inv.UnreservedTakeableStock())
+            if (!inv.IsOutput && inv.UnwantedStockAmount() <= 0)
             {
-                if (stock.Amount < 1 || !IsCarryable(stock.GoodId))
-                {
-                    continue;
-                }
+                continue;
+            }
 
-                if (filter is not null && !filter.Allows(stock.GoodId))
-                {
-                    continue;
-                }
-
-                inv.TakeExisting(new(stock.GoodId, 1));
-                goodId = stock.GoodId;
+            if (TryTakeStock(inv, inv.UnreservedTakeableStock(), filter, out goodId)
+                || TryTakeStock(inv, inv.UnreservedUnwantedStock(), filter, out goodId))
+            {
                 return true;
             }
         }
@@ -139,6 +133,33 @@ public class BeltGoodService(IGoodService goods, RecoveredGoodStackSpawner spawn
         {
             spawner.AddAwaitingGoods(cell, drop);
         }
+    }
+
+    bool TryTakeStock(
+        Inventory inv,
+        IEnumerable<GoodAmount> stocks,
+        ConveyorBeltExtractFilter? filter,
+        out string goodId)
+    {
+        goodId = "";
+        foreach (var stock in stocks)
+        {
+            if (stock.Amount < 1 || !IsCarryable(stock.GoodId))
+            {
+                continue;
+            }
+
+            if (filter is not null && !filter.Allows(stock.GoodId))
+            {
+                continue;
+            }
+
+            inv.TakeExisting(new(stock.GoodId, 1));
+            goodId = stock.GoodId;
+            return true;
+        }
+
+        return false;
     }
 
     static bool IsIgnored(BlockObject block, Inventory inventory)

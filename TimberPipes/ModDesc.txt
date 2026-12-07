@@ -1,51 +1,26 @@
 ﻿This mod brings a Pipe system to Timberborn to carry liquids between tanks and buildings.
 [img]https://images.steamusercontent.com/ugc/15048309193254067688/90BA66A7CC6253A5D05294929B6333638FBE333F/?imw=5000&imh=5000[/img]
 
-New Pipe buildings live in the [b]Pipes[/b] group under Water. Horizontal pipes can share a tile with a path. Platforms can be built over horizontal pipes. You can build a Double Platform over vertical pieces, and you can still build on top of them.
-[table]
-[tr][th]Name[/th][th]Cost[/th][th]Unlock[/th][th]Flavor[/th][/tr]
-[tr][td][b]One-way Valve[/b]
-One-way pipe. Point a directed end at a building to fill it or extract from it.[/td][td]1 Log
-1 Gear[/td][td]50[/td][td][i]They added the arrow after the last guy flooded the berry warehouse.[/i][/td][/tr]
-[tr][td][b]One-way Elbow[/b]
-One-way 90° pipe. Point a directed end at a building to fill it or extract from it.[/td][td]1 Log
-1 Gear[/td][td]100[/td][td][i]The engineer bent to the will of the popular making this piece.[/i][/td][/tr]
-[tr][td][b]Throttle Valve Pipe[/b]
-One-way pipe. Pause to close both ways. Counts this-tick and last-hour outflow and can cap the hour.[/td][td]5 Treated Planks
-5 Metal Blocks
-1 Gear[/td][td]500[/td][td][i]When asked why it costs so much when it looks exactly like a One-way Valve, they said R&D isn't cheap.[/i][/td][/tr]
-[tr][td][b]Pipe[/b]
-Carries fluid in a straight line.[/td][td]1 Log[/td][td]-[/td][td][i]The committee voted for a canal. The budget voted for a pipe.[/i][/td][/tr]
-[tr][td][b]Elbow[/b]
-Turns a pipe run 90°.[/td][td]1 Log[/td][td]-[/td][td][i]Every good plan meets a wall. This is how you keep the plan.[/i][/td][/tr]
-[tr][td][b]T Junction[/b]
-Joins up to three horizontal pipes.[/td][td]3 Logs[/td][td]20[/td][td][i]The fourth direction is for when the foreman changes their mind.[/i][/td][/tr]
-[tr][td][b]Cross[/b]
-Joins up to four horizontal pipes.[/td][td]3 Logs[/td][td]20[/td][td][i]Everyone groans when Bramble starts the “four pipes walk into a bar” joke again.[/i][/td][/tr]
-[tr][td][b]Pipe Pump[/b]
-One-way pipe. When powered, adds extra headlift.[/td][td]8 Planks
-8 Gears[/td][td]200[/td][td][i]Very energy efficient. Kits will run it all day just to watch the water splash.[/i][/td][/tr]
-[tr][td][b]Vertical Cross[/b]
-Connects vertical and horizontal pipes.[/td][td]3 Planks[/td][td]20[/td][td][i]'What an outstanding piece of work.' — Foreman Halberg[/i][/td][/tr]
-[tr][td][b]Vertical T Junction[/b]
-Connects a vertical pipe to one horizontal pipe.[/td][td]3 Planks[/td][td]20[/td][td][i]A cross that learned to make do with less.[/i][/td][/tr]
-[tr][td][b]Impermeable Vertical Cross[/b]
-Same connections as a [b]Vertical Cross[/b], and it blocks water like a levee.[/td][td]14 Planks
-5 Gears
-10 Metal Blocks[/td][td]300[/td][td][i]Halberg was appalled when the request came in: a piece that carries water and also blocks it.[/i][/td][/tr]
-[tr][td][b]Riser[/b]
-Carries fluid vertically.[/td][td]1 Plank[/td][td]20[/td][td][i]We measured a kit. Then we shrank the bore so it would not become a tubeway.[/i][/td][/tr]
-[tr][td][b]Riser Pipe Pump[/b]
-One-way vertical pipe. When powered, adds extra headlift.[/td][td]12 Planks
-8 Gears[/td][td]150[/td][td][i]This thing pushed the bar so high the reservoir asked for a raise.[/i][/td][/tr]
-[tr][td][b]Outfall Pipe[/b]
-Dumps Water or Badwater.[/td][td]12 Logs
-1 Gear[/td][td]350[/td][td][i]The inventor took “Drain you dry” literally.[/i][/td][/tr]
-[/table]
+New Pipe buildings live in the [b]Lukegistics -> Pipes[/b] group. Horizontal pipes can share a tile with a path. Platforms can be built over horizontal pipes. You can build a Double Platform over vertical pieces, and you can still build on top of them.
+[list]
+[*] [b]Pipe[/b], [b]Elbow[/b], [b]T Junction[/b], [b]Cross[/b]: horizontal runs and junctions.
+[*] [b]One-way Valve[/b], [b]One-way Elbow[/b]: one-way. Pause closes both ways.
+[*] [b]Throttle Valve Pipe[/b]: one-way, with an hourly outflow cap.
+[*] [b]Pipe Pump[/b], [b]Riser Pipe Pump[/b]: one-way. When powered, they add extra headlift.
+[*] [b]Riser[/b], [b]Vertical Cross[/b], [b]Vertical T Junction[/b]: vertical runs and junctions.
+[*] [b]Impermeable Vertical Cross[/b]: same connections as a [b]Vertical Cross[/b], and it blocks water like a levee.
+[*] [b]Outfall Pipe[/b]: dumps Water or Badwater.
+[/list]
 
 [h1]Fill and Extract Liquid[/h1]
-Tanks take any pipe on any open face. You do not need a valve. For other buildings, place a [b]One-way Valve[/b] or [b]One-way Elbow[/b] with a directed end on the building face: arrow into the building to fill it, arrow out of the building to extract. [b]You must select the piece and opt in Fill or Extract.[/b] They stay off until you turn them on. 
-[img]https://images.steamusercontent.com/ugc/11573173917424417447/BA78D8DFB60AA667EF8184366342842F64FF7968/?imw=5000&imh=5000[/img]
+[b]Tanks[/b] take any pipe on any open face. You do not need a valve, and you do not need to opt in.
+
+[b]For other buildings, extract and fill are opt-in[/b]. Point any pipe end at the building. Select that pipe and turn on [b]Fill[/b] or [b]Extract[/b]. No liquid move out or in a building until you turn them on. One pipe can Fill one building and Extract from another at the same time, but not both on the same face. If you Extract, pick which liquid. For previous version players: You no longer need a [b]One-way Valve[/b] for this, though it still works the same way.
+[img]https://images.steamusercontent.com/ugc/9418094071065829992/6D0A42A2F5CC65CDE6DA3C00B8399F38B513BAFC/?imw=5000&imh=5000[/img]
+
+A pipe can only have one Fill target and/or one Extract target. However, it can both Extract from one building and Fill another at the same time. For example, you can extract Badwater and fill the Centrifuge with one pipe in between the two buildings. A visual drop appears when a pipe is filling or drawing from a building or a tank.
+
+[b]One-way Valve[/b] and [b]One-way Elbow[/b] are still useful when you want one-way flow, or a pause that closes both ways. Their directed end still matters: arrow into the building to fill it, arrow out of the building to extract.
 
 For example, below is a FT's design to make Extract and Catalyst:
 [img]https://images.steamusercontent.com/ugc/16848029961844019567/649D1A1AD4B45126310531B3FE2C4085EF2EB5BE/?imw=5000&imh=5000[/img]

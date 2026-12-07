@@ -619,7 +619,7 @@ public class ExtractionPipe(ValvePipeService service, PipeRegistry pipes) : Base
         {
             foreach (var direction in port.Directions)
             {
-                if (direction is not (Direction3D.Up or Direction3D.Down))
+                if (!direction.IsHorizontal())
                 {
                     continue;
                 }

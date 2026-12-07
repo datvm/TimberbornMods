@@ -24,6 +24,30 @@ public class PipeBuildingCurveTests
         var placed = down.Rotation * drop + down.Position;
         Assert.Equal(0.5f, placed.x, 3);
         Assert.True(placed.z < 0f, $"down drop stays inside the pipe tile at {placed}");
+
+        var left = PipeBuildingCurve.Pose(Direction3D.Left);
+        AssertClose(left.Rotation * mouth + left.Position, new(0f, 0.5f, 0.5f));
+        var leftDrop = left.Rotation * drop + left.Position;
+        Assert.Equal(0.5f, leftDrop.z, 3);
+        Assert.True(leftDrop.x < 0f, $"left drop stays inside the pipe tile at {leftDrop}");
+
+        var right = PipeBuildingCurve.Pose(Direction3D.Right);
+        AssertClose(right.Rotation * mouth + right.Position, new(1f, 0.5f, 0.5f));
+        var rightDrop = right.Rotation * drop + right.Position;
+        Assert.Equal(0.5f, rightDrop.z, 3);
+        Assert.True(rightDrop.x > 1f, $"right drop stays inside the pipe tile at {rightDrop}");
+    }
+
+    [Fact]
+    public void IgnoreVerticalEnds()
+    {
+        var top = PipeBuildingCurve.Pose(Direction3D.Top);
+        AssertClose(top.Position, Vector3.zero);
+        Assert.Equal(0f, Quaternion.Angle(top.Rotation, Quaternion.identity), 3);
+
+        var bottom = PipeBuildingCurve.Pose(Direction3D.Bottom);
+        AssertClose(bottom.Position, Vector3.zero);
+        Assert.Equal(0f, Quaternion.Angle(bottom.Rotation, Quaternion.identity), 3);
     }
 
     static void AssertClose(Vector3 actual, Vector3 expected)

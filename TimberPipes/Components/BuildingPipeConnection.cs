@@ -84,21 +84,37 @@ public class DefaultBuildingPipeConnection(
         var packet = new GoodAmount(goodId, amount);
         foreach (var inv in EnabledOperationalInventories())
         {
-            foreach (var stock in inv.UnreservedTakeableStock())
+            if (TryTakeStock(inv, goodId, amount, packet, inv.UnreservedTakeableStock())
+                || TryTakeStock(inv, goodId, amount, packet, inv.UnreservedUnwantedStock()))
             {
-                if (stock.GoodId != goodId || !ValvePipeIo.CanTakeFromBuilding(stock.Amount))
-                {
-                    continue;
-                }
-
-                if (stock.Amount < amount)
-                {
-                    continue;
-                }
-
-                inv.TakeExisting(packet);
                 return true;
             }
+        }
+
+        return false;
+    }
+
+    static bool TryTakeStock(
+        Inventory inv,
+        string goodId,
+        int amount,
+        GoodAmount packet,
+        IEnumerable<GoodAmount> stocks)
+    {
+        foreach (var stock in stocks)
+        {
+            if (stock.GoodId != goodId || !ValvePipeIo.CanTakeFromBuilding(stock.Amount))
+            {
+                continue;
+            }
+
+            if (stock.Amount < amount)
+            {
+                continue;
+            }
+
+            inv.TakeExisting(packet);
+            return true;
         }
 
         return false;
@@ -170,9 +186,18 @@ public class DefaultBuildingPipeConnection(
     static List<string> TakeableIds(Inventory inv)
     {
         List<string> ids = [];
+        HashSet<string> seen = [];
         foreach (var stock in inv.UnreservedTakeableStock())
         {
-            if (stock.Amount > 0)
+            if (stock.Amount > 0 && seen.Add(stock.GoodId))
+            {
+                ids.Add(stock.GoodId);
+            }
+        }
+
+        foreach (var stock in inv.UnreservedUnwantedStock())
+        {
+            if (stock.Amount > 0 && seen.Add(stock.GoodId))
             {
                 ids.Add(stock.GoodId);
             }

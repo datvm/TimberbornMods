@@ -5,11 +5,11 @@
 [b]Not compatible with the previous Conveyor Belt.[/b] That is why this is a separate Workshop item. Finish your current save on the old mod, then start a new save with this one. An old save loaded here will need its belt network rebuilt from scratch.
 
 [h1]New Belts[/h1]
-Belts now have 4 speeds: a cheap Log belt moves 1 item/hour and is available from the start. Unlock the later belts as you go, up to 100 items/hour. Each speed draws a different amount of power. A Riser Up draws double. A Riser Down draws half. All of these buildings are in their own Conveyor Belt group, next to Storage.
+Belts now have 4 speeds: a cheap Log belt moves 1 item/hour and is available from the start. Unlock the later belts as you go, up to 100 items/hour. Each speed draws a different amount of power. A Riser Up draws double. A Riser Down draws half. All of these buildings are in their own [b]Lukegistics → Conveyor Belts[/b] group.
 Horizontal Belts only occupy the bottom of the tile. You can build other buildings on the same tile, including [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3801726769]Pipes[/url] or Platforms.
 [img]https://images.steamusercontent.com/ugc/18373699010988517383/78FE1D0A3824338A30E3CFBBC78E5E3440819836/?imw=5000&imh=5000[/img]
 
-Carrying pieces: Belt (straight), Corner, Riser Up, and Riser Down. Speed 4 also has the Impermeable Belt. It is waterproof and blocks water (see floodable belts below). These pieces can always transfer goods in and out of a building.
+Carrying pieces: Belt (straight), Corner, Riser Up, and Riser Down. Speed 4 also has the Impermeable Belt. It is waterproof and blocks water (see floodable belts below). These pieces can always transfer goods in and out of a building. You can also filter what they take out of a building.
 
 Junction pieces are still here and are better: Merger, Splitter and Smart Splitter. Lift In and Out are vertical variants of Merger and Splitter. Smart Splitter can now assign a port to Overflow as well.
 

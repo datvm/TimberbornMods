@@ -67,9 +67,11 @@ LV.TPi.HourlyLimit,"Hourly limit: {0}",
 LV.TPi.HourlyLimitValue,"{0:0.00} m³/h ({1:0.00} m³/s)",
 LV.TPi.Unlimited,"Unlimited",
 LV.TPi.ProvideHeadlift,"● <YellowHighlight>Provides headlift:</YellowHighlight> {0:0.0}m",
-LV.TPi.ModUpdate115000,"v11.5.0:
-- <RedHighlight>Important:</RedHighlight> All pipes can now be used to fill or extract liquid from buildings. You must select the pipe and opt in Fill or Extract. Please see the mod description on how to connect them now.
-- Now that One-way Valve is no longer that important, it is moved a little down the toolbar.",
+LV.TPi.ModUpdate115000,"- [b]Important:[/b] You no longer need a One-way Valve to fill or extract from a building. Please see the mod description.
+- Pipes show a drop when filling or drawing from a building or a tank.
+- Now that One-way Valve is no longer that important, it is moved a little down the toolbar.
+- Moved to a common Lukegistics Group.
+- Pipe models updated.",
 Name_TransportPipeFragment,"Pipe",
 Name_ExtractionPipeFragment,"Fill and extract",
 Name_OutflowCounterFragment,"Outflow",

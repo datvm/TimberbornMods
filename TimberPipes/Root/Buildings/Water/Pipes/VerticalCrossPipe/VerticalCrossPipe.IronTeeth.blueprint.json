@@ -1,4 +1,4 @@
-﻿{
+{
     "BuildingSpec": {
         "SelectionSoundName": "Default",
         "LoopingSoundName": "",
@@ -137,6 +137,13 @@
                 ],
                 "SphereColliders": [],
                 "CapsuleColliders": []
+            },
+            "Children": {
+                "#BuildingCurve": {
+                    "TimbermeshSpec": {
+                        "Model": "Buildings/Water/Pipes/HorizontalPipe/Models/HorizontalPipe.IronTeeth.BuildingCurve.Model"
+                    }
+                }
             }
         },
         "#Unfinished": {

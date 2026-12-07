@@ -1,4 +1,4 @@
-﻿{
+{
     "BuildingSpec": {
         "SelectionSoundName": "Default",
         "LoopingSoundName": "",
@@ -98,10 +98,16 @@
     },
     "TransportPipeSpec": {},
     "ExtractionPipeSpec": {},
-    "ConstructionSiteProgressVisualizerSpec": { "ProgressThresholds": [ 0.0 ] },
+    "ConstructionSiteProgressVisualizerSpec": {
+        "ProgressThresholds": [
+            0.0
+        ]
+    },
     "Children": {
         "#Finished": {
-            "TimbermeshSpec": { "Model": "Buildings/Water/Pipes/VerticalTPipe/Models/VerticalTPipe.Folktails.Model" },
+            "TimbermeshSpec": {
+                "Model": "Buildings/Water/Pipes/VerticalTPipe/Models/VerticalTPipe.Folktails.Model"
+            },
             "CollidersSpec": {
                 "BoxColliders": [
                     {
@@ -131,13 +137,24 @@
                 ],
                 "SphereColliders": [],
                 "CapsuleColliders": []
+            },
+            "Children": {
+                "#BuildingCurve": {
+                    "TimbermeshSpec": {
+                        "Model": "Buildings/Water/Pipes/HorizontalPipe/Models/HorizontalPipe.Folktails.BuildingCurve.Model"
+                    }
+                }
             }
         },
         "#Unfinished": {
             "Children": {
-                "ConstructionBase1x1Top#nested": { "BlueprintPath": "ConstructionBases/ConstructionBase1x1Top/ConstructionBase1x1Top.blueprint" },
+                "ConstructionBase1x1Top#nested": {
+                    "BlueprintPath": "ConstructionBases/ConstructionBase1x1Top/ConstructionBase1x1Top.blueprint"
+                },
                 "ConstructionStage0": {
-                    "TimbermeshSpec": { "Model": "Buildings/Water/Pipes/VerticalTPipe/Models/VerticalTPipe.Folktails.Model" },
+                    "TimbermeshSpec": {
+                        "Model": "Buildings/Water/Pipes/VerticalTPipe/Models/VerticalTPipe.Folktails.Model"
+                    },
                     "CollidersSpec": {
                         "BoxColliders": [
                             {

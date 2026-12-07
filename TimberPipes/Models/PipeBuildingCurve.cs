@@ -16,20 +16,33 @@ public static class PipeBuildingCurve
     public const float OutwardShift = PipeMouthZ - CurveMouthZ;
     public const float DropInset = DropCenterZ - CurveMouthZ;
 
-    // Half turn around Y, the same turn as Euler(0, 180, 0). The mesh drop points at local Up.
-    static readonly Quaternion HalfTurn = new(0f, 1f, 0f, 0f);
+    // Tile-center pivot for yaw. The mesh drop points at local Up (+Z).
+    static readonly Vector3 TileCenter = new(0.5f, 0f, 0.5f);
 
-    // Tile-center pivot for that half turn. (x, y, z) lands on (1 - x, y, 1 - z).
-    static readonly Vector3 DownPivot = new(1f, 0f, 1f);
+    // 90° around Y. sin(45°) = cos(45°) = √2/2.
+    static readonly Quaternion YawRight = new(0f, 0.70710677f, 0f, 0.70710677f);
+
+    // Half turn around Y, the same turn as Euler(0, 180, 0).
+    static readonly Quaternion YawDown = new(0f, 1f, 0f, 0f);
+
+    static readonly Quaternion YawLeft = new(0f, -0.70710677f, 0f, 0.70710677f);
 
     public static PipeCurvePose Pose(Direction3D end)
     {
-        var shift = PipeFlowDirection.Flow(end) * OutwardShift;
-        if (end == Direction3D.Down)
+        if (!end.IsHorizontal())
         {
-            return new(DownPivot + shift, HalfTurn);
+            return new(Vector3.zero, Quaternion.identity);
         }
 
-        return new(shift, Quaternion.identity);
+        var rotation = end switch
+        {
+            Direction3D.Right => YawRight,
+            Direction3D.Down => YawDown,
+            Direction3D.Left => YawLeft,
+            _ => Quaternion.identity,
+        };
+        var outward = PipeFlowDirection.Flow(end);
+        var position = rotation * -TileCenter + TileCenter + outward * OutwardShift;
+        return new(position, rotation);
     }
 }

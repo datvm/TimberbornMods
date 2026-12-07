@@ -1,6 +1,6 @@
-Can your beavers launch a 90kg projectile over 300 meters? Now they can! This mod adds Crane Heads you place on top of a Crane. Each finished head changes how that Crane works.
+﻿Can your beavers launch a 90kg projectile over 300 meters? Now they can! This mod adds Crane Heads you place on top of a Crane. Each finished head changes how that Crane works.
 
-Heads live in the [b]Crane Heads[/b] group under District Management. Place the center on top of a Crane Section. You can only put one Crane Head on top of a Crane, so choose wisely! (But you can destroy and replace it with another head if needed.)
+Heads live in the same [b]Lukegistics -> Crane[/b] group. Place the center on top of a Crane Section. You can only put one Crane Head on top of a Crane, so choose wisely! (But you can destroy and replace it with another head if needed.)
 
 [table]
 [tr][th]Name[/th][th]Cost[/th][th]Science[/th][th]Flavor[/th][/tr]

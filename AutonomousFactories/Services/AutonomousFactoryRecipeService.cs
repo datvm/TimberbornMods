@@ -74,7 +74,7 @@ public class AutonomousFactoryRecipeService(
                 }
             }
 
-            return true;
+            return solids > 0 || liquids > 0;
         }
 
         bool HasClassifiableProducts(ImmutableArray<GoodAmountSpec> products)
@@ -155,6 +155,7 @@ public class AutonomousFactoryRecipeService(
 
     static bool Fits(AutonomousFactorySpec spec, AutonomousFactoryRecipe recipe)
     {
+        if (recipe.SolidIngredients + recipe.LiquidIngredients <= 0) { return false; }
         if (recipe.SolidIngredients > spec.MaxSolidIngredients) { return false; }
         if (recipe.LiquidIngredients > spec.MaxLiquidIngredients) { return false; }
         if (spec.RequiresLiquidInRecipe)
