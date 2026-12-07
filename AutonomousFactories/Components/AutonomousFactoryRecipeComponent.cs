@@ -1,7 +1,7 @@
 ﻿namespace AutonomousFactories.Components;
 
 [AddTemplateModule2(typeof(AutonomousFactoryComponent))]
-public class AutonomousFactoryRecipeComponent(AutonomousFactoryRecipeService service) : BaseComponent, IAwakableComponent, IInitializableEntity, IPersistentEntity
+public class AutonomousFactoryRecipeComponent(AutonomousFactoryService service) : BaseComponent, IAwakableComponent, IInitializableEntity, IPersistentEntity
 {
     static readonly ComponentKey SaveKey = new(nameof(AutonomousFactoryRecipeComponent));
     static readonly PropertyKey<string> RecipeIdKey = new("RecipeId");
@@ -22,9 +22,7 @@ public class AutonomousFactoryRecipeComponent(AutonomousFactoryRecipeService ser
                 return 0f;
             }
 
-            var factory = GetComponent<AutonomousFactoryComponent>();
-            var ourPower = factory is null ? 0 : factory.PowerInput;
-            return service.CraftHours(CurrentRecipe, ourPower);
+            return service.DurationOf(GetComponent<AutonomousFactoryComponent>(), CurrentRecipeId ?? "");
         }
     }
 
@@ -35,38 +33,31 @@ public class AutonomousFactoryRecipeComponent(AutonomousFactoryRecipeService ser
 
     public void InitializeEntity()
     {
-        Recipes = service.GetRecipeForBuildings(spec);
-        var saved = CurrentRecipeId;
-        CurrentRecipeId = null;
-        CurrentRecipe = null;
-        if (saved is not null)
-        {
-            Select(saved);
-        }
-
+        Recipes = service.RecipesFor(spec);
+        Select(CurrentRecipeId);
         Ready = true;
     }
 
     public void Select(string? id)
     {
-        if (id is null || id.Length == 0)
+        AutonomousFactoryRecipe? next = null;
+        if (id is { Length: > 0 })
         {
-            CurrentRecipeId = null;
-            CurrentRecipe = null;
-            return;
-        }
-
-        foreach (var recipe in Recipes)
-        {
-            if (recipe.RecipeSpec.Id != id)
+            foreach (var recipe in Recipes)
             {
-                continue;
-            }
+                if (recipe.RecipeSpec.Id != id)
+                {
+                    continue;
+                }
 
-            CurrentRecipeId = id;
-            CurrentRecipe = recipe;
-            return;
+                next = recipe;
+                break;
+            }
         }
+
+        CurrentRecipeId = next?.RecipeSpec.Id;
+        CurrentRecipe = next;
+        service.OnRecipeSelected(GetComponent<AutonomousFactoryComponent>(), next?.RecipeSpec);
     }
 
     public void Load(IEntityLoader entityLoader)

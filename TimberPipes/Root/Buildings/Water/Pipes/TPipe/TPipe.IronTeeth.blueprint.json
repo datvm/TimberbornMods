@@ -1,4 +1,4 @@
-﻿{
+{
     "BuildingSpec": {
         "SelectionSoundName": "Default",
         "LoopingSoundName": "",
@@ -98,10 +98,16 @@
     },
     "TransportPipeSpec": {},
     "ExtractionPipeSpec": {},
-    "ConstructionSiteProgressVisualizerSpec": { "ProgressThresholds": [ 0.0 ] },
+    "ConstructionSiteProgressVisualizerSpec": {
+        "ProgressThresholds": [
+            0.0
+        ]
+    },
     "Children": {
         "#Finished": {
-            "TimbermeshSpec": { "Model": "Buildings/Water/Pipes/TPipe/Models/TPipe.IronTeeth.Model" },
+            "TimbermeshSpec": {
+                "Model": "Buildings/Water/Pipes/TPipe/Models/TPipe.IronTeeth.Model"
+            },
             "CollidersSpec": {
                 "BoxColliders": [
                     {
@@ -130,14 +136,50 @@
                     },
                     {
                         "Center": {
-                            "X": 0.5,
-                            "Y": 0.16,
-                            "Z": 0.5
+                            "X": 0.09,
+                            "Y": 0.26,
+                            "Z": 0.11
                         },
                         "Size": {
-                            "X": 0.16,
-                            "Y": 0.32,
-                            "Z": 0.16
+                            "X": 0.02,
+                            "Y": 0.52,
+                            "Z": 0.02
+                        }
+                    },
+                    {
+                        "Center": {
+                            "X": 0.91,
+                            "Y": 0.26,
+                            "Z": 0.11
+                        },
+                        "Size": {
+                            "X": 0.02,
+                            "Y": 0.52,
+                            "Z": 0.02
+                        }
+                    },
+                    {
+                        "Center": {
+                            "X": 0.09,
+                            "Y": 0.26,
+                            "Z": 0.89
+                        },
+                        "Size": {
+                            "X": 0.02,
+                            "Y": 0.52,
+                            "Z": 0.02
+                        }
+                    },
+                    {
+                        "Center": {
+                            "X": 0.91,
+                            "Y": 0.26,
+                            "Z": 0.89
+                        },
+                        "Size": {
+                            "X": 0.02,
+                            "Y": 0.52,
+                            "Z": 0.02
                         }
                     }
                 ],
@@ -147,9 +189,13 @@
         },
         "#Unfinished": {
             "Children": {
-                "ConstructionBase1x1Top#nested": { "BlueprintPath": "ConstructionBases/ConstructionBase1x1Top/ConstructionBase1x1Top.blueprint" },
+                "ConstructionBase1x1Top#nested": {
+                    "BlueprintPath": "ConstructionBases/ConstructionBase1x1Top/ConstructionBase1x1Top.blueprint"
+                },
                 "ConstructionStage0": {
-                    "TimbermeshSpec": { "Model": "Buildings/Water/Pipes/TPipe/Models/TPipe.IronTeeth.Model" },
+                    "TimbermeshSpec": {
+                        "Model": "Buildings/Water/Pipes/TPipe/Models/TPipe.IronTeeth.Model"
+                    },
                     "CollidersSpec": {
                         "BoxColliders": [
                             {
@@ -178,14 +224,50 @@
                             },
                             {
                                 "Center": {
-                                    "X": 0.5,
-                                    "Y": 0.16,
-                                    "Z": 0.5
+                                    "X": 0.09,
+                                    "Y": 0.26,
+                                    "Z": 0.11
                                 },
                                 "Size": {
-                                    "X": 0.16,
-                                    "Y": 0.32,
-                                    "Z": 0.16
+                                    "X": 0.02,
+                                    "Y": 0.52,
+                                    "Z": 0.02
+                                }
+                            },
+                            {
+                                "Center": {
+                                    "X": 0.91,
+                                    "Y": 0.26,
+                                    "Z": 0.11
+                                },
+                                "Size": {
+                                    "X": 0.02,
+                                    "Y": 0.52,
+                                    "Z": 0.02
+                                }
+                            },
+                            {
+                                "Center": {
+                                    "X": 0.09,
+                                    "Y": 0.26,
+                                    "Z": 0.89
+                                },
+                                "Size": {
+                                    "X": 0.02,
+                                    "Y": 0.52,
+                                    "Z": 0.02
+                                }
+                            },
+                            {
+                                "Center": {
+                                    "X": 0.91,
+                                    "Y": 0.26,
+                                    "Z": 0.89
+                                },
+                                "Size": {
+                                    "X": 0.02,
+                                    "Y": 0.52,
+                                    "Z": 0.02
                                 }
                             }
                         ],

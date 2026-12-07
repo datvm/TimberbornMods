@@ -1,293 +1,174 @@
-namespace AutonomousFactories.UI;
+﻿namespace AutonomousFactories.UI;
 
 [BindFragment]
 public class AutonomousFactoryRecipeFragment(
-    VisualElementLoader loader,
+    ILoc t,
     IContainer container,
-    ProductionItemFactory productionItems,
-    DescribedAmountFactory amounts,
-    GoodDescriber describedGoods,
-    GoodEffectDescriber effects,
-    AutonomousFactoryRecipeUi ui,
-    ILoc t
-) : IEntityPanelFragment, IEntityFragmentOrder
+    VisualElementLoader loader,
+    AutonomousFactoryRecipeUi recipeUi
+) : BaseEntityPanelFragment<AutonomousFactoryRecipeComponent>
 {
-    const string NoRecipeClass = "production-progress-fragment__no-recipe";
-    const string ScienceClass = "described-amount--science";
-
-    readonly Phrase percent = Phrase.New().FormatPercentFloored();
-    readonly StringBuilder tooltip = new();
-
-    VisualElement root = null!;
-    NineSliceButton choose = null!;
-    Image currentIcon = null!;
-    Label currentName = null!;
+    AutonomousFactoryRecipe? currRecipe;
+    AutonomousFactoryProcessor? processor;
+    string shownProgressId = "\0";
+    IconSpan lblCurrRecipe = null!;
+    VisualElement progressPanel = null!;
     VisualElement progressRoot = null!;
     VisualElement input = null!;
     VisualElement output = null!;
     Label progressText = null!;
     Label craftingTime = null!;
-    ProgressBarWithLabel progress;
-    AutonomousFactoryRecipeComponent? component;
-    AutonomousFactoryProcessor? processor;
-    string listKey = "";
-    string shownSelection = "";
-    string shownId = "";
 
-    public int Order => -30;
-    public VisualElement Fragment => root;
-
-    public VisualElement InitializeFragment()
+    protected override void InitializePanel()
     {
-        root = new VisualElement();
-        root.style.flexDirection = FlexDirection.Column;
+        var currPanel = panel.AddRow().SetMarginBottom(5);
+        currPanel.AddLabel(t.T("LV.AF.CurrentRecipe")).SetMarginRight(10);
+        lblCurrRecipe = currPanel.AddIconSpan().SetImageSize(25).SetFlexGrow();
 
-        choose = root.AddStretchedEntityFragmentButton(
-            t.T("LV.AF.ChooseRecipe"),
-            onClick: OpenPicker,
-            color: EntityFragmentButtonColor.Green);
-        choose.style.minHeight = 44;
-        choose.style.unityTextAlign = TextAnchor.MiddleCenter;
-        choose.SetWidthPercent(100).SetMarginBottom(6);
+        panel.AddGameButtonPadded(t.T("LV.AF.ChangeRecipe"), OnChangeRecipeClicked).SetMarginBottom();
 
-        var current = root.AddRow().AlignItems().SetMarginBottom(6);
-        currentIcon = current.AddImage().SetSize(24).SetMarginRight(5).SetFlexShrink(0);
-        currentName = current.AddGameLabel().SetFlexGrow().SetFlexShrink();
-        currentName.style.whiteSpace = WhiteSpace.Normal;
-
+        progressPanel = panel.AddChild();
         progressRoot = loader.LoadVisualElement("Game/EntityPanel/ProductionProgressFragment");
-        progressRoot.style.marginTop = 6;
-        input = progressRoot.Q<VisualElement>("InputWrapper");
-        output = progressRoot.Q<VisualElement>("OutputWrapper");
+        progressRoot.RemoveFromClassList("entity-sub-panel");
+        progressRoot.RemoveFromClassList("bg-sub-box--green");
+        progressPanel.Add(progressRoot);
+
         progressText = progressRoot.Q<Label>("ProgressText");
         craftingTime = progressRoot.Q<Label>("CraftingTime");
-        progressRoot.Q<Label>("FuelRemaining").ToggleDisplayStyle(false);
-        progress = progressRoot.AddProgressBarWithLabel(ProgressBarColor.Green);
-        progress.ProgressBar.style.marginTop = 2;
-        progress.ProgressBar.style.marginBottom = 4;
-        progress.ProgressBar.style.marginLeft = 4;
-        progress.ProgressBar.style.marginRight = 4;
-        root.Add(progressRoot);
+        input = progressRoot.Q("InputWrapper");
+        output = progressRoot.Q("OutputWrapper");
+        progressRoot.Q("FuelRemaining")?.SetDisplay(false);
 
-        root.ToggleDisplayStyle(false);
-        return root;
-    }
-
-    public void ShowFragment(BaseComponent entity)
-    {
-        component = entity.GetComponent<AutonomousFactoryRecipeComponent>();
-        processor = component is null ? null : component.GetComponent<AutonomousFactoryProcessor>();
-        listKey = "";
-        shownSelection = "\0";
-        shownId = "\0";
-        if (!Ready())
+        var item = progressRoot.Q("ProductionItem");
+        if (item is not null)
         {
-            root.ToggleDisplayStyle(false);
-            return;
+            item.style.marginTop = 0;
+            item.style.paddingBottom = 0;
         }
 
-        root.ToggleDisplayStyle(true);
-        Rebuild();
-        UpdateProgress();
+        var wrapper = progressRoot.Q(className: "production-progress-fragment__progress-wrapper");
+        wrapper?.style.top = 0;
+
+        progressPanel.SetDisplay(false);
     }
 
-    public void UpdateFragment()
+    public override void ClearFragment()
     {
-        if (!Ready())
+        SetToNone();
+        processor = null;
+        shownProgressId = "\0";
+        input.Clear();
+        output.Clear();
+        progressPanel.SetDisplay(false);
+        base.ClearFragment();
+    }
+
+    public override void ShowFragment(BaseComponent entity)
+    {
+        base.ShowFragment(entity);
+
+        if (!component) { return; }
+        
+        processor = component!.GetComponent<AutonomousFactoryProcessor>();
+        if (!processor)
         {
-            root.ToggleDisplayStyle(false);
+            ClearFragment();
             return;
         }
+    }
 
-        root.ToggleDisplayStyle(true);
-        if (ListKey() != listKey)
+    public override void UpdateFragment()
+    {
+        if (!component) { return; }
+
+        UpdateRecipeName();
+        UpdateRecipeProgress();
+    }
+
+    void UpdateRecipeName()
+    {
+        if (component!.CurrentRecipe == currRecipe) { return; }
+
+        currRecipe = component!.CurrentRecipe;
+
+        if (currRecipe is null)
         {
-            Rebuild();
+            SetToNone();
         }
         else
         {
-            SyncSelection();
+            var spec = currRecipe.RecipeSpec;
+            lblCurrRecipe.SetContent(spec.Icon.Asset, null, t.T(spec.DisplayLocKey));
         }
-
-        UpdateProgress();
     }
 
-    public void ClearFragment()
+    void UpdateRecipeProgress()
     {
-        input.Clear();
-        output.Clear();
-        listKey = "";
-        shownSelection = "";
-        shownId = "";
-        component = null;
-        processor = null;
-        root.ToggleDisplayStyle(false);
-    }
-
-    void Rebuild()
-    {
-        listKey = ListKey();
-        shownSelection = "\0";
-        shownId = "\0";
-        SyncSelection();
-    }
-
-    void SyncSelection()
-    {
-        var id = component!.CurrentRecipeId ?? "";
-        if (id == shownSelection)
-        {
-            return;
-        }
-
-        shownSelection = id;
-        var recipe = component.CurrentRecipe;
+        var recipe = component!.CurrentRecipe;
         if (recipe is null)
         {
-            choose.text = t.T("LV.AF.ChooseRecipe");
-            currentIcon.SetDisplay(false);
-            currentName.text = t.T("LV.AF.NoRecipe");
-        }
-        else
-        {
-            var spec = recipe.RecipeSpec;
-            var icon = ui.Icon(spec);
-            choose.text = t.T("LV.AF.ChangeRecipe");
-            currentIcon.SetDisplay(icon is not null);
-            if (icon is not null)
+            if (shownProgressId.Length > 0)
             {
-                currentIcon.sprite = icon;
+                shownProgressId = "";
+                input.Clear();
+                output.Clear();
             }
 
-            currentName.text = ui.Name(spec);
-        }
-
-        shownId = "\0";
-        ShowDetails();
-    }
-
-    void ShowDetails()
-    {
-        var id = component!.CurrentRecipeId ?? "";
-        if (id == shownId)
-        {
+            progressPanel.SetDisplay(false);
             return;
         }
 
-        shownId = id;
-        input.Clear();
-        output.Clear();
-        progressRoot.EnableInClassList(NoRecipeClass, id.Length == 0);
-        if (component.CurrentRecipe is { } recipe)
-        {
-            Fill(recipe.RecipeSpec);
-        }
-    }
+        progressPanel.SetDisplay(true);
 
-    void UpdateProgress()
-    {
-        if (!Ready())
+        var id = recipe.RecipeSpec.Id;
+        if (id != shownProgressId)
         {
-            return;
-        }
-
-        var crafting = processor is { IsCrafting: true };
-        if (!crafting && component!.CurrentRecipe is null)
-        {
-            progressText.text = t.T(percent, 0f);
-            craftingTime.text = "-";
-            progress.SetProgress(0f, t.T("LV.AF.NoRecipe"));
-            return;
+            shownProgressId = id;
+            input.Clear();
+            output.Clear();
+            var (inEl, outEl) = recipeUi.DescribeRecipe(recipe.RecipeSpec);
+            input.Add(inEl);
+            output.Add(outEl);
         }
 
         float elapsed;
         float duration;
-        if (crafting)
+        if (processor is { IsCrafting: true } crafting)
         {
-            elapsed = processor!.ElapsedHours;
-            duration = processor.CraftHours;
+            elapsed = crafting.ElapsedHours;
+            duration = crafting.CraftHours;
         }
         else
         {
             elapsed = 0f;
-            duration = component!.CurrentRecipeCycleDurationInHours;
+            duration = component.CurrentRecipeCycleDurationInHours;
         }
 
-        var ratio = duration > 0f ? Mathf.Clamp01(elapsed / duration) : 0f;
-        progressText.text = t.T(percent, ratio);
-        craftingTime.text = ui.FormatHours(duration);
-        progress.SetProgress(ratio, t.T("LV.AF.Progress", ui.FormatHours(elapsed), ui.FormatHours(duration)));
+        var ratio = duration <= 0f ? 0f : Mathf.Clamp01(elapsed / duration);
+        progressText.text = recipeUi.Percent(ratio);
+        craftingTime.text = recipeUi.FormatHours(duration);
     }
 
-    void Fill(RecipeSpec recipe)
+    void SetToNone()
     {
-        List<VisualElement> ingredients = [];
-        foreach (var ingredient in recipe.Ingredients)
-        {
-            var described = describedGoods.GetDescribedGood(ingredient.Id);
-            ingredients.Add(amounts.CreatePlain("", ingredient.Amount.ToString(), described.Icon, described.DisplayName));
-        }
-
-        if (recipe.ConsumesFuel && recipe.CyclesFuelLasts > 0)
-        {
-            var described = describedGoods.GetDescribedGood(recipe.Fuel);
-            var amount = (1f / recipe.CyclesFuelLasts).ToString("0.#");
-            ingredients.Add(amounts.CreatePlain("", amount, described.Icon, described.DisplayName));
-        }
-
-        input.Add(productionItems.CreateInput(ingredients));
-
-        List<VisualElement> products = [];
-        foreach (var product in recipe.Products)
-        {
-            var described = describedGoods.GetDescribedGood(product.Id);
-            products.Add(amounts.CreatePlain("", product.Amount.ToString(), described.Icon, Tooltip(product.Id, described)));
-        }
-
-        if (recipe.ProducesSciencePoints)
-        {
-            products.Add(amounts.CreatePlain(ScienceClass, recipe.ProducedSciencePoints.ToString(), t.T("Science.SciencePoints")));
-        }
-
-        output.Add(productionItems.CreateOutput(products));
+        currRecipe = null;
+        lblCurrRecipe.ClearImage();
+        lblCurrRecipe.SetPostfixText(t.TNone());
     }
 
-    void OpenPicker()
+    async void OnChangeRecipeClicked()
     {
-        if (component is null)
-        {
-            return;
-        }
+        var c = component;
+        if (!c) { return; }
 
-        container.GetInstance<AutonomousFactoryRecipePickerDialog>().Show(component, OnPicked);
+        var diag = container.GetInstance<AutonomousFactoryRecipePickerDialog>();
+        var factory = c!.GetComponent<AutonomousFactoryComponent>();
+        var power = factory ? factory.PowerInput : 0;
+        var (accept, newId) = await diag.ShowAsync(c.CurrentRecipeId, c.Recipes, power);
+        if (!accept) { return; }
+
+        c.Select(newId);
+        UpdateFragment();
     }
 
-    void OnPicked()
-    {
-        shownSelection = "\0";
-        shownId = "\0";
-        SyncSelection();
-    }
-
-    string Tooltip(string goodId, DescribedGood described)
-    {
-        tooltip.Clear();
-        tooltip.AppendLine(described.DisplayName);
-        effects.DescribeEffects(goodId, tooltip);
-        return tooltip.ToString().TrimEnd();
-    }
-
-    string ListKey()
-    {
-        var builder = new StringBuilder();
-        foreach (var recipe in component!.Recipes)
-        {
-            builder.Append(recipe.RecipeSpec.Id);
-            builder.Append('|');
-        }
-
-        return builder.ToString();
-    }
-
-    bool Ready() => component is not null && component.Ready;
 }

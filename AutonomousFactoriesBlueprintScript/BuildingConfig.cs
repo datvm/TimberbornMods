@@ -16,7 +16,11 @@ public readonly record struct SlotCountConfig(int Belt, int Pipe);
 
 public readonly record struct FactoryPortsConfig(SlotCountConfig Inputs, SlotCountConfig Outputs);
 
-public readonly record struct FactorySpecConfig(FactoryPortsConfig Ports, bool RequiresLiquidInRecipe);
+public readonly record struct FactorySpecConfig(
+    FactoryPortsConfig Ports,
+    bool RequiresLiquidInRecipe,
+    int MaxSolidIngredients,
+    int MaxLiquidIngredients);
 
 public readonly record struct BeltPortsConfig(BeltPort[] Inputs, BeltPort[] Outputs);
 

@@ -94,6 +94,16 @@ sealed class BlueprintPatcher
             return liquid;
         }
 
+        if (IntEdit(root, finder, text, newline, "MaxSolidIngredients", building.AutonomousFactorySpec.MaxSolidIngredients) is { } maxSolid)
+        {
+            return maxSolid;
+        }
+
+        if (IntEdit(root, finder, text, newline, "MaxLiquidIngredients", building.AutonomousFactorySpec.MaxLiquidIngredients) is { } maxLiquid)
+        {
+            return maxLiquid;
+        }
+
         if (BeltEdit(root, finder, text, newline, building.BuildingBeltTargetPortsSpec) is { } belts)
         {
             return belts;
@@ -134,6 +144,25 @@ sealed class BlueprintPatcher
             ["AutonomousFactorySpec", "RequiresLiquidInRecipe"],
             desired,
             "AutonomousFactorySpec.RequiresLiquidInRecipe");
+    }
+
+    static TextEdit? IntEdit(JsonObject root, JsonSpanFinder finder, string text, string newline, string name, int value)
+    {
+        var desired = JsonValue.Create(value);
+        if (NodeAt(root, "AutonomousFactorySpec", name) is null)
+        {
+            var parent = finder.PropertyValue("AutonomousFactorySpec");
+            return InsertProperty(text, newline, parent, name, desired, "AutonomousFactorySpec." + name);
+        }
+
+        return TryReplace(
+            root,
+            finder,
+            text,
+            newline,
+            ["AutonomousFactorySpec", name],
+            desired,
+            "AutonomousFactorySpec." + name);
     }
 
     static TextEdit? BeltEdit(JsonObject root, JsonSpanFinder finder, string text, string newline, BeltPortsConfig belts)

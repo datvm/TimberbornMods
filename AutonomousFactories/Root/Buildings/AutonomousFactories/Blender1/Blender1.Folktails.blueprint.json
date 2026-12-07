@@ -5,14 +5,18 @@
     "BuildingCost": [
       {
         "Id": "Plank",
-        "Amount": 20
+        "Amount": 100
       },
       {
         "Id": "Gear",
-        "Amount": 15
+        "Amount": 50
+      },
+      {
+        "Id": "MetalBlock",
+        "Amount": 40
       }
     ],
-    "ScienceCost": 200,
+    "ScienceCost": 1200,
     "PlaceFinished": false,
     "FinishableWithBeaversOnSite": false,
     "DrawRangeBoundsOnIt": false
@@ -265,7 +269,7 @@
   "MechanicalBuildingSpec": {},
   "MechanicalNodeSpec": {
     "PowerOutput": 0,
-    "PowerInput": 500,
+    "PowerInput": 600,
     "IsShaft": false
   },
   "MechanicalConnectorTargetSpec": {},
@@ -371,11 +375,15 @@
         "Pipe": 2
       }
     },
-    "RequiresLiquidInRecipe": true
+    "RequiresLiquidInRecipe": true,
+    "MaxSolidIngredients": 1,
+    "MaxLiquidIngredients": 2
   },
   "AutonomousFactoryAnimatorSpec": {
     "AttachmentIds": [
-      "Smoke"
+      "Smoke",
+      "Smoke2",
+      "Smoke3"
     ]
   },
   "TemplateAttachmentsSpec": {
@@ -385,9 +393,51 @@
         "Prefab": "Buildings/Metal/Smelter/SmelterSmoke",
         "Parent": "#Finished",
         "Position": {
-          "X": 1.5,
-          "Y": 2.55,
-          "Z": 2.591
+          "X": 2.05,
+          "Y": 2.95,
+          "Z": 1.5
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1.2,
+          "Y": 1.2,
+          "Z": 1.2
+        },
+        "CreateInstantly": true
+      },
+      {
+        "AttachmentId": "Smoke2",
+        "Prefab": "Buildings/Metal/Smelter/SmelterSmoke",
+        "Parent": "#Finished",
+        "Position": {
+          "X": 0.5,
+          "Y": 2.15,
+          "Z": 1.12
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1.6,
+          "Y": 1.6,
+          "Z": 1.6
+        },
+        "CreateInstantly": true
+      },
+      {
+        "AttachmentId": "Smoke3",
+        "Prefab": "Buildings/Metal/Smelter/SmelterSmoke",
+        "Parent": "#Finished",
+        "Position": {
+          "X": 0.5,
+          "Y": 2.15,
+          "Z": 1.88
         },
         "Rotation": {
           "X": 0,
@@ -413,13 +463,61 @@
           {
             "Center": {
               "X": 1.5,
-              "Y": 1.45,
+              "Y": 0.6,
               "Z": 1.5
             },
             "Size": {
-              "X": 3,
-              "Y": 2.9,
-              "Z": 3
+              "X": 3.0,
+              "Y": 1.2,
+              "Z": 3.0
+            }
+          },
+          {
+            "Center": {
+              "X": 2.1,
+              "Y": 1.6,
+              "Z": 1.5
+            },
+            "Size": {
+              "X": 2.0,
+              "Y": 1.2,
+              "Z": 2.0
+            }
+          },
+          {
+            "Center": {
+              "X": 2.1,
+              "Y": 2.55,
+              "Z": 1.5
+            },
+            "Size": {
+              "X": 1.0,
+              "Y": 0.7,
+              "Z": 1.0
+            }
+          },
+          {
+            "Center": {
+              "X": 0.5,
+              "Y": 1.6,
+              "Z": 1.1
+            },
+            "Size": {
+              "X": 0.6,
+              "Y": 1.2,
+              "Z": 0.6
+            }
+          },
+          {
+            "Center": {
+              "X": 0.5,
+              "Y": 1.6,
+              "Z": 1.9
+            },
+            "Size": {
+              "X": 0.6,
+              "Y": 1.2,
+              "Z": 0.6
             }
           }
         ],
@@ -429,9 +527,6 @@
     },
     "#Unfinished": {
       "Children": {
-        "ConstructionBase3x3#nested": {
-          "BlueprintPath": "ConstructionBases/ConstructionBase3x3/ConstructionBase3x3.blueprint"
-        },
         "ConstructionStage0": {
           "TimbermeshSpec": {
             "Model": "Buildings/AutonomousFactories/Blender1/Blender1.Folktails.ConstructionStage0.Model"
@@ -454,6 +549,9 @@
             "SphereColliders": [],
             "CapsuleColliders": []
           }
+        },
+        "ConstructionBase3x3#nested": {
+          "BlueprintPath": "ConstructionBases/ConstructionBase3x3/ConstructionBase3x3.blueprint"
         }
       }
     }

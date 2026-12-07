@@ -13,19 +13,18 @@ public class AutonomousFactoryRecipeService(
     const string GoodTypePilable = "Pileable";
     const string GoodTypeLiquid = "Liquid";
 
-    public FrozenDictionary<AutonomousRecipeSlots, ImmutableArray<AutonomousFactoryRecipe>> RecipesBySlots { get; private set; } = null!;
+    ImmutableArray<AutonomousFactoryRecipe> allRecipes = [];
     readonly Dictionary<AutonomousFactorySpec, ImmutableArray<AutonomousFactoryRecipe>> cachedRecipes = [];
 
     public void Load()
     {
         Dictionary<string, GoodSlotType> goodType = [];
-        Dictionary<AutonomousRecipeSlots, List<AutonomousFactoryRecipe>> slottedRecipes = [];
+        List<AutonomousFactoryRecipe> loaded = [];
 
         foreach (var (r, bp) in GetRecipes())
         {
-            EditableAutonomousRecipeSlots slots = new();
-            if (!CountInputSlots(slots.Inputs, r.Ingredients)
-                || !ClassifyOutputTypes(slots, r.Products)) { continue; }
+            if (!TryCountIngredients(r.Ingredients, out var solids, out var liquids)) { continue; }
+            if (!HasClassifiableProducts(r.Products)) { continue; }
 
             var involvesLiquid = InvolvesLiquid(r.Ingredients, r.Products);
 
@@ -42,28 +41,32 @@ public class AutonomousFactoryRecipeService(
                 powerCount += wp.MaxWorkers * PowerPerWorker;
             }
 
-            slottedRecipes.GetOrAdd(slots, () => []).Add(new(r)
+            loaded.Add(new(r)
             {
                 Power = powerCount,
                 InvolvesLiquid = involvesLiquid,
+                SolidIngredients = solids,
+                LiquidIngredients = liquids,
             });
         }
 
-        RecipesBySlots = slottedRecipes.ToFrozenDictionary(kv => kv.Key, kv => kv.Value.ToImmutableArray());
+        allRecipes = [.. loaded];
 
-        bool CountInputSlots(EditableAutonomousSlots slots, ImmutableArray<GoodAmountSpec> goods)
+        bool TryCountIngredients(ImmutableArray<GoodAmountSpec> ingredients, out int solids, out int liquids)
         {
-            foreach (var g in goods)
+            solids = 0;
+            liquids = 0;
+            foreach (var g in ingredients)
             {
                 if (g.Amount <= 0) { continue; }
 
                 switch (GetSlotType(g.Id))
                 {
                     case GoodSlotType.Belt:
-                        slots.Belts++;
+                        solids++;
                         break;
                     case GoodSlotType.Pipe:
-                        slots.Pipes++;
+                        liquids++;
                         break;
                     case GoodSlotType.Unknown:
                     default:
@@ -71,30 +74,20 @@ public class AutonomousFactoryRecipeService(
                 }
             }
 
-            return slots.Belts > 0 || slots.Pipes > 0;
+            return true;
         }
 
-        bool ClassifyOutputTypes(EditableAutonomousRecipeSlots slots, ImmutableArray<GoodAmountSpec> products)
+        bool HasClassifiableProducts(ImmutableArray<GoodAmountSpec> products)
         {
+            var any = false;
             foreach (var g in products)
             {
                 if (g.Amount <= 0) { continue; }
-
-                switch (GetSlotType(g.Id))
-                {
-                    case GoodSlotType.Belt:
-                        slots.OutputBelt = true;
-                        break;
-                    case GoodSlotType.Pipe:
-                        slots.OutputPipes++;
-                        break;
-                    case GoodSlotType.Unknown:
-                    default:
-                        return false;
-                }
+                if (GetSlotType(g.Id) == GoodSlotType.Unknown) { return false; }
+                any = true;
             }
 
-            return slots.OutputBelt || slots.OutputPipes > 0;
+            return any;
         }
 
         bool InvolvesLiquid(ImmutableArray<GoodAmountSpec> ingredients, ImmutableArray<GoodAmountSpec> products)
@@ -148,59 +141,32 @@ public class AutonomousFactoryRecipeService(
     public ImmutableArray<AutonomousFactoryRecipe> GetRecipeForBuildings(AutonomousFactorySpec spec)
     => cachedRecipes.GetOrAdd(spec, () =>
     {
-        List<AutonomousFactoryRecipe> recipes = [];
-        HashSet<string> seen = [];
-        var accepted = spec.AlsoAccept.IsDefaultOrEmpty
-            ? [spec.Ports]
-            : spec.AlsoAccept.Prepend(spec.Ports);
-
-        foreach (var port in accepted)
+        List<AutonomousFactoryRecipe> fitting = [];
+        foreach (var recipe in allRecipes)
         {
-            foreach (var recipe in GetRecipeForBuildings(new AutonomousBuildingSlots(port.Inputs, port.Outputs)))
-            {
-                if (spec.RequiresLiquidInRecipe && !recipe.InvolvesLiquid) { continue; }
-                if (!seen.Add(recipe.RecipeSpec.Id)) { continue; }
-                recipes.Add(recipe);
-            }
+            if (!Fits(spec, recipe)) { continue; }
+            fitting.Add(recipe);
         }
 
-        return [.. recipes
+        return [.. fitting
             .OrderBy(g => goods.GetGood(g.RecipeSpec.Products[0].Id).DisplayName.Value)
             .ThenBy(g => g.RecipeSpec.Id)];
     });
 
-    IEnumerable<AutonomousFactoryRecipe> GetRecipeForBuildings(AutonomousBuildingSlots slots)
+    static bool Fits(AutonomousFactorySpec spec, AutonomousFactoryRecipe recipe)
     {
-        var hasBeltOutput = slots.Outputs.Belts > 0;
-        var pipeOutputCount = slots.Outputs.Pipes;
-
-        for (var inBelts = 0; inBelts <= slots.Inputs.Belts; inBelts++)
+        if (recipe.SolidIngredients > spec.MaxSolidIngredients) { return false; }
+        if (recipe.LiquidIngredients > spec.MaxLiquidIngredients) { return false; }
+        if (spec.RequiresLiquidInRecipe)
         {
-            for (var inPipes = 0; inPipes <= slots.Inputs.Pipes; inPipes++)
-            {
-                if (inBelts == 0 && inPipes == 0) { continue; }
-
-                for (var outBelt = 0; outBelt <= 1; outBelt++)
-                {
-                    if (outBelt == 1 && !hasBeltOutput) { continue; }
-
-                    for (var outPipes = 0; outPipes <= pipeOutputCount; outPipes++)
-                    {
-                        if (outBelt == 0 && outPipes == 0) { continue; }
-
-                        var key = new AutonomousRecipeSlots(
-                            new(inBelts, inPipes),
-                            new(outBelt == 1, outPipes));
-                        if (!RecipesBySlots.TryGetValue(key, out var recipes)) { continue; }
-
-                        foreach (var recipe in recipes)
-                        {
-                            yield return recipe;
-                        }
-                    }
-                }
-            }
+            if (!recipe.InvolvesLiquid) { return false; }
         }
+        else if (recipe.InvolvesLiquid)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     IEnumerable<RecipeWithBuilding> GetRecipes()

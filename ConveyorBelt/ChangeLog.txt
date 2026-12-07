@@ -2,6 +2,7 @@
 - Moved to a common Lukegistics Group.
 - You can now filter items that are being transferred out of buildings.
 - Settings are now copied when duplicating or using Building Blueprints or Power Copy: Warn when stuck, Smart Splitter and Extract filter.
+- Belt will no longer put items into blocked (paused) buildings.
 - Added support for Advanced Automation (untested, code written by AI based on the author's Agents instructions).
 - Some supports for other mods.
 v11.4.0:

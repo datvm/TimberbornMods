@@ -10,6 +10,12 @@ public record AutonomousFactorySpec : ComponentSpec
 
     [Serialize]
     public bool RequiresLiquidInRecipe { get; init; }
+
+    [Serialize]
+    public int MaxSolidIngredients { get; init; }
+
+    [Serialize]
+    public int MaxLiquidIngredients { get; init; }
 }
 
 public record AutonomousFactoryPortsSpec : ComponentSpec

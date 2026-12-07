@@ -12,16 +12,13 @@ public class MConfigs : BaseModdableTimberbornAttributeConfiguration, IHarmonyPa
         configurator.MultiBind<TemplateModule>().ToProvider<AutonomousFactoryTemplateModule>().AsSingleton();
     }
 
-    class AutonomousFactoryTemplateModule(
-        AutonomousFactoryInputInventoryInitializer input,
-        AutonomousFactoryOutputInventoryInitializer output
-    ) : IProvider<TemplateModule>
+    class AutonomousFactoryTemplateModule(AutonomousFactoryInventoryInitializer inventory)
+        : IProvider<TemplateModule>
     {
         public TemplateModule Get()
         {
             var builder = new TemplateModule.Builder();
-            builder.AddDedicatedDecorator(input);
-            builder.AddDedicatedDecorator(output);
+            builder.AddDedicatedDecorator(inventory);
             builder.AddDecorator<AutonomousFactoryAnimator, ParticlesCache>();
             return builder.Build();
         }

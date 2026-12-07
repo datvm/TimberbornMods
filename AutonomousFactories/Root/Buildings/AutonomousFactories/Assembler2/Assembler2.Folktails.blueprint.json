@@ -4,15 +4,19 @@
     "LoopingSoundName": "",
     "BuildingCost": [
       {
-        "Id": "Log",
-        "Amount": 30
+        "Id": "TreatedPlank",
+        "Amount": 200
       },
       {
         "Id": "Gear",
-        "Amount": 20
+        "Amount": 80
+      },
+      {
+        "Id": "MetalBlock",
+        "Amount": 60
       }
     ],
-    "ScienceCost": 200,
+    "ScienceCost": 2400,
     "PlaceFinished": false,
     "FinishableWithBeaversOnSite": false,
     "DrawRangeBoundsOnIt": false
@@ -33,7 +37,7 @@
   },
   "BlockObjectSpec": {
     "Size": {
-      "X": 2,
+      "X": 3,
       "Y": 3,
       "Z": 3
     },
@@ -81,6 +85,55 @@
         "Underground": false
       },
       {
+        "MatterBelow": "GroundOrStackable",
+        "Occupations": "Bottom, Top, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "GroundOrStackable",
+        "Occupations": "Bottom, Top, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "GroundOrStackable",
+        "Occupations": "Bottom, Top, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "All",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
         "MatterBelow": "Any",
         "Occupations": "All",
         "Stackable": "None",
@@ -117,7 +170,21 @@
       },
       {
         "MatterBelow": "Any",
-        "Occupations": "All",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "Floor, Bottom, Corners, Path, Middle",
         "Stackable": "None",
         "OccupyAllBelow": false,
         "Underground": false
@@ -202,7 +269,7 @@
   "MechanicalBuildingSpec": {},
   "MechanicalNodeSpec": {
     "PowerOutput": 0,
-    "PowerInput": 500,
+    "PowerInput": 1200,
     "IsShaft": false
   },
   "MechanicalConnectorTargetSpec": {},
@@ -220,6 +287,15 @@
       {
         "Coordinates": {
           "X": 1,
+          "Y": 0,
+          "Z": 0
+        },
+        "Directions": "Bottom, Down",
+        "ReverseRotation": false
+      },
+      {
+        "Coordinates": {
+          "X": 2,
           "Y": 0,
           "Z": 0
         },
@@ -241,6 +317,15 @@
           "Y": 1,
           "Z": 0
         },
+        "Directions": "Bottom",
+        "ReverseRotation": false
+      },
+      {
+        "Coordinates": {
+          "X": 2,
+          "Y": 1,
+          "Z": 0
+        },
         "Directions": "Bottom, Right",
         "ReverseRotation": false
       },
@@ -259,6 +344,15 @@
           "Y": 2,
           "Z": 0
         },
+        "Directions": "Bottom, Up",
+        "ReverseRotation": false
+      },
+      {
+        "Coordinates": {
+          "X": 2,
+          "Y": 2,
+          "Z": 0
+        },
         "Directions": "Bottom, Up, Right",
         "ReverseRotation": false
       }
@@ -273,15 +367,17 @@
   "AutonomousFactorySpec": {
     "Ports": {
       "Inputs": {
-        "Belt": 2,
+        "Belt": 3,
         "Pipe": 0
       },
       "Outputs": {
-        "Belt": 2,
+        "Belt": 3,
         "Pipe": 0
       }
     },
-    "RequiresLiquidInRecipe": false
+    "RequiresLiquidInRecipe": false,
+    "MaxSolidIngredients": 3,
+    "MaxLiquidIngredients": 0
   },
   "AutonomousFactoryAnimatorSpec": {
     "AttachmentIds": [
@@ -295,9 +391,9 @@
         "Prefab": "Buildings/Metal/Smelter/SmelterSmoke",
         "Parent": "#Finished",
         "Position": {
-          "X": 1,
-          "Y": 2.55,
-          "Z": 2.591
+          "X": 0.65,
+          "Y": 2.15,
+          "Z": 2.40
         },
         "Rotation": {
           "X": 0,
@@ -322,14 +418,50 @@
         "BoxColliders": [
           {
             "Center": {
-              "X": 1.0,
-              "Y": 1.45,
+              "X": 1.5,
+              "Y": 0.5,
               "Z": 1.5
             },
             "Size": {
-              "X": 2,
-              "Y": 2.9,
-              "Z": 3
+              "X": 3.0,
+              "Y": 1.0,
+              "Z": 3.0
+            }
+          },
+          {
+            "Center": {
+              "X": 1.7,
+              "Y": 1.4,
+              "Z": 1.3
+            },
+            "Size": {
+              "X": 2.6,
+              "Y": 0.8,
+              "Z": 2.6
+            }
+          },
+          {
+            "Center": {
+              "X": 2.0,
+              "Y": 1.8,
+              "Z": 1.6
+            },
+            "Size": {
+              "X": 1.8,
+              "Y": 0.6,
+              "Z": 2.2
+            }
+          },
+          {
+            "Center": {
+              "X": 0.7,
+              "Y": 1.6,
+              "Z": 2.4
+            },
+            "Size": {
+              "X": 0.6,
+              "Y": 1.2,
+              "Z": 0.6
             }
           }
         ],
@@ -339,9 +471,6 @@
     },
     "#Unfinished": {
       "Children": {
-        "ConstructionBase2x3#nested": {
-          "BlueprintPath": "ConstructionBases/ConstructionBase2x3/ConstructionBase2x3.blueprint"
-        },
         "ConstructionStage0": {
           "TimbermeshSpec": {
             "Model": "Buildings/AutonomousFactories/Assembler2/Assembler2.Folktails.ConstructionStage0.Model"
@@ -350,12 +479,12 @@
             "BoxColliders": [
               {
                 "Center": {
-                  "X": 1.0,
+                  "X": 1.5,
                   "Y": 0.575,
                   "Z": 1.5
                 },
                 "Size": {
-                  "X": 2,
+                  "X": 3,
                   "Y": 1.15,
                   "Z": 3
                 }
@@ -364,6 +493,9 @@
             "SphereColliders": [],
             "CapsuleColliders": []
           }
+        },
+        "ConstructionBase3x3#nested": {
+          "BlueprintPath": "ConstructionBases/ConstructionBase3x3/ConstructionBase3x3.blueprint"
         }
       }
     }
@@ -385,6 +517,14 @@
           "Z": 0
         },
         "Directions": "Down"
+      },
+      {
+        "Coordinates": {
+          "X": 2,
+          "Y": 0,
+          "Z": 0
+        },
+        "Directions": "Down"
       }
     ],
     "Outputs": [
@@ -399,6 +539,14 @@
       {
         "Coordinates": {
           "X": 1,
+          "Y": 2,
+          "Z": 0
+        },
+        "Directions": "Up"
+      },
+      {
+        "Coordinates": {
+          "X": 2,
           "Y": 2,
           "Z": 0
         },
@@ -428,6 +576,15 @@
       },
       {
         "Coordinates": {
+          "X": 2,
+          "Y": 0,
+          "Z": 0
+        },
+        "Directions": "Down",
+        "Input": true
+      },
+      {
+        "Coordinates": {
           "X": 0,
           "Y": 2,
           "Z": 0
@@ -438,6 +595,15 @@
       {
         "Coordinates": {
           "X": 1,
+          "Y": 2,
+          "Z": 0
+        },
+        "Directions": "Up",
+        "Input": false
+      },
+      {
+        "Coordinates": {
+          "X": 2,
           "Y": 2,
           "Z": 0
         },

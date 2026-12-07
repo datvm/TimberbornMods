@@ -45,14 +45,14 @@ public class AutonomousFactoryProcessor(AutonomousFactoryService service)
         started = true;
         if (factory.IsFinished)
         {
-            factory.OpenInventories();
+            factory.OpenInventory();
             EnableComponent();
         }
     }
 
     public void OnEnterFinishedState()
     {
-        factory.OpenInventories();
+        factory.OpenInventory();
         if (started) { EnableComponent(); }
     }
 

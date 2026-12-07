@@ -2,19 +2,19 @@ namespace AutonomousFactories.Components;
 
 // One building has several ports. Illuminator stores a single color for the
 // whole entity, and these factories have no workplace for it to read.
-// Each hole keeps the District Center glass and gets _LightingColor for its
-// own port. The values stay at or below the given tints so the white lighting
-// map does not blow the panel out.
+// Each hole keeps WindowsAtlas glass and gets the workplace-door colors:
+// Default (beaver) yellow on inputs, Bot blue on outputs.
 [AddTemplateModule2(typeof(AutonomousFactorySpec))]
 public class AutonomousFactoryPortGlass(MaterialLightingEnabler lighting)
-    : BaseComponent, IAwakableComponent, IInitializableEntity, IInitializablePreview, IDeletableEntity
+    : BaseComponent, IAwakableComponent, IInitializableEntity, IInitializablePreview,
+        IDeletableEntity, IFinishedStateListener
 {
     static readonly int LightingColorId = Shader.PropertyToID("_LightingColor");
 
-    static readonly Color BeltInput = new(0.75f, 0.58f, 0.25f, 1f);
-    static readonly Color BeltOutput = new(0.55f, 0.22f, 0.06f, 1f);
-    static readonly Color PipeInput = new(0.42f, 0.62f, 0.75f, 1f);
-    static readonly Color PipeOutput = new(0.16f, 0.28f, 0.52f, 1f);
+    // IlluminationColor.Default — beaver workplace door
+    static readonly Color PortInput = new(0.8509804f, 0.490196079f, 0.1254902f, 1f);
+    // IlluminationColor.Bot — bot workplace door
+    static readonly Color PortOutput = new(0.160784319f, 0.5882353f, 0.8f, 1f);
 
     BuildingModel? buildingModel;
     AutonomousFactoryMarkerPortsSpec? ports;
@@ -38,6 +38,14 @@ public class AutonomousFactoryPortGlass(MaterialLightingEnabler lighting)
     public void InitializePreview() => Tint();
 
     public void InitializeEntity() => Tint();
+
+    public void OnEnterFinishedState()
+    {
+        tinted = false;
+        Tint();
+    }
+
+    public void OnExitFinishedState() => Release();
 
     public void DeleteEntity() => Release();
 
@@ -65,6 +73,12 @@ public class AutonomousFactoryPortGlass(MaterialLightingEnabler lighting)
 
     void TintRenderer(MeshRenderer renderer, List<GlassPort> faces)
     {
+        // Belt/pipe covers only. Hull or #Pane.* WindowsAtlas stays default.
+        if (!renderer.gameObject.name.StartsWith("#Cover"))
+        {
+            return;
+        }
+
         var filter = renderer.GetComponent<MeshFilter>();
         if (!filter || !filter.sharedMesh)
         {
@@ -119,6 +133,7 @@ public class AutonomousFactoryPortGlass(MaterialLightingEnabler lighting)
         }
 
         var glass = shared[window];
+        List<Material> added = [];
         for (var i = 0; i < buckets.Length; i++)
         {
             if (buckets[i].Count == 0)
@@ -130,6 +145,7 @@ public class AutonomousFactoryPortGlass(MaterialLightingEnabler lighting)
             var material = new Material(glass);
             material.SetColor(LightingColorId, faces[i].Color);
             createdMaterials.Add(material);
+            added.Add(material);
             materials[slot] = material;
             slot++;
         }
@@ -139,6 +155,13 @@ public class AutonomousFactoryPortGlass(MaterialLightingEnabler lighting)
         renderer.sharedMaterials = materials;
         createdMeshes.Add(mesh);
         lighting.EnableLighting(renderer.gameObject, 1f);
+        if (TryGetComponent<EntityMaterials>(out var entityMaterials))
+        {
+            foreach (var material in added)
+            {
+                entityMaterials.AddMaterial(renderer.transform, material);
+            }
+        }
     }
 
     static List<int>[] Buckets(UnityEngine.Mesh mesh, int window, List<GlassPort> faces)
@@ -215,22 +238,12 @@ public class AutonomousFactoryPortGlass(MaterialLightingEnabler lighting)
 
     static Color ColorFor(bool pipe, bool input)
     {
-        if (pipe)
-        {
-            if (input)
-            {
-                return PipeInput;
-            }
-
-            return PipeOutput;
-        }
-
         if (input)
         {
-            return BeltInput;
+            return PortInput;
         }
 
-        return BeltOutput;
+        return PortOutput;
     }
 
     static int WindowSlot(Material[] materials)

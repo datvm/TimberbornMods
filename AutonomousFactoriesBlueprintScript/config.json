@@ -5,17 +5,21 @@
                 "BuildingCost": [
                     {
                         "Id": "Log",
-                        "Amount": 20
+                        "Amount": 100
                     },
                     {
                         "Id": "Gear",
-                        "Amount": 10
+                        "Amount": 50
+                    },
+                    {
+                        "Id": "MetalBlock",
+                        "Amount": 40
                     }
                 ],
-                "ScienceCost": 100
+                "ScienceCost": 1200
             },
             "MechanicalNodeSpec": {
-                "PowerInput": 500
+                "PowerInput": 600
             },
             "PlaceableBlockObjectSpec": {
                 "ToolGroupId": "AutonomousFactories",
@@ -24,7 +28,7 @@
             "AutonomousFactorySpec": {
                 "Ports": {
                     "Inputs": {
-                        "Belt": 1,
+                        "Belt": 2,
                         "Pipe": 0
                     },
                     "Outputs": {
@@ -32,7 +36,9 @@
                         "Pipe": 0
                     }
                 },
-                "RequiresLiquidInRecipe": false
+                "RequiresLiquidInRecipe": false,
+                "MaxSolidIngredients": 2,
+                "MaxLiquidIngredients": 0
             },
             "BuildingBeltTargetPortsSpec": {
                 "Inputs": [
@@ -80,18 +86,22 @@
             "BuildingSpec": {
                 "BuildingCost": [
                     {
-                        "Id": "Log",
-                        "Amount": 30
+                        "Id": "TreatedPlank",
+                        "Amount": 200
                     },
                     {
                         "Id": "Gear",
-                        "Amount": 20
+                        "Amount": 80
+                    },
+                    {
+                        "Id": "MetalBlock",
+                        "Amount": 60
                     }
                 ],
-                "ScienceCost": 200
+                "ScienceCost": 2400
             },
             "MechanicalNodeSpec": {
-                "PowerInput": 500
+                "PowerInput": 1200
             },
             "PlaceableBlockObjectSpec": {
                 "ToolGroupId": "AutonomousFactories",
@@ -100,15 +110,17 @@
             "AutonomousFactorySpec": {
                 "Ports": {
                     "Inputs": {
-                        "Belt": 2,
+                        "Belt": 3,
                         "Pipe": 0
                     },
                     "Outputs": {
-                        "Belt": 2,
+                        "Belt": 3,
                         "Pipe": 0
                     }
                 },
-                "RequiresLiquidInRecipe": false
+                "RequiresLiquidInRecipe": false,
+                "MaxSolidIngredients": 3,
+                "MaxLiquidIngredients": 0
             },
             "BuildingBeltTargetPortsSpec": {
                 "Inputs": [
@@ -123,6 +135,14 @@
                     {
                         "Coordinates": {
                             "X": 1,
+                            "Y": 0,
+                            "Z": 0
+                        },
+                        "Directions": "Down"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 2,
                             "Y": 0,
                             "Z": 0
                         },
@@ -145,6 +165,14 @@
                             "Z": 0
                         },
                         "Directions": "Up"
+                    },
+                    {
+                        "Coordinates": {
+                            "X": 2,
+                            "Y": 2,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
                     }
                 ]
             },
@@ -156,22 +184,22 @@
             "BuildingSpec": {
                 "BuildingCost": [
                     {
-                        "Id": "Log",
-                        "Amount": 50
+                        "Id": "TreatedPlank",
+                        "Amount": 250
                     },
                     {
                         "Id": "Gear",
-                        "Amount": 35
+                        "Amount": 160
                     },
                     {
                         "Id": "MetalBlock",
-                        "Amount": 10
+                        "Amount": 120
                     }
                 ],
-                "ScienceCost": 350
+                "ScienceCost": 4800
             },
             "MechanicalNodeSpec": {
-                "PowerInput": 500
+                "PowerInput": 2400
             },
             "PlaceableBlockObjectSpec": {
                 "ToolGroupId": "AutonomousFactories",
@@ -188,7 +216,9 @@
                         "Pipe": 0
                     }
                 },
-                "RequiresLiquidInRecipe": false
+                "RequiresLiquidInRecipe": false,
+                "MaxSolidIngredients": 4,
+                "MaxLiquidIngredients": 0
             },
             "BuildingBeltTargetPortsSpec": {
                 "Inputs": [
@@ -269,17 +299,21 @@
                 "BuildingCost": [
                     {
                         "Id": "Plank",
-                        "Amount": 20
+                        "Amount": 100
                     },
                     {
                         "Id": "Gear",
-                        "Amount": 15
+                        "Amount": 50
+                    },
+                    {
+                        "Id": "MetalBlock",
+                        "Amount": 40
                     }
                 ],
-                "ScienceCost": 200
+                "ScienceCost": 1200
             },
             "MechanicalNodeSpec": {
-                "PowerInput": 500
+                "PowerInput": 600
             },
             "PlaceableBlockObjectSpec": {
                 "ToolGroupId": "AutonomousFactories",
@@ -296,7 +330,9 @@
                         "Pipe": 2
                     }
                 },
-                "RequiresLiquidInRecipe": true
+                "RequiresLiquidInRecipe": true,
+                "MaxSolidIngredients": 1,
+                "MaxLiquidIngredients": 2
             },
             "BuildingBeltTargetPortsSpec": {
                 "Inputs": [
@@ -365,22 +401,22 @@
             "BuildingSpec": {
                 "BuildingCost": [
                     {
-                        "Id": "Plank",
-                        "Amount": 40
+                        "Id": "TreatedPlank",
+                        "Amount": 250
                     },
                     {
                         "Id": "Gear",
-                        "Amount": 30
+                        "Amount": 160
                     },
                     {
                         "Id": "MetalBlock",
-                        "Amount": 10
+                        "Amount": 120
                     }
                 ],
-                "ScienceCost": 400
+                "ScienceCost": 4800
             },
             "MechanicalNodeSpec": {
-                "PowerInput": 500
+                "PowerInput": 2400
             },
             "PlaceableBlockObjectSpec": {
                 "ToolGroupId": "AutonomousFactories",
@@ -393,11 +429,13 @@
                         "Pipe": 2
                     },
                     "Outputs": {
-                        "Belt": 1,
-                        "Pipe": 3
+                        "Belt": 2,
+                        "Pipe": 2
                     }
                 },
-                "RequiresLiquidInRecipe": false
+                "RequiresLiquidInRecipe": true,
+                "MaxSolidIngredients": 2,
+                "MaxLiquidIngredients": 2
             },
             "BuildingBeltTargetPortsSpec": {
                 "Inputs": [
@@ -421,8 +459,16 @@
                 "Outputs": [
                     {
                         "Coordinates": {
+                            "X": 0,
+                            "Y": 3,
+                            "Z": 0
+                        },
+                        "Directions": "Up"
+                    },
+                    {
+                        "Coordinates": {
                             "X": 1,
-                            "Y": 2,
+                            "Y": 3,
                             "Z": 0
                         },
                         "Directions": "Up"
@@ -451,17 +497,8 @@
                     },
                     {
                         "Coordinates": {
-                            "X": 0,
-                            "Y": 2,
-                            "Z": 0
-                        },
-                        "Directions": "Up",
-                        "State": "OpenOut"
-                    },
-                    {
-                        "Coordinates": {
                             "X": 2,
-                            "Y": 2,
+                            "Y": 3,
                             "Z": 0
                         },
                         "Directions": "Up",
@@ -470,7 +507,7 @@
                     {
                         "Coordinates": {
                             "X": 3,
-                            "Y": 2,
+                            "Y": 3,
                             "Z": 0
                         },
                         "Directions": "Up",

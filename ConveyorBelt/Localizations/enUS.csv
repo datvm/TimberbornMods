@@ -109,9 +109,11 @@ LV.CBlt.Overflow,"Overflow only",
 LV.CBlt.Left,"Left",
 LV.CBlt.Center,"Center",
 LV.CBlt.Right,"Right",
-LV.CBlt.ModUpdate115000,"- You can now filter items that are being transferred out of buildings.
+LV.CBlt.ModUpdate115000,"- Moved to a common Lukegistics Group.
+- You can now filter items that are being transferred out of buildings.
 - Settings are now copied when duplicating or using Building Blueprints or Power Copy: Warn when stuck, Smart Splitter and Extract filter.
-- Added support for Advanced Automation (untested, code written by AI based on AA author's Agents instructions).
+- Belt will no longer put items into blocked (paused) buildings.
+- Added support for Advanced Automation (untested, code written by AI based on the author's Agents instructions).
 - Some supports for other mods.",
 Name_BeltArrowFragment,"[DO_NOT_COLLAPSE]",
 Name_BeltFragment,"Conveyor Belt",

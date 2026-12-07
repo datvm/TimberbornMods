@@ -5,14 +5,18 @@
     "BuildingCost": [
       {
         "Id": "Log",
-        "Amount": 20
+        "Amount": 100
       },
       {
         "Id": "Gear",
-        "Amount": 10
+        "Amount": 50
+      },
+      {
+        "Id": "MetalBlock",
+        "Amount": 40
       }
     ],
-    "ScienceCost": 100,
+    "ScienceCost": 1200,
     "PlaceFinished": false,
     "FinishableWithBeaversOnSite": false,
     "DrawRangeBoundsOnIt": false
@@ -202,7 +206,7 @@
   "MechanicalBuildingSpec": {},
   "MechanicalNodeSpec": {
     "PowerOutput": 0,
-    "PowerInput": 500,
+    "PowerInput": 600,
     "IsShaft": false
   },
   "MechanicalConnectorTargetSpec": {},
@@ -273,7 +277,7 @@
   "AutonomousFactorySpec": {
     "Ports": {
       "Inputs": {
-        "Belt": 1,
+        "Belt": 2,
         "Pipe": 0
       },
       "Outputs": {
@@ -281,11 +285,14 @@
         "Pipe": 0
       }
     },
-    "RequiresLiquidInRecipe": false
+    "RequiresLiquidInRecipe": false,
+    "MaxSolidIngredients": 2,
+    "MaxLiquidIngredients": 0
   },
   "AutonomousFactoryAnimatorSpec": {
     "AttachmentIds": [
-      "Smoke"
+      "Smoke",
+      "Smoke2"
     ]
   },
   "TemplateAttachmentsSpec": {
@@ -295,9 +302,30 @@
         "Prefab": "Buildings/Metal/Smelter/SmelterSmoke",
         "Parent": "#Finished",
         "Position": {
-          "X": 1,
-          "Y": 2.55,
-          "Z": 2.591
+          "X": 1.0,
+          "Y": 2.20,
+          "Z": 2.79
+        },
+        "Rotation": {
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "X": 1.6,
+          "Y": 1.6,
+          "Z": 1.6
+        },
+        "CreateInstantly": true
+      },
+      {
+        "AttachmentId": "Smoke2",
+        "Prefab": "Buildings/Metal/Smelter/SmelterSmoke",
+        "Parent": "#Finished",
+        "Position": {
+          "X": 1.0,
+          "Y": 2.20,
+          "Z": 0.57
         },
         "Rotation": {
           "X": 0,
@@ -323,13 +351,37 @@
           {
             "Center": {
               "X": 1.0,
-              "Y": 1.45,
+              "Y": 0.5,
               "Z": 1.5
             },
             "Size": {
-              "X": 2,
-              "Y": 2.9,
-              "Z": 3
+              "X": 2.0,
+              "Y": 1.0,
+              "Z": 3.0
+            }
+          },
+          {
+            "Center": {
+              "X": 1.0,
+              "Y": 1.4,
+              "Z": 1.5
+            },
+            "Size": {
+              "X": 1.6,
+              "Y": 0.8,
+              "Z": 3.0
+            }
+          },
+          {
+            "Center": {
+              "X": 1.0,
+              "Y": 2.0,
+              "Z": 1.7
+            },
+            "Size": {
+              "X": 0.6,
+              "Y": 0.7,
+              "Z": 2.4
             }
           }
         ],

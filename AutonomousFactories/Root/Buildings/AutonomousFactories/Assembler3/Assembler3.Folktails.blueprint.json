@@ -4,19 +4,19 @@
     "LoopingSoundName": "",
     "BuildingCost": [
       {
-        "Id": "Log",
-        "Amount": 50
+        "Id": "TreatedPlank",
+        "Amount": 250
       },
       {
         "Id": "Gear",
-        "Amount": 35
+        "Amount": 160
       },
       {
         "Id": "MetalBlock",
-        "Amount": 10
+        "Amount": 120
       }
     ],
-    "ScienceCost": 350,
+    "ScienceCost": 4800,
     "PlaceFinished": false,
     "FinishableWithBeaversOnSite": false,
     "DrawRangeBoundsOnIt": false
@@ -416,7 +416,7 @@
   "MechanicalBuildingSpec": {},
   "MechanicalNodeSpec": {
     "PowerOutput": 0,
-    "PowerInput": 500,
+    "PowerInput": 2400,
     "IsShaft": false
   },
   "MechanicalConnectorTargetSpec": {},
@@ -585,7 +585,9 @@
         "Pipe": 0
       }
     },
-    "RequiresLiquidInRecipe": false
+    "RequiresLiquidInRecipe": false,
+    "MaxSolidIngredients": 4,
+    "MaxLiquidIngredients": 0
   },
   "AutonomousFactoryAnimatorSpec": {
     "AttachmentIds": [
@@ -600,9 +602,9 @@
         "Prefab": "Buildings/Metal/Smelter/SmelterSmoke",
         "Parent": "#Finished",
         "Position": {
-          "X": 1,
-          "Y": 2.55,
-          "Z": 3.454
+          "X": 3.0,
+          "Y": 2.15,
+          "Z": 0.5
         },
         "Rotation": {
           "X": 0,
@@ -610,9 +612,9 @@
           "Z": 0
         },
         "Scale": {
-          "X": 2.0,
-          "Y": 2.0,
-          "Z": 2.0
+          "X": 1.6,
+          "Y": 1.6,
+          "Z": 1.6
         },
         "CreateInstantly": true
       },
@@ -621,9 +623,9 @@
         "Prefab": "Buildings/Metal/Smelter/SmelterSmoke",
         "Parent": "#Finished",
         "Position": {
-          "X": 3,
-          "Y": 2.55,
-          "Z": 3.454
+          "X": 1.0,
+          "Y": 2.15,
+          "Z": 0.5
         },
         "Rotation": {
           "X": 0,
@@ -631,9 +633,9 @@
           "Z": 0
         },
         "Scale": {
-          "X": 2.0,
-          "Y": 2.0,
-          "Z": 2.0
+          "X": 1.6,
+          "Y": 1.6,
+          "Z": 1.6
         },
         "CreateInstantly": true
       }
@@ -649,13 +651,49 @@
           {
             "Center": {
               "X": 2.0,
-              "Y": 1.45,
+              "Y": 0.6,
               "Z": 2.0
             },
             "Size": {
-              "X": 4,
-              "Y": 2.9,
-              "Z": 4
+              "X": 4.0,
+              "Y": 1.2,
+              "Z": 4.0
+            }
+          },
+          {
+            "Center": {
+              "X": 1.9,
+              "Y": 1.5,
+              "Z": 2.5
+            },
+            "Size": {
+              "X": 3.8,
+              "Y": 0.8,
+              "Z": 3.0
+            }
+          },
+          {
+            "Center": {
+              "X": 1.0,
+              "Y": 1.6,
+              "Z": 0.5
+            },
+            "Size": {
+              "X": 0.6,
+              "Y": 1.1,
+              "Z": 0.6
+            }
+          },
+          {
+            "Center": {
+              "X": 3.0,
+              "Y": 1.6,
+              "Z": 0.5
+            },
+            "Size": {
+              "X": 0.6,
+              "Y": 1.1,
+              "Z": 0.6
             }
           }
         ],
@@ -665,9 +703,6 @@
     },
     "#Unfinished": {
       "Children": {
-        "ConstructionBase4x4WithoutCorners#nested": {
-          "BlueprintPath": "ConstructionBases/ConstructionBase4x4WithoutCorners/ConstructionBase4x4WithoutCorners.blueprint"
-        },
         "ConstructionStage0": {
           "TimbermeshSpec": {
             "Model": "Buildings/AutonomousFactories/Assembler3/Assembler3.Folktails.ConstructionStage0.Model"
@@ -690,6 +725,9 @@
             "SphereColliders": [],
             "CapsuleColliders": []
           }
+        },
+        "ConstructionBase4x4WithoutCorners#nested": {
+          "BlueprintPath": "ConstructionBases/ConstructionBase4x4WithoutCorners/ConstructionBase4x4WithoutCorners.blueprint"
         }
       }
     }

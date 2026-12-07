@@ -4,10 +4,15 @@
 public class BuildingBeltTarget(BeltGoodService goods, IBlockService blocks) : BaseComponent, IBeltConnectionProvider, IAwakableComponent
 {
     BlockObject block = null!;
+    BlockableObject? blockable;
 
     public int Priority => BeltConnectionPriority.Building;
 
-    public void Awake() => block = GetComponent<BlockObject>();
+    public void Awake()
+    {
+        block = GetComponent<BlockObject>();
+        blockable = this.GetComponentOrNull<BlockableObject>();
+    }
 
     public bool TryProvide(BeltApproach approach, SimBelt? upstream, out ISimLink link)
     {
@@ -46,7 +51,7 @@ public class BuildingBeltTarget(BeltGoodService goods, IBlockService blocks) : B
             filter = FilterAt(approach.From);
         }
 
-        link = new InventoryConnection(block, inventories, goods, filter);
+        link = new InventoryConnection(block, blockable, inventories, goods, filter);
         return true;
     }
 

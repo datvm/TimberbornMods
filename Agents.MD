@@ -120,57 +120,17 @@ Timberborn grid coordinates use **X/Y for the horizontal plane and Z for vertica
 
 ## Timbermesh models (read / edit)
 
-Two flows. Use **Flow 1 (Blender)** unless **Flow 2 (JSON)** is actually needed.
+Edit **JSON dump / pack**. Blender is **look only**. Do not change mesh in Blender (`execute_blender_code` join / boolean / bmesh / bpy ops). Assembler Mk I showed why: Blender glb import, join, and homemade cubes replaced mill faces, stretched UVs, inverted winding, dropped the mill wheel, and crashed on `.001` material names. Dump/pack keeps original verts, UVs, and winding.
 
 **Folktails first.** Unless the user explicitly asks for Iron Teeth (or both factions), only edit Folktails models. Do the Iron Teeth pass later, after the Folktails model is approved.
 
 Game Resources path: `D:\Personal\Mods\Timberborn\V1Data\ExportedProject\Assets\Resources`.
 
-### Flow 1: Blender (default)
+Follow `.cursor/skills/timbermesh-json/SKILL.md` for dump, edit, UV, pack. Follow `.cursor/skills/blender/SKILL.md` only to import a preview glb and `look`.
 
-Follow `.cursor/skills/blender/SKILL.md`. Drive the open Blender through the `user-blender` MCP. Do not click the Blender window. Do not parse the `.timbermesh` binary.
+**Materials.** Timberborn looks up materials by exact name (`BaseWood_Brown.Folktails`, `WindowsAtlas.Folktails`, `IrregularPlanks_Brown.Folktails`, `BaseMetal.Folktails`, …). Never write a name that ends in `.\d+` (Blender’s `.001` suffix). That crashes the game (`ArgumentException: Material BaseWood_Brown.Folktails.010 not found in repository.`). Do not invent new material names.
 
-Use this flow for reading or editing mesh shape, placement, gaps, roofs, doors, and anything you need to see.
-
-Judge the texture with `look` and `shading: material` (Material Preview). Do not unwrap. A clipped face is still a wrong uv rectangle. The fix is to copy the UV from a face that already looks right.
-
-### Flow 2: JSON dump / pack (only when needed)
-
-Use this flow only when Blender is not connected, or the edit is a small structural change that does not need a viewport (rename, reparent, swap a material name). Starting here for shape, gaps, or placement is the slow path.
-
-Working directory: **`D:\Temp\TimbermeshModel`**. Use the installed `tmesh2glb`. It does not have the Debug override. `dotnet run` on `Timbermesh2Blender` is only for when that tool is missing, and then `-c Release` is required: the Debug build replaces the arguments with a hardcoded Forester path.
-
-```powershell
-tmesh2glb dump -i <model-or-folder> -o D:\Temp\TimbermeshModel -f
-# Edit the produced *.timbermesh.json
-tmesh2glb pack -i D:\Temp\TimbermeshModel\<name>.timbermesh.json -o D:\Temp\TimbermeshModel -f
-```
-
-- Default dump keeps vertex attributes as **base64** (lossless). Use `--decode-vertices` only when you need numeric position, normal, or uv arrays.
-- Preview with `tmesh2glb glb -i ... -r <Resources> -o D:\Temp\TimbermeshModel -f`.
-
-#### UV mapping (this flow only)
-
-This recipe is for the JSON flow, where you cannot see the packed texture. Flow 1 judges the face in Blender instead.
-
-A generated building that looks clipped has a bad `uv0` rectangle. The face shows a chopped mix: part of a board, a blank pale patch, a hole, a metal trim cut in half. A pale or white face is the same bug. It is the empty corner of the picture, or another material left on a made-up rectangle. Fix every material on the model, not only the one that looked worst.
-
-The material's picture is a collage of many separate pictures in one square. `uv0` picks a spot in that square. `(0,0)` is one corner of the whole square. `(1,1)` is the opposite corner. A face set to `(0,0)`–`(1,1)` stretches the entire collage across that one face.
-
-Two fixes that still look clipped:
-
-- Any rectangle you invent, even one that sits inside the square. On the belt, a wide patch of the wood picture removed the hole and still cut the grain off at the edge of the face. The metal bar was left on a homemade patch and stayed a pale clipped plate.
-- Shrinking the coordinates yourself for the faction atlas. The game already does `uv * UVScale + UVOffset` in `AutoAtlasingPrefabOptimizer`. Write coordinates against the original picture.
-
-What works is one vanilla face's rectangle, copied unchanged, per face:
-
-- Dump a vanilla mesh that uses the same material with `--decode-vertices`. Read one face's `uv0` and use that exact box.
-- Wood (`BaseWood_*`, both factions): `Platform.Full.Folktails` on `BaseWood_Brown.Folktails`. One board is `u 0.7504–0.8128`, `v 0.5001–0.8753`. The next boards on that platform are the same height, stepped across in `u` (`0.8129–0.8753`, `0.8754–0.9378`, `0.9379–0.998`).
-- Metal (`BaseMetal.Folktails`): `MetalPlatform3x3.Full.Folktails`. The repeated small plate is `u 0.595–0.656`, `v 0.008–0.242`.
-- One face, one rectangle. A wider surface is several faces, each with the next vanilla rectangle. The platform top is a row of boards, not one face covering many boards.
-- Stay on the copied numbers. `0.5001` instead of `0.5000` is already in them so the face does not pick up the neighbor.
-
-Before packing, dump with `--decode-vertices` and check every material. A triangle whose `uv0` runs `0–1`, or whose box is larger than the vanilla face you copied, is still clipped.
+**Backface culling.** The game only draws the front of a triangle. Keep dump winding; vanilla Lumber Mill `+X` outer boards have `n.x = +1`. When looking in Blender, turn `show_backface_culling` on so a missing wall shows in the viewport instead of only in-game.
 
 ## Buildings (Folktails first)
 
