@@ -1,8 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<OutputModFolderName>AutonomousFactories</OutputModFolderName>
+		<OptionalForModId>ModdableRecipes</OptionalForModId>
+	</PropertyGroup>
+
+	<Import Project="../Targets/Common.targets" />
+	<Import Project="../Targets/CommonModdableTimberborn.targets" />
+	<Import Project="../Targets/CommonModdableRecipes.targets" />
+
+	<ItemGroup>
+		<Using Include="AutonomousFactories.Components" />
+		<Using Include="AutonomousFactories.Services" />
+		<!-- Don't use *.dll or it will refer to the optional DLL itself -->
+		<Reference Include="$(GameModsFolder)AutonomousFactories\$(TimberbornVersion)\**\AutonomousFactories.dll" Private="False" />
+	</ItemGroup>
 
 </Project>

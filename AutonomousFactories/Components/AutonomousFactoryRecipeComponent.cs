@@ -43,7 +43,7 @@ public class AutonomousFactoryRecipeComponent(AutonomousFactoryService service)
     public void Select(string? id)
     {
         AutonomousFactoryRecipe? next = null;
-        if (id is { Length: > 0 })
+        if (id is { Length: > 0 } && !service.IsRecipeLocked(id))
         {
             foreach (var recipe in Recipes)
             {

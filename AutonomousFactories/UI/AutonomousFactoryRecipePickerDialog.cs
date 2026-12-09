@@ -51,7 +51,7 @@ public class AutonomousFactoryRecipePickerDialog(
             var isLocked = recipeService.IsRecipeLocked(id);
             if (isLocked)
             {
-                row.AddLabel(t.T("LV.AF.Locked")).SetMarginRight(5);
+                row.AddLabel(t.T("LV.AF.RecipeLocked")).SetMarginRight(5);
             }
 
             row.AddGameButtonPadded(chooseRecipeText, () => OnRecipePicked(id)).SetEnabled(!isLocked);

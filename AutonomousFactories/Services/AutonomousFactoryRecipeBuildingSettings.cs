@@ -5,7 +5,12 @@ namespace AutonomousFactories.Services;
 public readonly record struct AutonomousFactoryRecipeSettingsModel(string? RecipeId);
 
 [BindBuildingSettings]
-public class AutonomousFactoryRecipeBuildingSettings(ILoc t, RecipeSpecService recipes, AutonomousFactoryRecipeUi ui)
+public class AutonomousFactoryRecipeBuildingSettings(
+    ILoc t,
+    RecipeSpecService recipes,
+    AutonomousFactoryRecipeUi ui,
+    AutonomousFactoryRecipeService recipeService
+)
     : BuildingSettingsBase<AutonomousFactoryRecipeComponent, AutonomousFactoryRecipeSettingsModel>(t)
 {
     public override string DescribeModel(AutonomousFactoryRecipeSettingsModel model)
@@ -28,6 +33,11 @@ public class AutonomousFactoryRecipeBuildingSettings(ILoc t, RecipeSpecService r
     {
         var id = model.RecipeId is { Length: > 0 } ? model.RecipeId : null;
         if (!target.HasRecipe(id))
+        {
+            return false;
+        }
+
+        if (id is not null && recipeService.IsRecipeLocked(id))
         {
             return false;
         }

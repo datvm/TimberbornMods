@@ -22,6 +22,8 @@ public class AutonomousFactoryService(
     public ImmutableArray<AutonomousFactoryRecipe> RecipesFor(AutonomousFactorySpec spec)
         => recipes.GetRecipeForBuildings(spec);
 
+    public bool IsRecipeLocked(string id) => recipes.IsRecipeLocked(id);
+
     public bool HasRecipe(AutonomousFactorySpec spec, string id)
     {
         foreach (var recipe in RecipesFor(spec))

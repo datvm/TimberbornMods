@@ -9,5 +9,6 @@
     <Using Include="AutonomousFactories.Services" />
     <Using Include="AutonomousFactories.Specs" />
     <Using Include="AutonomousFactories.UI" />
+    <OptionalMod Include="..\AutonomousFactoriesModdableRecipeSupport\AutonomousFactoriesModdableRecipeSupport.csproj" />
   </ItemGroup>
 </Project>

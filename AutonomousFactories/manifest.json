@@ -9,6 +9,7 @@
         { "Id": "TimberPipes" }
     ],
     "OptionalMods": [
-        { "Id": "ModdedFactionsBuildingSupport" }
+        { "Id": "ModdedFactionsBuildingSupport" },
+        { "Id": "ModdableRecipes" }
     ]
 }

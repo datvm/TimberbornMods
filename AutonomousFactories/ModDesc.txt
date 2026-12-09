@@ -4,7 +4,7 @@ You will find them in [b]Lukegistics → Autonomous Factories[/b]. Folktails and
 
 [h1]Autonomous Factories[/h1]
 The five buildings are Assembler Mk. I to Mk. III, and Blender Mk. I and II, in [b]Lukegistics -> Autonomous Factory[/b] group:
-[img][/img]
+[img]https://images.steamusercontent.com/ugc/14873348969536335153/A2B18356ECC45DB29D54E33D227E88CC9D94173E/?imw=5000&imh=5000[/img]
 
 [table]
 [tr][th]Building[/th][th]Recipe Limit[/th][th]Power[/th][th]Science[/th][th]Cost[/th][/tr]
@@ -19,14 +19,14 @@ Unlike other buildings, you have to connect the belts and pipes at specific port
 
 [h2]Recipes & Ports[/h2]
 Each building can only run recipes that fit its input limits. Any Liquid (pipe) involved, either as an input or output, requires a Blender. However, you can always run a recipe with higher Mk for power-to-speed benefit (see below). For example, IT's Algae needs a Blender Mk I because it uses Water (liquid) -> Algae, but you can run it in a Blender Mk II for faster production:
-[img][/img]
+[img]https://images.steamusercontent.com/ugc/9468309487953547215/82A679C5C91EF51D3D0ADC0B0F696A5388D543C7/?imw=5000&imh=5000[/img]
 
 This limit means some recipes cannot be run in factory, which non-modded recipes only consist of FT's Antidote (3 solid input for 1 liquid output).
 
 If a recipe has fuel, it is completely ignored. Inventory space is also ignored, the building holds up to twice the current recipe input and output. The recipe time is also changed based on power usage, see below.
 
 The ports (Belts and Pipes) are optional as well. For example, for recipes with only 1 ingredient and 1 output, you can still use both ports for more input or output speed. Use the Belt's and Pipe's filter to choose what goes in/out. An example that uses all 5 buildings for Bot parts + Biofuel:
-[img][/img]
+[img]https://images.steamusercontent.com/ugc/15341862247682644221/BAA26343FF74CAAB48923FC05AD789E92ABD20CD/?imw=5000&imh=5000[/img]
 
 [h2]Power Usage[/h2]
 Each factory draws a constant amount of power. However, the recipe's cycle time is calculated based on the source manufactory's power:
@@ -38,6 +38,8 @@ If a recipe is used in multiple buildings (only happen to mods), the mod may use
 
 [h1]Modded Factions[/h1]
 The factories can be added to modded factions by subscribing to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3815025887]Modded Factions Building Support[/url]. For EP, you may need to subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3591896694]Treated Planks For Emberpelts[/url]. It is not tested for modded factions, however, and support is considered on a case-by-case basis.
+
+This mod is also compatible with Moddable Recipes mods.
 
 ===
 Mod source code and donation: https://github.com/datvm/TimberbornMods (feel free to use the code for anything).
