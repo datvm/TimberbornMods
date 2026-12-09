@@ -1,4 +1,6 @@
-﻿v11.5.0:
+﻿v11.5.1:
+- Fixed a visual bug when copying Fill/Extract pipe.
+v11.5.0:
 - [b]Important:[/b] You no longer need a One-way Valve to fill or extract from a building. Please see the mod description.
 - Pipes show a drop when filling or drawing from a building or a tank.
 - Now that One-way Valve is no longer that important, it is moved a little down the toolbar.

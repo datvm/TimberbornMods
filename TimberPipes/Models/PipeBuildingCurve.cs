@@ -27,6 +27,21 @@ public static class PipeBuildingCurve
 
     static readonly Quaternion YawLeft = new(0f, -0.70710677f, 0f, 0.70710677f);
 
+    public static bool ShowDrop(ExtractionPortJob job, bool canFill, bool canExtract, bool facesTank)
+    {
+        if (facesTank)
+        {
+            return true;
+        }
+
+        if (ExtractionPortIo.HasFill(job) && canFill)
+        {
+            return true;
+        }
+
+        return ExtractionPortIo.HasExtract(job) && canExtract;
+    }
+
     public static PipeCurvePose Pose(Direction3D end)
     {
         if (!end.IsHorizontal())

@@ -1,7 +1,5 @@
 ﻿Ready for your late-game production boost? This mod adds Autonomous Factories, which are [i]powerful[/i] (literally) fully automated production buildings with no Beaver or Bot involved, and can run almost any recipe in the game. They use power, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3815376360]Conveyor Belts v2[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3801726769]Timber Pipes[/url] instead.
 
-You will find them in [b]Lukegistics → Autonomous Factories[/b]. Folktails and Iron Teeth both have the set.
-
 [h1]Autonomous Factories[/h1]
 The five buildings are Assembler Mk. I to Mk. III, and Blender Mk. I and II, in [b]Lukegistics -> Autonomous Factory[/b] group:
 [img]https://images.steamusercontent.com/ugc/14873348969536335153/A2B18356ECC45DB29D54E33D227E88CC9D94173E/?imw=5000&imh=5000[/img]

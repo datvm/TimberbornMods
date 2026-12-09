@@ -39,6 +39,25 @@ public class PipeBuildingCurveTests
     }
 
     [Fact]
+    public void HideDropWithoutConnection()
+    {
+        Assert.False(PipeBuildingCurve.ShowDrop(ExtractionPortJob.Fill, false, false, false));
+        Assert.False(PipeBuildingCurve.ShowDrop(ExtractionPortJob.Extract, false, false, false));
+        Assert.False(PipeBuildingCurve.ShowDrop(ExtractionPortJob.Fill, false, true, false));
+        Assert.False(PipeBuildingCurve.ShowDrop(ExtractionPortJob.Extract, true, false, false));
+        Assert.False(PipeBuildingCurve.ShowDrop(ExtractionPortJob.None, true, true, false));
+    }
+
+    [Fact]
+    public void ShowDropWhenConnected()
+    {
+        Assert.True(PipeBuildingCurve.ShowDrop(ExtractionPortJob.Fill, true, false, false));
+        Assert.True(PipeBuildingCurve.ShowDrop(ExtractionPortJob.Extract, false, true, false));
+        Assert.True(PipeBuildingCurve.ShowDrop(ExtractionPortJob.None, false, false, true));
+        Assert.True(PipeBuildingCurve.ShowDrop(ExtractionPortJob.Fill, false, false, true));
+    }
+
+    [Fact]
     public void IgnoreVerticalEnds()
     {
         var top = PipeBuildingCurve.Pose(Direction3D.Top);

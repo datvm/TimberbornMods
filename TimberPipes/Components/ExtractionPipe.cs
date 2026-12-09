@@ -40,15 +40,35 @@ public class ExtractionPipe(ValvePipeService service, PipeRegistry pipes) : Base
         blockable = this.GetComponentOrNull<BlockableObject>();
         blockObject = GetComponent<BlockObject>();
         pipeSpec = GetComponent<BuildingPipeSpec>();
-        var curve = Transform.Find("#Finished/#BuildingCurve");
-        if (!curve)
+        var finished = Transform.Find("#Finished");
+        if (!finished)
         {
             return;
         }
 
-        // Plain #Straight stays active. A preview with no job and no tank shows no drop.
-        curveTemplate = curve.gameObject;
-        curveTemplate.SetActive(false);
+        List<GameObject> extras = [];
+        for (var i = 0; i < finished.childCount; i++)
+        {
+            var child = finished.GetChild(i);
+            if (!child.name.StartsWith("#BuildingCurve"))
+            {
+                continue;
+            }
+
+            child.gameObject.SetActive(false);
+            if (curveTemplate is null)
+            {
+                curveTemplate = child.gameObject;
+                continue;
+            }
+
+            extras.Add(child.gameObject);
+        }
+
+        foreach (var extra in extras)
+        {
+            UnityEngine.Object.Destroy(extra);
+        }
     }
 
     public void InitializeEntity()
@@ -614,23 +634,37 @@ public class ExtractionPipe(ValvePipeService service, PipeRegistry pipes) : Base
             return;
         }
 
+        var faces = BuildingFaces();
         List<Direction3D> ends = [];
         foreach (var port in pipeSpec.Ports)
         {
             foreach (var direction in port.Directions)
             {
-                if (!direction.IsHorizontal())
+                if (!direction.IsHorizontal() || ends.Contains(direction))
                 {
                     continue;
                 }
 
-                if (ends.Contains(direction))
+                var id = new ExtractionPortId(port.Coordinates, direction);
+                var canFill = false;
+                var canExtract = false;
+                for (var i = 0; i < faces.Count; i++)
                 {
-                    continue;
+                    if (faces[i].Id != id)
+                    {
+                        continue;
+                    }
+
+                    canFill = faces[i].CanFill;
+                    canExtract = faces[i].CanExtract;
+                    break;
                 }
 
-                if (Job(new(port.Coordinates, direction)) == ExtractionPortJob.None
-                    && !FacesTank(port.Coordinates, direction))
+                if (!PipeBuildingCurve.ShowDrop(
+                    Job(id),
+                    canFill,
+                    canExtract,
+                    FacesTank(port.Coordinates, direction)))
                 {
                     continue;
                 }
