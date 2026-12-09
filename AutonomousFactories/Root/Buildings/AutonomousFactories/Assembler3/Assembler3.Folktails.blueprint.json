@@ -1,4 +1,4 @@
-{
+﻿{
   "BuildingSpec": {
     "SelectionSoundName": "Smelter",
     "LoopingSoundName": "",
@@ -409,8 +409,8 @@
   },
   "LabeledEntitySpec": {
     "DisplayNameLocKey": "LV.AF.Assembler3Name",
-    "DescriptionLocKey": "LV.AF.Assembler3Desc",
-    "FlavorDescriptionLocKey": "LV.AF.Assembler3Flavor",
+    "DescriptionLocKey": "LV.AF.AssemblerDesc",
+    "FlavorDescriptionLocKey": "LV.AF.AssemblerFlavor",
     "Icon": "Buildings/AutonomousFactories/Assembler3/Assembler3Icon"
   },
   "MechanicalBuildingSpec": {},
@@ -801,6 +801,9 @@
         "Directions": "Up"
       }
     ]
+  },
+  "BuildingPipeTargetPortsSpec": {
+    "Ports": []
   },
   "AutonomousFactoryMarkerPortsSpec": {
     "Belts": [

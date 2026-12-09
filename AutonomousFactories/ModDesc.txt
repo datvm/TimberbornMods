@@ -1,0 +1,43 @@
+﻿Ready for your late-game production boost? This mod adds Autonomous Factories, which are [i]powerful[/i] (literally) fully automated production buildings with no Beaver or Bot involved, and can run almost any recipe in the game. They use power, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3815376360]Conveyor Belts v2[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3801726769]Timber Pipes[/url] instead.
+
+You will find them in [b]Lukegistics → Autonomous Factories[/b]. Folktails and Iron Teeth both have the set.
+
+[h1]Autonomous Factories[/h1]
+The five buildings are Assembler Mk. I to Mk. III, and Blender Mk. I and II, in [b]Lukegistics -> Autonomous Factory[/b] group:
+[img][/img]
+
+[table]
+[tr][th]Building[/th][th]Recipe Limit[/th][th]Power[/th][th]Science[/th][th]Cost[/th][/tr]
+[tr][td]Assembler Mk. I[/td][td]Up to 2 solid inputs.[/td][td]600 hp[/td][td]1200[/td][td]100 Logs, 50 Gears, 40 Metal Blocks[/td][/tr]
+[tr][td]Assembler Mk. II[/td][td]Up to 3 solid inputs.[/td][td]1200 hp[/td][td]2400[/td][td]200 Treated Planks, 80 Gears, 60 Metal Blocks[/td][/tr]
+[tr][td]Assembler Mk. III[/td][td]Up to 4 solid inputs.[/td][td]2400 hp[/td][td]4800[/td][td]250 Treated Planks, 160 Gears, 120 Metal Blocks[/td][/tr]
+[tr][td]Blender Mk. I[/td][td]Up to 1 solid and 2 liquid inputs.[/td][td]600 hp[/td][td]1200[/td][td]100 Planks, 50 Gears, 40 Metal Blocks[/td][/tr]
+[tr][td]Blender Mk. II[/td][td]Up to 2 solid and 2 liquid inputs.[/td][td]2400 hp[/td][td]4800[/td][td]250 Treated Planks, 160 Gears, 120 Metal Blocks[/td][/tr]
+[/table]
+
+Unlike other buildings, you have to connect the belts and pipes at specific ports. [b]Remember[/b] to opt-in Fill/Extract on a [b]Pipe[/b] still. 
+
+[h2]Recipes & Ports[/h2]
+Each building can only run recipes that fit its input limits. Any Liquid (pipe) involved, either as an input or output, requires a Blender. However, you can always run a recipe with higher Mk for power-to-speed benefit (see below). For example, IT's Algae needs a Blender Mk I because it uses Water (liquid) -> Algae, but you can run it in a Blender Mk II for faster production:
+[img][/img]
+
+This limit means some recipes cannot be run in factory, which non-modded recipes only consist of FT's Antidote (3 solid input for 1 liquid output).
+
+If a recipe has fuel, it is completely ignored. Inventory space is also ignored, the building holds up to twice the current recipe input and output. The recipe time is also changed based on power usage, see below.
+
+The ports (Belts and Pipes) are optional as well. For example, for recipes with only 1 ingredient and 1 output, you can still use both ports for more input or output speed. Use the Belt's and Pipe's filter to choose what goes in/out. An example that uses all 5 buildings for Bot parts + Biofuel:
+[img][/img]
+
+[h2]Power Usage[/h2]
+Each factory draws a constant amount of power. However, the recipe's cycle time is calculated based on the source manufactory's power:
+- Original recipe power usage (P): original building power usage, +100hp if there is a worker (flat amount because in-game, more worker simply fastens the cycle time)
+- Factory recipe time: P / (this factory's power) × original recipe hours.
+For example, Planks take 1.25 hours in a Folktails Lumber Mill (50 hp + 100 hp for the worker = 150 hp). Assembler Mk. I (600 hp) does that cycle in 0.31 hours, Mk. II in 0.16 hours, Mk. III in 0.08 hours: 4×, 8×, and 16× the mill.
+
+If a recipe is used in multiple buildings (only happen to mods), the mod may use whichever it finds first, the order is undefined.
+
+[h1]Modded Factions[/h1]
+The factories can be added to modded factions by subscribing to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3815025887]Modded Factions Building Support[/url]. For EP, you may need to subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3591896694]Treated Planks For Emberpelts[/url]. It is not tested for modded factions, however, and support is considered on a case-by-case basis.
+
+===
+Mod source code and donation: https://github.com/datvm/TimberbornMods (feel free to use the code for anything).

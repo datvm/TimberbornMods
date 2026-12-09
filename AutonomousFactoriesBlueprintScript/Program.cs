@@ -25,6 +25,7 @@ var unchanged = 0;
 var skipped = 0;
 
 Console.WriteLine($"Config: {configPath}");
+new IconStamper(projectDir, buildingsDir).Write(buildings);
 
 foreach (var (id, building) in buildings)
 {

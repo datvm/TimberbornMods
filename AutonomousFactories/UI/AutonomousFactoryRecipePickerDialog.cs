@@ -6,7 +6,8 @@ public class AutonomousFactoryRecipePickerDialog(
     VisualElementInitializer veInit,
     ILoc t,
     IGoodService goods,
-    AutonomousFactoryRecipeUi recipeUi
+    AutonomousFactoryRecipeUi recipeUi,
+    AutonomousFactoryRecipeService recipeService
 ) : DialogBoxElement
 {
     string? selectingRecipeId;
@@ -23,15 +24,18 @@ public class AutonomousFactoryRecipePickerDialog(
 
         var parent = Content;
 
-        var filterPanel = parent.AddChild().SetMarginBottom();
-        filterPanel.AddTextField(changeCallback: OnFilterChanged);
+        var filterPanel = parent.AddRow().AlignItems().SetMarginBottom();
+        filterPanel.AddLabel(t.T("LV.AF.Filter")).SetMarginRight(5);
+        filterPanel.AddTextField(changeCallback: OnFilterChanged).SetFlexGrow();
 
         var itemsPanel = parent.AddScrollView().SetFlexGrow();
         items = [];
 
-        noneLabel = t.TNone();
+        noneLabel = t.T("LV.AF.NoRecipe");
         noneItem = itemsPanel.AddChild().SetMarginBottom();
         noneItem.AddMenuButton(noneLabel, () => OnRecipePicked(null));
+
+        var chooseRecipeText = t.T("LV.AF.ChooseRecipe");
 
         foreach (var r in recipes)
         {
@@ -39,7 +43,19 @@ public class AutonomousFactoryRecipePickerDialog(
             var id = spec.Id;
 
             var recipePanel = itemsPanel.AddChild().SetMarginBottom();
-            recipePanel.AddMenuButton(t.T(spec.DisplayLocKey), () => OnRecipePicked(id)).SetMarginBottom(5);
+
+            var row = recipePanel.AddRow().AlignItems().SetMarginBottom(5);
+            row.AddLabel(t.T(spec.DisplayLocKey).Bold());
+            row.AddChild().SetMarginLeftAuto();
+
+            var isLocked = recipeService.IsRecipeLocked(id);
+            if (isLocked)
+            {
+                row.AddLabel(t.T("LV.AF.Locked")).SetMarginRight(5);
+            }
+
+            row.AddGameButtonPadded(chooseRecipeText, () => OnRecipePicked(id)).SetEnabled(!isLocked);
+
             recipePanel.Add(recipeUi.CreateDefinitionStrip(r, power));
 
             items.Add(new(r, recipePanel));

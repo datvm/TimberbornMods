@@ -1,14 +1,16 @@
-namespace AutonomousFactories.Services;
+﻿namespace AutonomousFactories.Services;
 
 [BindSingleton]
 public class AutonomousFactoryService(
     AutonomousFactoryRecipeService recipes,
     InventoryInitializerFactory inventoryFactory,
     IDayNightCycle dayNight,
-    GoodRegistryValueSerializer goodRegistrySerializer
+    GoodRegistryValueSerializer goodRegistrySerializer,
+    ILoc t
 )
 {
     public const string InventoryComponentName = "AutonomousFactory";
+    public readonly ILoc t = t;
 
     const int InventoryMultiplier = 2;
     const string LegacyInputName = "AutonomousFactoryInput";

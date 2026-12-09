@@ -1,4 +1,4 @@
-{
+﻿{
   "BuildingSpec": {
     "SelectionSoundName": "Smelter",
     "LoopingSoundName": "",
@@ -409,8 +409,8 @@
   },
   "LabeledEntitySpec": {
     "DisplayNameLocKey": "LV.AF.Blender2Name",
-    "DescriptionLocKey": "LV.AF.Blender2Desc",
-    "FlavorDescriptionLocKey": "LV.AF.Blender2Flavor",
+    "DescriptionLocKey": "LV.AF.BlenderDesc",
+    "FlavorDescriptionLocKey": "LV.AF.BlenderFlavor",
     "Icon": "Buildings/AutonomousFactories/Blender2/Blender2Icon"
   },
   "MechanicalBuildingSpec": {},

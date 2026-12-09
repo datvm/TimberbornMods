@@ -1,7 +1,9 @@
 ﻿namespace AutonomousFactories.Components;
 
 [AddTemplateModule2(typeof(AutonomousFactoryComponent))]
-public class AutonomousFactoryRecipeComponent(AutonomousFactoryService service) : BaseComponent, IAwakableComponent, IInitializableEntity, IPersistentEntity
+public class AutonomousFactoryRecipeComponent(AutonomousFactoryService service)
+    : BaseComponent, IAwakableComponent, IInitializableEntity, IPersistentEntity, IEntityDescriber,
+        IDuplicable<AutonomousFactoryRecipeComponent>
 {
     static readonly ComponentKey SaveKey = new(nameof(AutonomousFactoryRecipeComponent));
     static readonly PropertyKey<string> RecipeIdKey = new("RecipeId");
@@ -60,6 +62,35 @@ public class AutonomousFactoryRecipeComponent(AutonomousFactoryService service) 
         service.OnRecipeSelected(GetComponent<AutonomousFactoryComponent>(), next?.RecipeSpec);
     }
 
+    public bool HasRecipe(string? id)
+    {
+        if (id is not { Length: > 0 })
+        {
+            return true;
+        }
+
+        foreach (var recipe in Recipes)
+        {
+            if (recipe.RecipeSpec.Id == id)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void DuplicateFrom(AutonomousFactoryRecipeComponent source)
+    {
+        if (Ready)
+        {
+            Select(source.CurrentRecipeId);
+            return;
+        }
+
+        CurrentRecipeId = source.CurrentRecipeId;
+    }
+
     public void Load(IEntityLoader entityLoader)
     {
         if (!entityLoader.TryGetComponent(SaveKey, out var saver))
@@ -79,5 +110,20 @@ public class AutonomousFactoryRecipeComponent(AutonomousFactoryService service) 
     public void Save(IEntitySaver entitySaver)
     {
         entitySaver.GetComponent(SaveKey).Set(RecipeIdKey, CurrentRecipeId ?? "");
+    }
+
+    public IEnumerable<EntityDescription> DescribeEntity()
+    {
+        var solid = spec.MaxSolidIngredients;
+        var liquid = spec.MaxLiquidIngredients;
+
+        return [
+            EntityDescription.CreateTextSection(service.t.T((solid > 0, liquid > 0) switch
+            {
+                (true, true) => "LV.AF.InputMixedDesc",
+                (_, true) => "LV.AF.InputLiquidDesc",
+                _ => "LV.AF.InputSolidDesc",
+            }, solid, liquid), 3),
+        ];
     }
 }

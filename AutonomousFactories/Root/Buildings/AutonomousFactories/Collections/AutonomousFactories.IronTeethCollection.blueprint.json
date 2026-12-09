@@ -1,0 +1,12 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.IronTeeth",
+    "Blueprints": [
+      "Buildings/AutonomousFactories/Assembler1/Assembler1.IronTeeth.blueprint",
+      "Buildings/AutonomousFactories/Assembler2/Assembler2.IronTeeth.blueprint",
+      "Buildings/AutonomousFactories/Assembler3/Assembler3.IronTeeth.blueprint",
+      "Buildings/AutonomousFactories/Blender1/Blender1.IronTeeth.blueprint",
+      "Buildings/AutonomousFactories/Blender2/Blender2.IronTeeth.blueprint"
+    ]
+  }
+}

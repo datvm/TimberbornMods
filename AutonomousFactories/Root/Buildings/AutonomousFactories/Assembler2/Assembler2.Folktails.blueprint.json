@@ -1,4 +1,4 @@
-{
+﻿{
   "BuildingSpec": {
     "SelectionSoundName": "Smelter",
     "LoopingSoundName": "",
@@ -262,8 +262,8 @@
   },
   "LabeledEntitySpec": {
     "DisplayNameLocKey": "LV.AF.Assembler2Name",
-    "DescriptionLocKey": "LV.AF.Assembler2Desc",
-    "FlavorDescriptionLocKey": "LV.AF.Assembler2Flavor",
+    "DescriptionLocKey": "LV.AF.AssemblerDesc",
+    "FlavorDescriptionLocKey": "LV.AF.AssemblerFlavor",
     "Icon": "Buildings/AutonomousFactories/Assembler2/Assembler2Icon"
   },
   "MechanicalBuildingSpec": {},

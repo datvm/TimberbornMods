@@ -73,6 +73,7 @@
   <Folder Name="/Logistics/AutonomousFactories/">
     <Project Path="AutonomousFactories/AutonomousFactories.csproj" Id="07f05e6c-6c2f-495d-8636-1f9ea37b7c45" />
     <Project Path="AutonomousFactoriesBlueprintScript/AutonomousFactoriesBlueprintScript.csproj" Id="df5ad9f9-aac6-4033-bd85-7ef655bbae88" />
+    <Project Path="AutonomousFactoriesModdableRecipeSupport/AutonomousFactoriesModdableRecipeSupport.csproj" Id="fc49a217-9a4b-44fd-940f-2b4f4180417f" />
   </Folder>
   <Folder Name="/Logistics/ConveyorBelts/">
     <Project Path="ConveyorBelt.Algorithm/ConveyorBelt.Algorithm.csproj" Id="ef24bd9a-4d4a-4fc2-a0d9-bd6ea89fe787" />

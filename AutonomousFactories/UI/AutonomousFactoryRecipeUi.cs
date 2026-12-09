@@ -56,8 +56,10 @@ public class AutonomousFactoryRecipeUi(
             row.Add(productionItems.CreateInput(Inputs(spec)));
         }
 
+        var originalHours = FormatHours(spec.CycleDurationInHours);
+        var factoryHours = FormatHours(CraftHours(recipe, power)).Color(TimberbornTextColor.Green);
         row.AddLabel(
-                FormatHours(CraftHours(recipe, power)),
+                $"{originalHours} → {factoryHours}",
                 additionalClasses: ["game-text-small", "text--centered"])
             .SetMargin(left: 4, right: 4);
 

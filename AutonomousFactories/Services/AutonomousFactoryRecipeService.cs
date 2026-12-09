@@ -4,7 +4,8 @@
 public class AutonomousFactoryRecipeService(
     RecipeSpecService recipes,
     IGoodService goods,
-    TemplateService templateService
+    TemplateService templateService,
+    IEnumerable<IRecipeLockerProvider> lockerProviders
 ) : ILoadableSingleton
 {
     public const int PowerPerWorker = 100;
@@ -15,6 +16,7 @@ public class AutonomousFactoryRecipeService(
 
     ImmutableArray<AutonomousFactoryRecipe> allRecipes = [];
     readonly Dictionary<AutonomousFactorySpec, ImmutableArray<AutonomousFactoryRecipe>> cachedRecipes = [];
+    readonly ImmutableArray<IRecipeLockerProvider> lockerProviders = [.. lockerProviders];
 
     public void Load()
     {
@@ -153,16 +155,27 @@ public class AutonomousFactoryRecipeService(
             .ThenBy(g => g.RecipeSpec.Id)];
     });
 
+    public bool IsRecipeLocked(string id) => lockerProviders.Length > 0 && lockerProviders.FastAny(p => p.IsRecipeLocked(id));
+
     static bool Fits(AutonomousFactorySpec spec, AutonomousFactoryRecipe recipe)
     {
-        if (recipe.SolidIngredients + recipe.LiquidIngredients <= 0) { return false; }
-        if (recipe.SolidIngredients > spec.MaxSolidIngredients) { return false; }
-        if (recipe.LiquidIngredients > spec.MaxLiquidIngredients) { return false; }
-        if (spec.RequiresLiquidInRecipe)
+        if (recipe.SolidIngredients + recipe.LiquidIngredients <= 0)
         {
-            if (!recipe.InvolvesLiquid) { return false; }
+            return false;
         }
-        else if (recipe.InvolvesLiquid)
+
+        if (recipe.SolidIngredients > spec.MaxSolidIngredients)
+        {
+            return false;
+        }
+
+        if (recipe.LiquidIngredients > spec.MaxLiquidIngredients)
+        {
+            return false;
+        }
+
+        // Any liquid in or out is blender-only. Assemblers stay solid.
+        if (recipe.InvolvesLiquid != spec.RequiresLiquidInRecipe)
         {
             return false;
         }
@@ -184,4 +197,9 @@ public class AutonomousFactoryRecipeService(
         }
     }
 
+}
+
+public interface IRecipeLockerProvider
+{
+    bool IsRecipeLocked(string recipeId);
 }
